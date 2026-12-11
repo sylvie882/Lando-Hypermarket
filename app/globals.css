@@ -14,11 +14,11 @@
     --color-accent: #E3000B;
     --color-accent-dark: #B8000A;
     --color-accent-light: #FFF0F0;
-    --color-surface: #F5F5F5;
+    --color-surface: #FFFFFF;
     --color-yellow: #FFD100;
-    --radius-card: 8px;
-    --shadow-card: 0 1px 3px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
-    --shadow-card-hover: 0 4px 16px rgba(0,0,0,0.12), 0 8px 24px rgba(0,0,0,0.06);
+    --radius-card: 0;
+    --shadow-card: none;
+    --shadow-card-hover: none;
   }
 
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -28,7 +28,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    background: #F5F5F5;
+    background: #FFFFFF;
   }
 
   h1, h2, h3 {
@@ -112,12 +112,11 @@
   border-radius: var(--radius-card);
   overflow: hidden;
   background: #fff;
-  border: 1px solid #e8e8e8;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-  box-shadow: var(--shadow-card);
-  will-change: transform;
+  border: 0;
+  transition: none;
+  box-shadow: none;
 }
-.product-card-wrap:hover { border-color: #c5d8f0; box-shadow: var(--shadow-card-hover); transform: translateY(-2px); }
+.product-card-wrap:hover { border-color: transparent; box-shadow: none; transform: none; }
 
 .carousel-dot { transition: width 0.3s ease, background 0.3s ease; }
 
