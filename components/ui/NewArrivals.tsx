@@ -111,7 +111,7 @@ const NewArrivals: React.FC<NewArrivalsProps> = ({
     setCurrentPage(prev => (prev > 0 ? prev - 1 : totalPages - 1));
   };
 
-  const gridClass = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 auto-rows-fr";
+  const gridClass = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 auto-rows-fr";
 
   if (isLoading) {
     return (
@@ -131,7 +131,7 @@ const NewArrivals: React.FC<NewArrivalsProps> = ({
               {[...Array(itemsPerRow * 2)].map((_, i) => (
                 <div
                   key={i}
-                  className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden"
+                  className="bg-[#F7F7F5] overflow-hidden"
                 >
                   <div className="bg-gray-200 h-40"></div>
                   <div className="p-3">
@@ -191,7 +191,7 @@ const NewArrivals: React.FC<NewArrivalsProps> = ({
           {currentProducts.map((product) => (
             <div
               key={product.id}
-              className="flex flex-col h-full bg-white rounded-lg shadow-sm hover:shadow-md border border-gray-200 hover:border-emerald-300 overflow-hidden transition-all duration-300"
+              className="flex flex-col h-full bg-white overflow-hidden"
             >
               <div className="flex flex-col h-full">
                 <ProductCard 
