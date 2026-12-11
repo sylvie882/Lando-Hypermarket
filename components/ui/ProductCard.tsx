@@ -166,11 +166,9 @@ const ProductCard: React.FC<ProductCardProps> = ({
     <article
       className="group relative bg-white flex flex-col h-full transition-all duration-200 ease-out"
       style={{
-        borderRadius: '8px',
-        boxShadow: isHovered
-          ? '0 8px 24px rgba(0,0,0,0.12)'
-          : '0 1px 4px rgba(0,0,0,0.08)',
-        transform: isHovered ? 'translateY(-2px)' : 'translateY(0)',
+        borderRadius: '0',
+        boxShadow: 'none',
+        transform: 'none',
         overflow: 'hidden',
       }}
       onMouseEnter={() => setIsHovered(true)}
@@ -179,7 +177,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
       itemType="https://schema.org/Product"
     >
       {/* Image Section */}
-      <div className="relative w-full aspect-square overflow-hidden bg-white">
+      <div className="relative w-full aspect-[4/5] overflow-hidden bg-[#F7F7F5]">
 
         {/* Discount Badge */}
         {discountPercentage > 0 && (
@@ -267,7 +265,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
               alt={product.name || 'Product'}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 16vw"
-              className="object-contain p-3 sm:p-4 transition-transform duration-300"
+              className="object-contain p-2 sm:p-3 transition-transform duration-300"
               onLoad={() => setImageLoaded(true)}
               onError={() => { setImageError(true); setImageLoaded(true); }}
               loading={isPriority ? undefined : 'lazy'}
@@ -292,12 +290,10 @@ const ProductCard: React.FC<ProductCardProps> = ({
               isAddingToCart ? 'opacity-70' : 'hover:scale-110'
             }`}
             style={{
-              background: isHovered ? '#E67E22' : 'white',
-              color: isHovered ? 'white' : '#E67E22',
-              border: `2px solid ${isHovered ? '#E67E22' : '#E67E22'}`,
-              boxShadow: isHovered 
-                ? '0 4px 15px rgba(230, 126, 34, 0.4)' 
-                : '0 2px 8px rgba(0,0,0,0.15)',
+              background: isHovered ? '#004E9A' : 'white',
+              color: isHovered ? 'white' : '#004E9A',
+              border: '1px solid #004E9A',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.10)',
             }}
             aria-label="Add to cart"
           >
