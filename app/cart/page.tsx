@@ -48,21 +48,7 @@ const formatKSH = (amount: any): string => {
 
 // Helper to get proper image URL from API
 const getImageUrl = (thumbnail: string | null | undefined): string => {
-  if (!thumbnail) {
-    return '/images/placeholder-product.jpg';
-  }
-  
-  // Clean any leading slash
-  const cleanThumbnail = thumbnail.replace(/^\//, '');
-  
-  // Check if it's already a full URL
-  if (thumbnail.startsWith('http')) {
-    return thumbnail;
-  }
-  
-  // Construct proper storage URL
-  // Assuming your API is at https://api.hypermarket.co.ke
-  return `https://api.hypermarket.co.ke/storage/${cleanThumbnail}`;
+  return api.getImageUrl(thumbnail, '/images/placeholder-product.jpg');
 };
 
 // Helper to get gallery images
