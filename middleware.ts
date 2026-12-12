@@ -46,6 +46,7 @@ export function middleware(request: NextRequest) {
     // ========== CART (PUBLIC) ==========
     path === '/cart' ||                      // Shopping cart (public viewing)
     path === '/checkout' ||                  // Guest and signed-in checkout
+    path === '/track-order' ||               // Public guest order tracking
     
     // ========== API ROUTES & STATIC ASSETS ==========
     path.startsWith('/api/') ||
