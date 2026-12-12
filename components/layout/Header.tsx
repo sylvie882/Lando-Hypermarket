@@ -30,6 +30,7 @@ const Header: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [categories, setCategories] = useState<Category[]>([]);
   const [location, setLocation] = useState<string>('Detecting...');
+  const [deliveryMode, setDeliveryMode] = useState<'scheduled' | 'express'>('scheduled');
   const [isLocating, setIsLocating] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -157,7 +158,16 @@ const Header: React.FC = () => {
     } else { setLocation('Nairobi, Kenya'); setIsLocating(false); }
   };
 
-  useEffect(() => { getLocation(); }, []);
+  useEffect(() => {
+    getLocation();
+    const savedMode = window.localStorage.getItem('lando_delivery_mode');
+    if (savedMode === 'scheduled' || savedMode === 'express') setDeliveryMode(savedMode);
+  }, []);
+
+  const selectDeliveryMode = (mode: 'scheduled' | 'express') => {
+    setDeliveryMode(mode);
+    window.localStorage.setItem('lando_delivery_mode', mode);
+  };
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -282,17 +292,17 @@ const Header: React.FC = () => {
         {/* CARREFOUR-STYLE DESKTOP HEADER: delivery modes, main search row, departments */}
         <div className="hidden md:block bg-gradient-to-b from-[#aebed2] via-[#e8edf3] to-white">
           <div className="mx-auto max-w-[1440px] px-4 lg:px-5">
-            {/* Delivery modes row */}
+            {/* Delivery modes — selectable fulfilment preference */}
             <div className="flex items-center gap-2 py-3">
-              <button type="button" className="h-12 min-w-[168px] inline-flex items-center justify-center gap-2 rounded-md border-2 border-[#243b70] bg-[#243b70] px-4 text-white text-sm font-extrabold shadow-sm">
+              <button type="button" onClick={() => selectDeliveryMode('scheduled')}
+                aria-pressed={deliveryMode === 'scheduled'}
+                className={`inline-flex h-12 min-w-[168px] items-center justify-center gap-2 rounded-md border-2 px-5 text-sm font-extrabold shadow-sm transition-colors ${deliveryMode === 'scheduled' ? 'border-[#243b70] bg-[#243b70] text-white' : 'border-[#243b70] bg-white text-[#243b70] hover:bg-blue-50'}`}>
                 <Truck size={22} /> Scheduled
               </button>
-              <button type="button" className="h-12 min-w-[168px] inline-flex items-center justify-center gap-2 rounded-md border-2 border-[#d5a928] bg-white px-4 text-[#304a7d] text-sm font-extrabold shadow-sm">
+              <button type="button" onClick={() => selectDeliveryMode('express')}
+                aria-pressed={deliveryMode === 'express'}
+                className={`inline-flex h-12 min-w-[168px] items-center justify-center gap-2 rounded-md border-2 px-5 text-sm font-extrabold shadow-sm transition-colors ${deliveryMode === 'express' ? 'border-[#d5a928] bg-[#fff8df] text-[#304a7d]' : 'border-[#d5a928] bg-white text-[#304a7d] hover:bg-amber-50'}`}>
                 <Truck size={22} /> Express
-              </button>
-              <button type="button" className="relative h-12 min-w-[168px] inline-flex items-center justify-center gap-2 rounded-md border-2 border-[#c51d32] bg-white px-4 text-[#b5162b] text-sm font-extrabold shadow-sm">
-                <span className="absolute -top-2.5 right-8 rounded-full bg-[#303030] px-2 py-0.5 text-[9px] italic text-white">30 Mins</span>
-                <Flame size={23} fill="currentColor" /> Rapid
               </button>
             </div>
 
@@ -423,20 +433,20 @@ const Header: React.FC = () => {
           </div>
         </div>
 
-        {/* DEPARTMENT NAVIGATION — single clean row like Carrefour */}
-        <nav className="hidden md:block border-b border-gray-200 bg-white" aria-label="Product categories">
+        {/* DEPARTMENT NAVIGATION — evenly distributed supermarket departments */}
+        <nav className="hidden md:block border-y border-[#e5e7eb] bg-white" aria-label="Product categories">
           <div className="mx-auto max-w-[1440px] px-4 lg:px-5">
-            <div className="flex h-[48px] items-center gap-1 overflow-x-auto whitespace-nowrap" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-              <Link href="/products" className="mr-3 inline-flex h-full flex-shrink-0 items-center gap-2 pr-5 text-[13px] font-extrabold text-[#263b70] hover:text-[#166534]">
-                <LayoutGrid size={18} /> All Categories
+            <div className="flex min-h-[50px] items-stretch justify-between gap-1 overflow-x-auto whitespace-nowrap" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+              <Link href="/products" className="inline-flex flex-shrink-0 items-center gap-2 border-r border-gray-200 pr-5 text-[13px] font-bold text-[#263b70] hover:text-[#166534]">
+                <LayoutGrid size={17} /> All Categories
               </Link>
-              <Link href="/deals" className="flex h-full flex-shrink-0 items-center px-4 text-[13px] font-bold text-[#263b70] hover:text-[#166534]">Promotions</Link>
-              {categories.length > 0 ? categories.map(category => (
+              <Link href="/deals" className="inline-flex flex-shrink-0 items-center px-3 text-[13px] font-bold text-[#263b70] hover:text-[#166534]">Promotions</Link>
+              {categories.filter(category => !category.parent_id).map(category => (
                 <Link key={category.id} href={`/categories/${category.slug}`}
-                  className={`flex h-full flex-shrink-0 items-center border-b-[3px] px-4 pt-[3px] text-[13px] font-bold transition-colors ${pathname === `/categories/${category.slug}` ? 'border-[#166534] text-[#166534]' : 'border-transparent text-[#263b70] hover:text-[#166534]'}`}>
+                  className={`inline-flex min-w-0 flex-shrink-0 items-center justify-center border-b-[3px] px-3 pt-[3px] text-center text-[13px] font-bold transition-colors ${pathname === `/categories/${category.slug}` ? 'border-[#166534] text-[#166534]' : 'border-transparent text-[#263b70] hover:text-[#166534]'}`}>
                   {category.name}
                 </Link>
-              )) : <span className="px-4 text-xs text-gray-400">Loading departments…</span>}
+              ))}
             </div>
           </div>
         </nav>

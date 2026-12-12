@@ -40,6 +40,12 @@ const CheckoutPage: React.FC = () => {
   // Order fields
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null);
   const [selectedShippingMethod, setSelectedShippingMethod] = useState<string>('standard');
+
+  useEffect(() => {
+    const mode = window.localStorage.getItem('lando_delivery_mode');
+    if (mode === 'express') setSelectedShippingMethod('express');
+    else if (mode === 'scheduled') setSelectedShippingMethod('standard');
+  }, []);
   const [deliveryNotes, setDeliveryNotes] = useState('');
   const [deliverySlot, setDeliverySlot] = useState('');
   const [promoCode, setPromoCode] = useState('');
