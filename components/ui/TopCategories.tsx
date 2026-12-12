@@ -38,7 +38,7 @@ const TopCategories: React.FC<TopCategoriesProps> = ({ limit = 12, showHeader = 
           payload = payload.data ?? payload.categories ?? payload.items;
         }
         const roots: CategoryData[] = Array.isArray(payload) ? payload : [];
-        if (active) setCategories(roots.filter(c => c.is_active === true || c.is_active === 1 || c.is_active === '1' || c.is_active === 'true')
+        if (active) setCategories(roots.filter(c => c.is_active)
           .sort((a,b) => (a.order || 0) - (b.order || 0)).slice(0, limit));
       })
       .catch(error => {
