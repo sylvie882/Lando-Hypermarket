@@ -110,11 +110,23 @@ class ApiService {
       return fallback || '/images/placeholder.jpg';
     }
     
-    // If it's already a full URL, return it as-is
-    if (imagePath.startsWith('http://') || imagePath.startsWith('https://') || imagePath.startsWith('data:')) {
+    // Keep external image hosts unchanged, but normalize Laravel's
+    // storefront-host storage URLs to the API host where public files live.
+    if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+      try {
+        const url = new URL(imagePath);
+        if (url.hostname === 'hypermarket.co.ke' || url.hostname === 'www.hypermarket.co.ke') {
+          url.protocol = 'https:';
+          url.hostname = 'api.hypermarket.co.ke';
+          return url.toString();
+        }
+      } catch {
+        return imagePath;
+      }
       return imagePath;
     }
-    
+    if (imagePath.startsWith('data:')) return imagePath;
+
     // Otherwise, construct the storage URL
     return this.getStorageUrl(imagePath);
   }
