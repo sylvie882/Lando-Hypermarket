@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { 
   Search, ShoppingCart, ChevronDown, X, Home, User, LayoutGrid, Tag, ShoppingBag, MapPin, LogOut, Heart, Package, UserIcon,
-  ChevronLeft, ChevronRight, LogIn, UserPlus, Truck, Flame, Menu, Phone
+  ChevronLeft, ChevronRight, LogIn, UserPlus, Truck, Flame, Menu, Phone, Download
 } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { api } from '@/lib/api';
@@ -288,6 +288,22 @@ const Header: React.FC = () => {
   return (
     <>
       <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${isScrolled ? 'shadow-md' : ''}`} role="banner">
+        <div className="hidden md:block border-b border-[#e8eaf0] bg-[#f5f7fa]">
+          <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-end gap-6 px-4 text-[12px] font-semibold text-[#334155] lg:px-5">
+            <Link href="/support" className="inline-flex items-center gap-1.5 hover:text-[#166534]"><Phone size={13}/> Help &amp; Support</Link>
+            <button type="button" onClick={() => {
+              const promptEvent = (window as any).__landoInstallPrompt;
+              if (promptEvent) {
+                promptEvent.prompt();
+                promptEvent.userChoice.finally(() => { (window as any).__landoInstallPrompt = null; });
+              } else {
+                window.alert('To install Lando, open your browser menu and choose “Install app” or “Add to Home screen”.');
+              }
+            }} className="inline-flex items-center gap-1.5 text-[#166534] hover:text-[#14532d]">
+              <Download size={14}/> Download Lando App
+            </button>
+          </div>
+        </div>
 
         {/* CARREFOUR-STYLE DESKTOP HEADER: delivery modes, main search row, departments */}
         <div className="hidden md:block bg-gradient-to-b from-[#aebed2] via-[#e8edf3] to-white">

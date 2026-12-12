@@ -26,6 +26,15 @@ interface OfferItem {
 }
 
 const HomePage: React.FC = () => {
+  useEffect(() => {
+    const captureInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      (window as any).__landoInstallPrompt = event;
+    };
+    window.addEventListener('beforeinstallprompt', captureInstallPrompt);
+    return () => window.removeEventListener('beforeinstallprompt', captureInstallPrompt);
+  }, []);
+
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [showChatModal, setShowChatModal] = useState(false);
   const [offers, setOffers] = useState<OfferItem[]>([]);
@@ -84,68 +93,41 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white pb-20 md:pb-0">
-      {/* Storefront hero — campaign banners remain admin-managed */}
-      <section className="pt-2 md:pt-4 pb-3 overflow-hidden">
-        <div className="mx-auto px-4 sm:px-6 lg:px-12 w-full">
+      {/* Main campaign hero — images and links remain managed in the admin */}
+      <section className="bg-white pt-4 pb-2">
+        <div className="mx-auto w-full max-w-[1440px] px-3 sm:px-5 lg:px-6">
           {offers.length > 0 && <OffersTickerStrip offers={offers} />}
-          <BannerCarousel
-            height={{ mobile: '280px', desktop: '460px' }}
-            rounded={false}
-          />
+          <BannerCarousel height={{ mobile: '240px', desktop: '420px' }} rounded={false} />
         </div>
       </section>
 
-      {/* Everyday shopping benefits */}
-      <section className="border-y border-gray-100 bg-[#F5FAF6]">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 py-3 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
-          <div className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"><span className="text-[#166534]">✦</span><span>Fresh picks, every day</span></div>
-          <div className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"><span className="text-[#166534]">✓</span><span>Secure checkout</span></div>
-          <div className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"><span className="text-[#166534]">▣</span><span>Pay with M-Pesa</span></div>
-          <div className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"><span className="text-[#166534]">⌖</span><span>Convenient local delivery</span></div>
+      {/* Store benefits */}
+      <section className="border-y border-gray-100 bg-[#f7f9f7]">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-3 px-4 py-3 text-xs font-semibold text-[#344054] sm:px-6 md:grid-cols-4 md:gap-6 md:text-sm lg:px-6">
+          <div className="flex items-center gap-2"><span className="text-[#166534]">✓</span> Fresh picks every day</div>
+          <div className="flex items-center gap-2"><span className="text-[#166534]">✓</span> Secure checkout</div>
+          <div className="flex items-center gap-2"><span className="text-[#166534]">✓</span> Pay with M-Pesa</div>
+          <div className="flex items-center gap-2"><span className="text-[#166534]">✓</span> Convenient local delivery</div>
         </div>
       </section>
 
-      {/* Shop by department */}
-      <div className="reveal-section section-hidden pt-7 md:pt-10">
+      <section className="reveal-section section-hidden py-7 md:py-9">
         <TopCategories limit={12} showHeader={true} />
+      </section>
+
+      <div className="reveal-section section-hidden">
+        <PromoBanners limit={8} />
       </div>
 
-      {/* Live campaigns and offers managed from admin */}
-      <div className="reveal-section section-hidden">
-        <PromoBanners limit={15} />
-      </div>
-
-      {/* Popular products */}
-      <div className="reveal-section section-hidden">
+      <div className="reveal-section section-hidden py-2">
         <FeaturedProducts limit={12} showHeader={true} title="Popular in store" />
       </div>
-
-      {/* Recently added products */}
       <div className="reveal-section section-hidden">
-        <NewArrivals limit={24} showHeader={true} />
+        <NewArrivals limit={12} showHeader={true} title="New arrivals" />
       </div>
 
-      {/* Browse the full catalogue */}
       <div className="reveal-section section-hidden mt-2">
         <ProductsPage />
-      </div>
-
-      {/* Personalised shopping */}
-      <div className="reveal-section section-hidden">
-        <PersonalizedRecommendations
-          title="Picked for you"
-          limit={12}
-          showHeader={true}
-          showStrategy={false}
-        />
-      </div>
-
-      {/* Specialist departments */}
-      <div className="reveal-section section-hidden">
-        <HandicraftsPage />
-      </div>
-      <div className="reveal-section section-hidden">
-        <WoodenUtensilsPage />
       </div>
 
       {/* ── Floating Action Buttons ── */}
