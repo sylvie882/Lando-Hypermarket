@@ -491,6 +491,11 @@ const Header: React.FC = () => {
                 </Link>
               </div>
             </div>
+            <Link href="/support" className="mb-2 flex flex-col rounded-md bg-[#FFF5E8] px-3 py-2 leading-tight text-[#8A4B10]" aria-label="New customer offer: Get 5% off your first order. No account needed — check out as a guest or sign up.">
+              <span className="text-[9px] font-bold uppercase tracking-wide">New customer offer</span>
+              <span className="text-[11px] font-extrabold">Get 5% off your first order</span>
+              <span className="text-[9px] font-medium">No account needed — check out as a guest or sign up.</span>
+            </Link>
             <div className="flex items-center gap-2">
               <div className="flex-1 relative" ref={searchRef}>
                 <form onSubmit={handleSearchSubmit} role="search">
