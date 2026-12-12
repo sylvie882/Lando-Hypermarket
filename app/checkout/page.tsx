@@ -56,6 +56,7 @@ const CheckoutPage: React.FC = () => {
   const [appliedPromo, setAppliedPromo] = useState<any>(null);
   const [appliedDiscount, setAppliedDiscount] = useState<number>(0);
   const [currentOrderId, setCurrentOrderId] = useState<number | null>(null);
+  const [currentOrderNumber, setCurrentOrderNumber] = useState<string>('');
 
   // Payment — M-Pesa only
   const [paymentDetails, setPaymentDetails] = useState<any>({
@@ -210,6 +211,7 @@ const CheckoutPage: React.FC = () => {
       const orderId = createdOrder?.id;
       // The backend is authoritative for first-order eligibility and discount.
       setAppliedDiscount(Number(createdOrder?.discount || 0));
+      setCurrentOrderNumber(createdOrder?.order_number || '');
 
       if (!orderId) {
         throw new Error('No order ID returned from server');
@@ -265,10 +267,15 @@ const CheckoutPage: React.FC = () => {
 
   const handlePaymentComplete = () => {
     if (currentOrderId) {
-      router.push(`/orders/${currentOrderId}`);
+      if (!isAuthenticated) {
+        toast.success('Payment submitted. Use your order number and checkout email to track your guest order.');
+        router.push('/track-order');
+      } else {
+        router.push(`/orders/${currentOrderId}`);
+      }
     } else {
       toast.error('Order ID not found');
-      router.push('/orders');
+      router.push(isAuthenticated ? '/orders' : '/track-order');
     }
   };
 
@@ -712,7 +719,7 @@ const CheckoutPage: React.FC = () => {
                 <div className="space-y-6">
                   {/* Order summary preview */}
                   <div className="p-4 bg-gray-50 rounded-lg">
-                    <h3 className="font-semibold mb-2">Order #{currentOrderId}</h3>
+                    <h3 className="font-semibold mb-2">Order {currentOrderNumber || currentOrderId}</h3>
                     <p className="text-sm text-gray-600">Total amount: {formatKSH(total)}</p>
                   </div>
 
