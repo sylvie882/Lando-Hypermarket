@@ -290,7 +290,7 @@ const Header: React.FC = () => {
       <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${isScrolled ? 'shadow-md' : ''}`} role="banner">
         {/* CARREFOUR-STYLE DESKTOP HEADER: delivery modes, main search row, departments */}
         <div className="hidden md:block bg-gradient-to-b from-[#aebed2] via-[#e8edf3] to-white">
-          <div className="mx-auto max-w-[1440px] px-4 lg:px-5">
+          <div className="mx-auto max-w-[1440px] px-4">
             {/* Delivery modes — selectable fulfilment preference */}
             <div className="flex items-center justify-between gap-4 py-3">
               <div className="flex items-center gap-2">
