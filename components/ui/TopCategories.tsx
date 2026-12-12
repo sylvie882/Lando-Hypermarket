@@ -56,7 +56,7 @@ const TopCategories: React.FC<TopCategoriesProps> = ({ limit = 12, showHeader = 
   return (
     <section className={`mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-6 ${className}`}>
       {showHeader && (
-        <div className="mb-4 flex items-end justify-between border-b border-gray-200 pb-3">
+        <div className="mb-4 flex items-end justify-between pb-1">
           <div>
             <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#166534]">Explore the store</p>
             <h2 className="text-xl font-extrabold tracking-tight text-[#172033] md:text-2xl">Shop by department</h2>
@@ -80,7 +80,7 @@ const TopCategories: React.FC<TopCategoriesProps> = ({ limit = 12, showHeader = 
           {categories.map(category => {
             const src = imageUrl(category.image);
             return (
-              <Link key={category.id} href={`/categories/${category.slug}`} className="group w-[112px] flex-none snap-start overflow-hidden bg-transparent transition-opacity hover:opacity-90 sm:w-[140px] md:w-[156px]">
+              <Link key={category.id} href={`/categories/${category.slug}`} className="group w-[112px] flex-none snap-start overflow-hidden rounded-md border border-gray-200 bg-white transition-colors hover:border-gray-300 sm:w-[140px] md:w-[156px]">
                 <div className="flex h-28 items-center justify-center bg-transparent p-1 sm:h-32 md:h-36">
                   {src ? <img src={src} alt={category.name} loading="lazy" className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"/> : <span className="text-2xl font-semibold text-gray-300">{category.name.slice(0,1)}</span>}
                 </div>
