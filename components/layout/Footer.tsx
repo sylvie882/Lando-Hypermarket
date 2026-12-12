@@ -38,7 +38,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-gray-900 text-gray-300" itemScope itemType="https://schema.org/WPFooter">
+    <footer className="bg-white text-gray-700" itemScope itemType="https://schema.org/WPFooter">
       
       {/* Trust Badges Strip */}
       <div className="border-b border-gray-800" style={{ background: '#003875' }}>
@@ -60,7 +60,7 @@ export default function Footer() {
       </div>
 
       {/* Main Footer */}
-      <div className="mx-auto px-4 sm:px-6 lg:px-12 py-10">
+      <div className="mx-auto bg-white px-4 py-10 text-gray-700 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           
           {/* Brand Column */}
@@ -68,7 +68,7 @@ export default function Footer() {
             <Link href="/" className="inline-block -ml-2 mb-4" aria-label="Home">
               <Image src="/logo10.png" alt="Lando Hypermarket Kenya" width={160} height={55} className="object-contain w-[150px] h-[55px]" style={{ mixBlendMode: "multiply" }} />
             </Link>
-            <p className="text-sm text-gray-400 leading-relaxed mb-5">
+            <p className="text-sm text-gray-600 leading-relaxed mb-5">
               Kenya's premier online hypermarket. Fresh farm produce, household essentials & more — delivered fast across Nairobi.
             </p>
             <div className="space-y-2.5 mb-5">
@@ -95,7 +95,7 @@ export default function Footer() {
                 { icon: Youtube, label: 'YouTube', href: '#' },
               ].map(s => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
-                  className="w-8 h-8 rounded flex items-center justify-center transition-all bg-gray-800 hover:bg-blue-700" aria-label={s.label}>
+                  className="w-8 h-8 rounded flex items-center justify-center transition-all bg-gray-100 hover:bg-blue-700" aria-label={s.label}>
                   <s.icon size={15} className="text-gray-400 hover:text-white" />
                 </a>
               ))}
@@ -145,8 +145,8 @@ export default function Footer() {
               <div className="flex items-center gap-2.5">
                 <Clock size={13} className="flex-shrink-0" style={{ color: '#FFD100' }} />
                 <div>
-                  <p className="text-sm text-white font-bold">Mon – Sun</p>
-                  <p className="text-xs text-gray-500">6:00 AM – 11:00 PM</p>
+                  <p className="text-sm text-gray-900 font-bold">Mon – Sun</p>
+                  <p className="text-xs text-gray-600">6:00 AM – 11:00 PM</p>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
@@ -160,7 +160,7 @@ export default function Footer() {
             <h3 className="text-xs font-black uppercase tracking-wider mb-3" style={{ color: '#FFD100' }}>We Accept</h3>
             <div className="flex flex-wrap gap-2">
               {['M-Pesa', 'Visa', 'Mastercard', 'Cash'].map(m => (
-                <span key={m} className="px-2.5 py-1 text-xs bg-gray-800 text-gray-300 rounded border border-gray-700 font-bold">{m}</span>
+                <span key={m} className="px-2.5 py-1 text-xs bg-gray-100 text-gray-700 rounded border border-gray-200 font-bold">{m}</span>
               ))}
             </div>
             <div className="mt-4 p-3 rounded border" style={{ background: 'rgba(0,78,154,0.15)', borderColor: 'rgba(0,78,154,0.4)' }}>
