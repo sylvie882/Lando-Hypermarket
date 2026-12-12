@@ -110,11 +110,9 @@ const CartPage: React.FC = () => {
   });
 
   useEffect(() => {
-    if (isAuthenticated) {
-      fetchCart();
-    } else {
-      setIsLoading(false);
-    }
+    // Guest and signed-in customers use the same cart endpoint; the API client
+    // supplies either the auth token or the persistent X-Guest-Id header.
+    fetchCart();
   }, [isAuthenticated]);
 
   const fetchCart = async () => {
@@ -336,24 +334,6 @@ const CartPage: React.FC = () => {
       window.removeEventListener('cart:itemRemoved', handleCartUpdate);
     };
   }, []);
-
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center max-w-md mx-auto">
-          <ShoppingBag size={64} className="mx-auto text-gray-300 mb-6" />
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Please Login</h1>
-          <p className="text-gray-600 mb-6">Login to view your shopping cart</p>
-          <Link
-            href="/auth/login"
-            className="inline-flex items-center justify-center bg-green-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-green-700 transition-colors"
-          >
-            Login to Continue
-          </Link>
-        </div>
-      </div>
-    );
-  }
 
   if (isLoading) {
     return (
