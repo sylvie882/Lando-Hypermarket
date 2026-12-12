@@ -84,106 +84,69 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white pb-20 md:pb-0">
-      {/* ── Banner ── */}
-      <section className="-mt-2 pt-0 sm:pt-2 md:pt-4 pb-0 overflow-hidden">
+      {/* Storefront hero — campaign banners remain admin-managed */}
+      <section className="pt-2 md:pt-4 pb-3 overflow-hidden">
         <div className="mx-auto px-4 sm:px-6 lg:px-12 w-full">
           {offers.length > 0 && <OffersTickerStrip offers={offers} />}
           <BannerCarousel
-            height={{ mobile: '300px', desktop: '500px' }}
+            height={{ mobile: '280px', desktop: '460px' }}
             rounded={false}
           />
         </div>
       </section>
 
-      {/* ── Top Categories - Now showing 12 ── */}
-      <div className="reveal-section section-hidden">
+      {/* Everyday shopping benefits */}
+      <section className="border-y border-gray-100 bg-[#F5FAF6]">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 py-3 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
+          <div className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"><span className="text-[#166534]">✦</span><span>Fresh picks, every day</span></div>
+          <div className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"><span className="text-[#166534]">✓</span><span>Secure checkout</span></div>
+          <div className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"><span className="text-[#166534]">▣</span><span>Pay with M-Pesa</span></div>
+          <div className="flex items-center gap-2.5 text-sm font-semibold text-gray-800"><span className="text-[#166534]">⌖</span><span>Convenient local delivery</span></div>
+        </div>
+      </section>
+
+      {/* Shop by department */}
+      <div className="reveal-section section-hidden pt-7 md:pt-10">
         <TopCategories limit={12} showHeader={true} />
       </div>
 
-      {/* ── New Arrivals ── */}
-      <div className="reveal-section section-hidden">
-        <NewArrivals limit={48} showHeader={true} />
-      </div>
-
-      {/* ── Promotional Banners ── */}
+      {/* Live campaigns and offers managed from admin */}
       <div className="reveal-section section-hidden">
         <PromoBanners limit={15} />
       </div>
 
-      {/* ── All Products ── */}
+      {/* Popular products */}
+      <div className="reveal-section section-hidden">
+        <FeaturedProducts limit={12} showHeader={true} title="Popular in store" />
+      </div>
+
+      {/* Recently added products */}
+      <div className="reveal-section section-hidden">
+        <NewArrivals limit={24} showHeader={true} />
+      </div>
+
+      {/* Browse the full catalogue */}
       <div className="reveal-section section-hidden mt-2">
         <ProductsPage />
       </div>
 
-      {/* ── Featured Products ── */}
-      <div className="reveal-section section-hidden">
-        <FeaturedProducts limit={12} showHeader={true} />
-      </div>
-
-      {/* ── Handicrafts ── */}
-      <div className="reveal-section section-hidden">
-        <HandicraftsPage />
-      </div>
-
-      {/* ── Personalized Recommendations ── */}
+      {/* Personalised shopping */}
       <div className="reveal-section section-hidden">
         <PersonalizedRecommendations
-          title="Recommended For You"
+          title="Picked for you"
           limit={12}
           showHeader={true}
           showStrategy={false}
         />
       </div>
 
-      {/* ── Wooden Utensils ── */}
+      {/* Specialist departments */}
+      <div className="reveal-section section-hidden">
+        <HandicraftsPage />
+      </div>
       <div className="reveal-section section-hidden">
         <WoodenUtensilsPage />
       </div>
-
-      {/* ── Promotional Banner ── */}
-      <section className="py-8 sm:py-10 md:py-12 reveal-section section-hidden">
-        <div className="mx-auto px-4 sm:px-6 lg:px-12 w-full">
-          <div className="relative rounded-2xl overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br bg-orange-600" />
-            <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-white/5 blur-xl" />
-            <div className="absolute -bottom-10 -left-10 w-52 h-52 rounded-full bg-emerald-400/20 blur-lg" />
-            <div className="absolute top-1/2 right-1/4 w-32 h-32 rounded-full bg-yellow-400/10" />
-
-            <div className="relative z-10 p-6 md:p-8 lg:p-10">
-              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div className="text-white">
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/15 rounded-full mb-4 backdrop-blur-sm border border-white/20 text-sm font-medium">
-                    <MessageCircle size={14} />
-                    Weekend Special
-                  </div>
-                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-2 leading-tight">
-                    Fresh Produce Sale!
-                  </h3>
-                  <p className="text-base md:text-lg opacity-85 mb-6 max-w-md">
-                    Up to 50% off on organic fruits &amp; vegetables. Limited time offer — shop before it&apos;s gone.
-                  </p>
-                  <Link
-                    href="/deals"
-                    className="inline-flex items-center gap-2 bg-white text-emerald-700 px-5 py-2.5 rounded-xl font-semibold hover:bg-emerald-50 transition-all duration-200 shadow-lg hover:shadow-xl text-sm md:text-base group"
-                  >
-                    Shop Now
-                    <ArrowUp size={16} className="group-hover:translate-x-1 transition-transform duration-200" />
-                  </Link>
-                </div>
-
-                <div className="flex-shrink-0">
-                  <div className="w-28 h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white/20">
-                    <div className="text-center text-white">
-                      <div className="text-4xl md:text-5xl font-bold leading-none">50%</div>
-                      <div className="text-sm font-semibold tracking-widest opacity-90 mt-1">OFF</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ── Floating Action Buttons ── */}
       <div className="fixed bottom-20 md:bottom-6 right-4 z-40 flex flex-col items-end gap-3">

@@ -117,10 +117,10 @@ const ProductCard: React.FC<ProductCardProps> = ({
     if (!imagePath)
       return `https://via.placeholder.com/400x400/E8F0FB/004E9A?text=Product`;
     if (imagePath.startsWith('http'))
-      return `${imagePath}${imagePath.includes('?') ? '&' : '?'}t=${ts}&w=400&h=400&fit=crop`;
+      return `${imagePath}${imagePath.includes('?') ? '&' : '?'}t=${ts}`;
     let clean = imagePath.startsWith('/') ? imagePath.substring(1) : imagePath;
     if (!clean.startsWith('storage/')) clean = `storage/${clean}`;
-    return `${baseUrl}/${clean}?t=${ts}&w=400&h=400&fit=crop`;
+    return `${baseUrl}/${clean}?t=${ts}`;
   }, [product.main_image, product.thumbnail, product.updated_at]);
 
   const handleAddToCart = async () => {
@@ -177,14 +177,14 @@ const ProductCard: React.FC<ProductCardProps> = ({
       itemType="https://schema.org/Product"
     >
       {/* Image Section */}
-      <div className="relative w-full aspect-[4/5] overflow-hidden bg-[#F7F7F5]">
+      <div className="relative w-full aspect-square overflow-hidden bg-white">
 
         {/* Discount Badge */}
         {discountPercentage > 0 && (
           <div className="absolute top-2 left-2 z-30">
             <span
               className="text-[10px] sm:text-xs font-black px-2 py-1 text-white"
-              style={{ background: '#E3000B', borderRadius: '4px' }}
+              style={{ background: '#D71920', borderRadius: '4px' }}
             >
               -{discountPercentage}%
             </span>
@@ -196,7 +196,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
           <div className="absolute top-2 left-2 z-30">
             <span
               className="text-[10px] sm:text-xs font-black px-2 py-1 text-white"
-              style={{ background: '#004E9A', borderRadius: '4px' }}
+              style={{ background: '#166534', borderRadius: '4px' }}
             >
               NEW
             </span>
@@ -253,7 +253,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
           onClick={() => onViewTrack?.(product.id)}
         >
           {!imageLoaded && !imageError && (
-            <div className="absolute inset-0 bg-gray-100 animate-pulse" />
+            <div className="absolute inset-0 bg-[#F7FAF7] animate-pulse" />
           )}
           <div
             className={`w-full h-full transition-all duration-300 ${
@@ -265,7 +265,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
               alt={product.name || 'Product'}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 16vw"
-              className="object-contain p-2 sm:p-3 transition-transform duration-300"
+              className="object-contain p-3 sm:p-4 transition-transform duration-300"
               onLoad={() => setImageLoaded(true)}
               onError={() => { setImageError(true); setImageLoaded(true); }}
               loading={isPriority ? undefined : 'lazy'}
@@ -290,9 +290,9 @@ const ProductCard: React.FC<ProductCardProps> = ({
               isAddingToCart ? 'opacity-70' : 'hover:scale-110'
             }`}
             style={{
-              background: isHovered ? '#004E9A' : 'white',
-              color: isHovered ? 'white' : '#004E9A',
-              border: '1px solid #004E9A',
+              background: isHovered ? '#166534' : 'white',
+              color: isHovered ? 'white' : '#166534',
+              border: '1px solid #166534',
               boxShadow: '0 2px 8px rgba(0,0,0,0.10)',
             }}
             aria-label="Add to cart"
@@ -399,7 +399,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
           {discountPercentage > 0 && (
             <span
               className="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded"
-              style={{ background: '#FFF0F0', color: '#E3000B' }}
+              style={{ background: '#FFF1F1', color: '#D71920' }}
             >
               SAVE {discountPercentage}%
             </span>

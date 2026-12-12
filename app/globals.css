@@ -8,14 +8,14 @@
   :root {
     --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
     --font-display: 'Fraunces', Georgia, serif;
-    --color-brand: #004E9A;
-    --color-brand-dark: #003875;
-    --color-brand-light: #E8F0FB;
-    --color-accent: #E3000B;
-    --color-accent-dark: #B8000A;
-    --color-accent-light: #FFF0F0;
+    --color-brand: #166534;
+    --color-brand-dark: #14532D;
+    --color-brand-light: #ECFDF3;
+    --color-accent: #D71920;
+    --color-accent-dark: #A9141B;
+    --color-accent-light: #FFF1F1;
     --color-surface: #FFFFFF;
-    --color-yellow: #FFD100;
+    --color-yellow: #FFC72C;
     --radius-card: 0;
     --shadow-card: none;
     --shadow-card-hover: none;
