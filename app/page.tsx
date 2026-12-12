@@ -6,20 +6,13 @@ import TopCategories from '@/components/ui/TopCategories';
 import FeaturedProducts from '@/components/ui/FeaturedProducts';
 import NewArrivals from '@/components/ui/NewArrivals';
 import ProductsPage from '@/components/ui/ProductsPage';
-import OffersTickerStrip from '@/components/ui/OffersTickerStrip';
+import TopDeals from '@/components/ui/TopDeals';
 import { api } from '@/lib/api';
 
 import {
   ArrowUp, MessageCircle, MessageSquare, X
 } from 'lucide-react';
 import Link from 'next/link';
-
-interface OfferItem {
-  id: number;
-  name: string;
-  price: string;
-  badge: string;
-}
 
 const HomePage: React.FC = () => {
   useEffect(() => {
@@ -33,7 +26,6 @@ const HomePage: React.FC = () => {
 
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [showChatModal, setShowChatModal] = useState(false);
-  const [offers, setOffers] = useState<OfferItem[]>([]);
 
   const whatsappNumber = '+254716354589';
   const whatsappMessage = encodeURIComponent('Hello! I have a question about your products.');
@@ -41,24 +33,6 @@ const HomePage: React.FC = () => {
 
   const scrollToTop = useCallback(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
-  // Fetch featured products for the offers ticker
-  useEffect(() => {
-    api.products.getFeatured()
-      .then((res) => {
-        const data = res.data?.data ?? res.data ?? [];
-        const mapped: OfferItem[] = data
-          .filter((p: any) => p.is_active && p.is_featured)
-          .map((p: any) => ({
-            id: p.id,
-            name: p.name,
-            price: `KES ${Number(p.final_price).toLocaleString()}`,
-            badge: p.discounted_price ? 'SALE' : 'FEATURED',
-          }));
-        setOffers(mapped);
-      })
-      .catch(console.error);
   }, []);
 
   useEffect(() => {
@@ -92,7 +66,6 @@ const HomePage: React.FC = () => {
       {/* Main campaign hero — images and links remain managed in the admin */}
       <section className="bg-white pt-4 pb-2">
         <div className="mx-auto w-full max-w-[1440px] px-3 sm:px-5 lg:px-6">
-          {offers.length > 0 && <OffersTickerStrip offers={offers} />}
           <BannerCarousel height={{ mobile: '240px', desktop: '420px' }} rounded={false} />
         </div>
       </section>
@@ -109,6 +82,10 @@ const HomePage: React.FC = () => {
 
       <section className="reveal-section section-hidden py-7 md:py-9">
         <TopCategories limit={12} showHeader={true} />
+      </section>
+
+      <section className="reveal-section section-hidden py-2">
+        <TopDeals limit={12} showHeader={true} />
       </section>
 
       <div className="reveal-section section-hidden py-2">

@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { api } from '@/lib/api';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface CategoryData {
   id: number;
@@ -25,6 +25,7 @@ interface TopCategoriesProps {
 const TopCategories: React.FC<TopCategoriesProps> = ({ limit = 12, showHeader = true, className = '' }) => {
   const [categories, setCategories] = useState<CategoryData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const railRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -43,35 +44,54 @@ const TopCategories: React.FC<TopCategoriesProps> = ({ limit = 12, showHeader = 
 
   const imageUrl = (path?: string | null) => {
     if (!path) return '';
-    if (/^https?:\/\//i.test(path)) return path;
+    if (path.startsWith('http://') || path.startsWith('https://')) return path;
     const clean = path.replace(/^\//, '').replace(/^storage\//, '');
     return api.getImageUrl(clean, '');
   };
 
+  const scroll = (direction: 'left' | 'right') => {
+    railRef.current?.scrollBy({ left: direction === 'left' ? -420 : 420, behavior: 'smooth' });
+  };
+
   return (
     <section className={`mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-6 ${className}`}>
-      {showHeader && <div className="mb-5 flex items-end justify-between border-b border-gray-200 pb-3">
-        <div><p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#166534]">Explore the store</p>
-          <h2 className="text-xl font-extrabold tracking-tight text-[#172033] md:text-2xl">Shop by department</h2></div>
-        <Link href="/categories" className="inline-flex items-center gap-1 text-sm font-bold text-[#166534] hover:text-[#14532d]">All categories <ArrowRight size={15}/></Link>
-      </div>}
+      {showHeader && (
+        <div className="mb-4 flex items-end justify-between border-b border-gray-200 pb-3">
+          <div>
+            <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#166534]">Explore the store</p>
+            <h2 className="text-xl font-extrabold tracking-tight text-[#172033] md:text-2xl">Shop by department</h2>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link href="/categories" className="inline-flex items-center gap-1 text-sm font-bold text-[#166534] hover:text-[#14532d]">All categories <ArrowRight size={15}/></Link>
+            <div className="hidden items-center gap-1 sm:flex">
+              <button type="button" onClick={() => scroll('left')} aria-label="Scroll categories left" className="flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 hover:border-[#166534] hover:text-[#166534]"><ChevronLeft size={17}/></button>
+              <button type="button" onClick={() => scroll('right')} aria-label="Scroll categories right" className="flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 hover:border-[#166534] hover:text-[#166534]"><ChevronRight size={17}/></button>
+            </div>
+          </div>
+        </div>
+      )}
 
-      {isLoading ? <div className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-        {Array.from({length:6}).map((_,i)=><div key={i} className="h-36 animate-pulse bg-gray-100/60 md:h-44"/>)}
-      </div> : categories.length > 0 ? <div className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 lg:gap-x-7">
-        {categories.map(category => {
-          const src=imageUrl(category.image);
-          return <Link key={category.id} href={`/categories/${category.slug}`} className="group min-w-0 overflow-hidden bg-transparent transition-opacity hover:opacity-90">
-            <div className="flex h-32 items-center justify-center bg-transparent p-2 sm:h-36 md:h-40">
-              {src ? <img src={src} alt={category.name} loading="lazy" className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"/> : <span className="text-2xl font-semibold text-gray-300">{category.name.slice(0,1)}</span>}
-            </div>
-            <div className="flex min-h-11 items-center justify-center gap-2 px-1 py-2 text-center">
-              <span className="line-clamp-2 text-sm font-semibold text-[#263449] group-hover:text-[#166534]">{category.name}</span>
-              
-            </div>
-          </Link>;
-        })}
-      </div> : null}
+      {isLoading ? (
+        <div className="flex gap-5 overflow-hidden">
+          {Array.from({length:7}).map((_,i)=><div key={i} className="h-36 w-28 flex-none animate-pulse bg-gray-100/60 sm:w-36 md:h-40 md:w-40"/>)}
+        </div>
+      ) : categories.length > 0 ? (
+        <div ref={railRef} className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5 md:gap-6">
+          {categories.map(category => {
+            const src = imageUrl(category.image);
+            return (
+              <Link key={category.id} href={`/categories/${category.slug}`} className="group w-[112px] flex-none snap-start overflow-hidden bg-transparent transition-opacity hover:opacity-90 sm:w-[140px] md:w-[156px]">
+                <div className="flex h-28 items-center justify-center bg-transparent p-1 sm:h-32 md:h-36">
+                  {src ? <img src={src} alt={category.name} loading="lazy" className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"/> : <span className="text-2xl font-semibold text-gray-300">{category.name.slice(0,1)}</span>}
+                </div>
+                <div className="flex min-h-10 items-center justify-center px-1 py-2 text-center">
+                  <span className="line-clamp-2 text-xs font-semibold text-[#263449] group-hover:text-[#166534] sm:text-sm">{category.name}</span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      ) : null}
     </section>
   );
 };
