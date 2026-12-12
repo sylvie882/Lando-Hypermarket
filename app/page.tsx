@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState, useCallback } from 'react';
 import BannerCarousel from '@/components/ui/BannerCarousel';
-import PromoBanners from '@/components/ui/PromoBanners';
 import TopCategories from '@/components/ui/TopCategories';
 import FeaturedProducts from '@/components/ui/FeaturedProducts';
 import NewArrivals from '@/components/ui/NewArrivals';
@@ -90,10 +89,6 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white pb-20 md:pb-0">
-      <div className="reveal-section section-hidden">
-        <PromoBanners limit={8} />
-      </div>
-
       {/* Main campaign hero — images and links remain managed in the admin */}
       <section className="bg-white pt-4 pb-2">
         <div className="mx-auto w-full max-w-[1440px] px-3 sm:px-5 lg:px-6">

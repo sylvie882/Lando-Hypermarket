@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { api } from '@/lib/api';
-import { ArrowRight, ShoppingBasket } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface CategoryData {
   id: number;
@@ -56,18 +56,18 @@ const TopCategories: React.FC<TopCategoriesProps> = ({ limit = 12, showHeader = 
         <Link href="/categories" className="inline-flex items-center gap-1 text-sm font-bold text-[#166534] hover:text-[#14532d]">All categories <ArrowRight size={15}/></Link>
       </div>}
 
-      {isLoading ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-        {Array.from({length:6}).map((_,i)=><div key={i} className="h-36 animate-pulse rounded-md bg-gray-100 md:h-44"/>)}
-      </div> : categories.length > 0 ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 lg:gap-4">
+      {isLoading ? <div className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        {Array.from({length:6}).map((_,i)=><div key={i} className="h-36 animate-pulse bg-gray-100/60 md:h-44"/>)}
+      </div> : categories.length > 0 ? <div className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 lg:gap-x-7">
         {categories.map(category => {
           const src=imageUrl(category.image);
-          return <Link key={category.id} href={`/categories/${category.slug}`} className="group min-w-0 overflow-hidden rounded-md border border-[#edf0ed] bg-white transition-shadow hover:shadow-md">
-            <div className="flex h-32 items-center justify-center bg-[#f7f9f7] p-3 sm:h-36 md:h-40">
-              {src ? <img src={src} alt={category.name} loading="lazy" className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"/> : <ShoppingBasket size={34} className="text-[#166534]"/>}
+          return <Link key={category.id} href={`/categories/${category.slug}`} className="group min-w-0 overflow-hidden bg-transparent transition-opacity hover:opacity-90">
+            <div className="flex h-32 items-center justify-center bg-transparent p-2 sm:h-36 md:h-40">
+              {src ? <img src={src} alt={category.name} loading="lazy" className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"/> : <span className="text-2xl font-semibold text-gray-300">{category.name.slice(0,1)}</span>}
             </div>
-            <div className="flex min-h-11 items-center justify-between gap-2 px-3 py-2">
-              <span className="line-clamp-2 text-sm font-bold text-[#263449] group-hover:text-[#166534]">{category.name}</span>
-              <ArrowRight size={14} className="flex-shrink-0 text-gray-400 group-hover:text-[#166534]"/>
+            <div className="flex min-h-11 items-center justify-center gap-2 px-1 py-2 text-center">
+              <span className="line-clamp-2 text-sm font-semibold text-[#263449] group-hover:text-[#166534]">{category.name}</span>
+              
             </div>
           </Link>;
         })}
