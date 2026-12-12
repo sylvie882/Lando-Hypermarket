@@ -127,6 +127,17 @@ class ApiService {
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
         }
+
+        // Keep a stable anonymous cart identity so guests can shop and check out
+        // without creating an account. The backend reads this as X-Guest-Id.
+        if (typeof window !== 'undefined') {
+          let guestId = localStorage.getItem('lando_guest_id');
+          if (!guestId) {
+            guestId = `lando-web-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            localStorage.setItem('lando_guest_id', guestId);
+          }
+          config.headers['X-Guest-Id'] = guestId;
+        }
         
         // Handle FormData vs JSON content types
         if (config.data instanceof FormData) {
