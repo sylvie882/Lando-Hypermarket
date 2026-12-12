@@ -325,7 +325,7 @@ const Header: React.FC = () => {
             {/* Logo, delivery location, search, country, account and cart */}
             <div className="flex min-h-[82px] items-center gap-5 py-3">
               <Link href="/" className="w-[142px] flex-shrink-0" aria-label="Home">
-                <Image src="/logo10.png" alt="Lando Hypermarket" width={190} height={64} className="h-[58px] w-full object-contain" priority />
+                <Image src="/logo10.png" alt="Lando Hypermarket" width={190} height={64} className="h-[58px] w-full object-contain" style={{ mixBlendMode: "multiply" }} priority />
               </Link>
 
               <button onClick={getLocation} className="flex w-[175px] flex-shrink-0 items-center gap-2 text-left text-[#26364f] hover:text-[#166534]" aria-label="Set delivery location">
