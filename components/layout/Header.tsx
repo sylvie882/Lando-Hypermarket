@@ -279,103 +279,85 @@ const Header: React.FC = () => {
     <>
       <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${isScrolled ? 'shadow-md' : ''}`} role="banner">
 
-        {/* SERVICE & ANNOUNCEMENT STRIP */}
-        <div className="hidden md:block bg-[#F7F8F5] border-b border-gray-100">
-          <div className="mx-auto max-w-[1440px] px-6 lg:px-10 min-h-[38px] flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 text-xs font-semibold text-gray-700">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white border border-gray-200 px-3 py-1.5">
-                <Truck size={14} className="text-[#166534]" /> Scheduled delivery
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white border border-gray-200 px-3 py-1.5">
-                <Flame size={14} className="text-[#D97706]" /> Express delivery
-              </span>
+        {/* CARREFOUR-STYLE DESKTOP HEADER: delivery modes, main search row, departments */}
+        <div className="hidden md:block bg-gradient-to-b from-[#aebed2] via-[#e8edf3] to-white">
+          <div className="mx-auto max-w-[1440px] px-4 lg:px-5">
+            {/* Delivery modes row */}
+            <div className="flex items-center gap-2 py-3">
+              <button type="button" className="h-12 min-w-[168px] inline-flex items-center justify-center gap-2 rounded-md border-2 border-[#243b70] bg-[#243b70] px-4 text-white text-sm font-extrabold shadow-sm">
+                <Truck size={22} /> Scheduled
+              </button>
+              <button type="button" className="h-12 min-w-[168px] inline-flex items-center justify-center gap-2 rounded-md border-2 border-[#d5a928] bg-white px-4 text-[#304a7d] text-sm font-extrabold shadow-sm">
+                <Truck size={22} /> Express
+              </button>
+              <button type="button" className="relative h-12 min-w-[168px] inline-flex items-center justify-center gap-2 rounded-md border-2 border-[#c51d32] bg-white px-4 text-[#b5162b] text-sm font-extrabold shadow-sm">
+                <span className="absolute -top-2.5 right-8 rounded-full bg-[#303030] px-2 py-0.5 text-[9px] italic text-white">30 Mins</span>
+                <Flame size={23} fill="currentColor" /> Rapid
+              </button>
             </div>
-            <p className="text-xs font-medium text-gray-600 text-center">Your everyday essentials, delivered to your door.</p>
-            <div className="flex items-center gap-4 text-xs font-semibold text-gray-600">
-              <Link href="/help" className="hover:text-[#166534] transition-colors">Help Centre</Link>
-              <Link href="/contact" className="hover:text-[#166534] transition-colors">Contact</Link>
-            </div>
-          </div>
-        </div>
 
-        {/* MAIN BAR */}
-        <div className="hidden md:block bg-white">
-          <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-            <div className="flex items-center gap-5 lg:gap-7 py-3.5">
-{/* LOGO - Offset container padding */}
-<Link href="/" className="flex-shrink-0" aria-label="Home">
-  <Image src="/logo10.png" alt="Lando Hypermarket" width={220} height={74} className="object-contain w-[190px] h-[64px]" priority />
-</Link>
-              <button onClick={getLocation} className="flex items-center gap-1.5 text-gray-700 hover:text-[#166534] transition-colors flex-shrink-0 py-2 px-2 rounded-lg hover:bg-green-50" aria-label="Set delivery location">
-                <MapPin size={16} className="flex-shrink-0" style={{ color: '#166534' }} />
-                <div className="text-left">
-                  <div className="text-[10px] text-gray-400 leading-none mb-0.5">Deliver to</div>
-                  <div className="flex items-center gap-0.5">
-                    <span className="text-xs font-bold text-gray-800 max-w-[90px] truncate">{isLocating ? 'Detecting…' : location}</span>
-                    <ChevronDown size={11} className="text-gray-400"/>
-                  </div>
-                </div>
+            {/* Logo, delivery location, search, country, account and cart */}
+            <div className="flex min-h-[82px] items-center gap-5 py-3">
+              <Link href="/" className="w-[142px] flex-shrink-0" aria-label="Home">
+                <Image src="/logo10.png" alt="Lando Hypermarket" width={190} height={64} className="h-[58px] w-full object-contain" priority />
+              </Link>
+
+              <button onClick={getLocation} className="flex w-[175px] flex-shrink-0 items-center gap-2 text-left text-[#26364f] hover:text-[#166534]" aria-label="Set delivery location">
+                <MapPin size={20} className="flex-shrink-0 text-[#243b70]" />
+                <span className="min-w-0">
+                  <span className="block text-[11px] font-bold text-[#34445e]">Deliver to</span>
+                  <span className="flex items-center gap-1 text-xs font-extrabold">
+                    <span className="max-w-[135px] truncate">{isLocating ? 'Detecting…' : location}</span>
+                    <ChevronDown size={13} />
+                  </span>
+                </span>
               </button>
 
-              <div className="flex-1 relative" ref={searchRef}>
+              <div className="relative min-w-[220px] flex-1" ref={searchRef}>
                 <form onSubmit={handleSearchSubmit} role="search" aria-label="Search products">
-                  <div className="flex items-center bg-gray-100 rounded-full overflow-hidden">
-                    <input ref={searchInputRef} type="search"
-                      placeholder="Search 50,000+ items…"
-                      value={searchQuery} onChange={handleSearchChange}
-                      onFocus={() => { if (suggestions.length > 0) setShowSuggestions(true); }}
-                      className="flex-1 pl-5 pr-2 py-2.5 bg-transparent focus:outline-none text-sm text-gray-800 placeholder-gray-400 font-medium"
+                  <div className="flex h-[42px] items-center overflow-hidden rounded-lg border border-[#334b80] bg-white shadow-sm">
+                    <input ref={searchInputRef} type="search" placeholder="Search products and groceries…" value={searchQuery}
+                      onChange={handleSearchChange} onFocus={() => { if (suggestions.length > 0) setShowSuggestions(true); }}
+                      className="h-full min-w-0 flex-1 bg-transparent px-4 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none"
                       autoComplete="off" aria-autocomplete="list" aria-haspopup="listbox" />
-                    <button type="submit" className="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full m-0.5 transition-opacity hover:opacity-80" style={{ background: '#166534' }}>
-                      <Search size={16} className="text-white" />
+                    <button type="submit" className="flex h-full w-12 flex-shrink-0 items-center justify-center text-[#243b70] hover:bg-slate-50" aria-label="Search">
+                      <Search size={20} />
                     </button>
                   </div>
                 </form>
                 {showSuggestions && (
-                  <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-2xl border border-gray-100 z-[9999] overflow-hidden" role="listbox">
+                  <div className="absolute left-0 right-0 top-full z-[9999] mt-1 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-2xl" role="listbox">
                     {searchLoading ? (
-                      <div className="px-5 py-6 flex flex-col items-center gap-3">
-                        <div className="w-7 h-7 rounded-full border-2 border-green-200 border-t-green-700 animate-spin" />
-                        <p className="text-sm text-gray-500">Searching…</p>
-                      </div>
+                      <div className="px-5 py-6 text-center text-sm text-gray-500">Searching…</div>
                     ) : searchError ? (
-                      <div className="px-5 py-4 text-center">
-                        <p className="text-red-500 text-sm mb-2">{searchError}</p>
-                        <button onClick={() => fetchSuggestions(searchQuery)} className="text-sm text-[#166534] hover:underline">Retry</button>
-                      </div>
+                      <div className="px-5 py-4 text-center"><p className="mb-2 text-sm text-red-500">{searchError}</p><button onClick={() => fetchSuggestions(searchQuery)} className="text-sm font-semibold text-[#166534]">Retry</button></div>
                     ) : suggestions.length === 0 ? (
-                      <div className="px-5 py-4 text-center text-sm text-gray-500">No results for "<strong>{searchQuery}</strong>"</div>
+                      <div className="px-5 py-4 text-center text-sm text-gray-500">No results for “{searchQuery}”</div>
                     ) : (
                       <>
-                        <div className="px-4 py-2 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
-                          <span className="text-xs text-gray-400 font-medium">{suggestions.length} products found</span>
-                          <button onClick={handleSearchSubmit} className="text-xs font-bold hover:underline" style={{ color: '#166534' }}>View all</button>
+                        <div className="flex items-center justify-between border-b border-gray-100 bg-gray-50 px-4 py-2 text-xs text-gray-500">
+                          <span>{suggestions.length} products found</span>
+                          <button onClick={handleSearchSubmit} className="font-bold text-[#166534]">View all</button>
                         </div>
                         <div className="max-h-72 overflow-y-auto">
                           {suggestions.map((p: any) => (
-                            <button key={p.id} onClick={() => handleSuggestionClick(p)} disabled={isNavigating}
-                              className="w-full px-4 py-3 flex items-center gap-3 hover:bg-green-50 transition-colors border-b border-gray-50 last:border-0 text-left" role="option">
-                              <div className="w-11 h-11 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
-                                <img src={getProductImageUrl(p.thumbnail)} alt={p.name} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = '/images/placeholder.jpg'; }} />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <p className="text-sm font-semibold text-gray-900 truncate">{p.name}</p>
-                                <p className="text-sm font-bold mt-0.5" style={{ color: '#D71920' }}>{formatPrice(p.price)}</p>
-                              </div>
-                              <ChevronRight size={14} className="text-gray-300 flex-shrink-0" />
+                            <button key={p.id} onClick={() => handleSuggestionClick(p)} disabled={isNavigating} className="flex w-full items-center gap-3 border-b border-gray-50 px-4 py-3 text-left hover:bg-green-50 last:border-0" role="option">
+                              <img src={getProductImageUrl(p.thumbnail)} alt={p.name} className="h-11 w-11 rounded object-cover" onError={(e) => { (e.target as HTMLImageElement).src = '/images/placeholder.jpg'; }} />
+                              <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-gray-900">{p.name}</span><span className="mt-0.5 block text-sm font-bold text-[#D71920]">{formatPrice(p.price)}</span></span>
+                              <ChevronRight size={14} className="text-gray-400" />
                             </button>
                           ))}
                         </div>
-                        <button onClick={handleSearchSubmit} className="w-full px-4 py-3 text-sm font-bold border-t border-gray-100 transition-colors text-center" style={{ color: '#166534' }}>
-                          See all results for "{searchQuery}" →
-                        </button>
+                        <button onClick={handleSearchSubmit} className="w-full border-t border-gray-100 px-4 py-3 text-sm font-bold text-[#166534]">See all results for “{searchQuery}”</button>
                       </>
                     )}
                   </div>
                 )}
               </div>
 
-              {/* Account - Now updates immediately after login */}
+              <div className="flex flex-shrink-0 items-center gap-4 pl-1">
+                <span className="text-xl" aria-label="Kenya">🇰🇪</span>
+                {/* Account - Now updates immediately after login */}
               {isAuthenticated && (user || profile) ? (
                 <div className="relative flex-shrink-0">
                   <button onClick={() => setAccountMenuOpen(!accountMenuOpen)}
@@ -436,42 +418,25 @@ const Header: React.FC = () => {
                   <p className="text-xs font-bold text-white">Cart · {cartCount}</p>
                 </div>
               </Link>
-
+              </div>
             </div>
           </div>
         </div>
 
-        {/* CATEGORIES NAV - Desktop */}
-        <nav className="hidden md:block bg-white border-t border-gray-100" aria-label="Product categories">
-          <div className="w-full px-4 sm:px-6 lg:px-12">
-            <div className="flex items-center py-0 relative">
-              <button onClick={scrollLeft} className="absolute -left-1 z-20 p-1 text-gray-400 hover:text-gray-700 transition-colors" aria-label="Scroll left"><ChevronLeft size={22}/></button>
-              <div className="w-5 flex-shrink-0"/>
-              <div ref={scrollContainerRef} className="flex items-center overflow-x-auto scroll-smooth w-full" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-                <Link href="/" className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all border-b-2 ${pathname==='/'?'border-[#166534] text-[#166534]':'border-transparent text-gray-700 hover:text-[#166534] hover:border-green-200'}`}>
-                  <Home size={14}/> Home
+        {/* DEPARTMENT NAVIGATION — single clean row like Carrefour */}
+        <nav className="hidden md:block border-b border-gray-200 bg-white" aria-label="Product categories">
+          <div className="mx-auto max-w-[1440px] px-4 lg:px-5">
+            <div className="flex h-[48px] items-center gap-1 overflow-x-auto whitespace-nowrap" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+              <Link href="/products" className="mr-3 inline-flex h-full flex-shrink-0 items-center gap-2 pr-5 text-[13px] font-extrabold text-[#263b70] hover:text-[#166534]">
+                <LayoutGrid size={18} /> All Categories
+              </Link>
+              <Link href="/deals" className="flex h-full flex-shrink-0 items-center px-4 text-[13px] font-bold text-[#263b70] hover:text-[#166534]">Promotions</Link>
+              {categories.length > 0 ? categories.map(category => (
+                <Link key={category.id} href={`/categories/${category.slug}`}
+                  className={`flex h-full flex-shrink-0 items-center border-b-[3px] px-4 pt-[3px] text-[13px] font-bold transition-colors ${pathname === `/categories/${category.slug}` ? 'border-[#166534] text-[#166534]' : 'border-transparent text-[#263b70] hover:text-[#166534]'}`}>
+                  {category.name}
                 </Link>
-                <Link href="/products" className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all border-b-2 ${pathname==='/products'?'border-[#166534] text-[#166534]':'border-transparent text-gray-700 hover:text-[#166534] hover:border-green-200'}`}>
-                  All Products
-                </Link>
-                {/* <Link href="/deals" className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all border-b-2 border-transparent hover:border-red-300`} style={{ color: '#D71920' }}>
-                  🔥 Hot Deals
-                </Link> */}
-                <div className="w-px h-5 bg-gray-200 flex-shrink-0 mx-1"/>
-                
-                {categories.length > 0 ? categories.map(category => (
-                  <Link key={category.id} href={`/categories/${category.slug}`}
-                    className={`text-sm font-semibold px-3.5 py-3 whitespace-nowrap flex-shrink-0 transition-all border-b-2 ${
-                      pathname === `/categories/${category.slug}`
-                        ? 'border-[#166534] text-[#166534]'
-                        : 'border-transparent text-gray-700 hover:text-[#166534] hover:border-green-200'
-                    }`}>
-                    {category.name}
-                  </Link>
-                )) : [1,2,3,4,5].map(i => <div key={i} className="w-20 h-4 bg-gray-100 rounded animate-pulse flex-shrink-0 mx-2"/>)}
-              </div>
-              <div className="w-5 flex-shrink-0"/>
-              <button onClick={scrollRight} className="absolute -right-1 z-20 p-1 text-gray-400 hover:text-gray-700 transition-colors" aria-label="Scroll right"><ChevronRight size={22}/></button>
+              )) : <span className="px-4 text-xs text-gray-400">Loading departments…</span>}
             </div>
           </div>
         </nav>
