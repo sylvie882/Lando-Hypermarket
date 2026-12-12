@@ -11,7 +11,7 @@ interface TopDealsProps {
   className?: string;
 }
 
-const TopDeals: React.FC<TopDealsProps> = ({ limit = 12, showHeader = true, className = '' }) => {
+const TopDeals: React.FC<TopDealsProps> = ({ limit = 100, showHeader = true, className = '' }) => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -19,16 +19,26 @@ const TopDeals: React.FC<TopDealsProps> = ({ limit = 12, showHeader = true, clas
     let active = true;
     const loadDeals = async () => {
       try {
-        const [featuredResponse, latestResponse] = await Promise.all([
-          api.products.getFeatured(),
-          api.products.getAll({ per_page: Math.max(limit * 3, 36), sort: 'created_at', order: 'desc' }),
-        ]);
+        const firstResponse = await api.products.getDiscounted({ per_page: 100 });
         const unwrap = (response: any): Product[] => {
           const payload = response?.data?.data ?? response?.data ?? [];
           return Array.isArray(payload) ? payload : [];
         };
-        const merged = [...unwrap(featuredResponse), ...unwrap(latestResponse)];
-        const unique = Array.from(new Map(merged.map(product => [product.id, product])).values());
+
+        let allDiscounted = unwrap(firstResponse);
+        const pagination = firstResponse?.data;
+        const lastPage = Number(pagination?.last_page || pagination?.meta?.last_page || 1);
+        if (lastPage > 1) {
+          const remainingPages = await Promise.all(
+            Array.from({ length: lastPage - 1 }, (_, index) =>
+              api.products.getDiscounted({ per_page: 100, page: index + 2 })
+            )
+          );
+          allDiscounted = allDiscounted.concat(...remainingPages.map(unwrap));
+        }
+
+        // Keep every discounted product returned by the catalogue; remove duplicate IDs.
+        const unique = Array.from(new Map(allDiscounted.map(product => [product.id, product])).values());
         const deals = unique.filter(product => {
           const regular = Number(product.price || 0);
           const sale = Number(product.final_price || product.discounted_price || regular);
@@ -39,10 +49,10 @@ const TopDeals: React.FC<TopDealsProps> = ({ limit = 12, showHeader = true, clas
           const discountA = (Number(a.price) - saleA) / Number(a.price);
           const discountB = (Number(b.price) - saleB) / Number(b.price);
           return discountB - discountA;
-        }).slice(0, limit);
+        });
         if (active) setProducts(deals);
       } catch (error) {
-        console.error('Failed to load top deals:', error);
+        console.error('Failed to load discounted products:', error);
         if (active) setProducts([]);
       } finally {
         if (active) setLoading(false);
@@ -50,7 +60,7 @@ const TopDeals: React.FC<TopDealsProps> = ({ limit = 12, showHeader = true, clas
     };
     loadDeals();
     return () => { active = false; };
-  }, [limit]);
+  }, []);
 
   if (!loading && products.length === 0) return null;
 
@@ -58,7 +68,7 @@ const TopDeals: React.FC<TopDealsProps> = ({ limit = 12, showHeader = true, clas
     <section className={`bg-white ${className}`}>
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-6">
         {showHeader && (
-          <div className="mb-5 border-b border-gray-200 pb-3">
+          <div className="mb-5 pb-1">
             <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#D71920]">Limited-time savings</p>
             <h2 className="text-xl font-extrabold tracking-tight text-gray-900 md:text-2xl">Top deals</h2>
           </div>
