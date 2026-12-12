@@ -76,14 +76,16 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
       
       let bannerData: Banner[] = [];
       
-      if (response.data?.data) {
-        bannerData = response.data.data;
-      } else if (Array.isArray(response.data)) {
-        bannerData = response.data;
+      let payload: any = response.data;
+      for (let depth = 0; depth < 4; depth++) {
+        if (Array.isArray(payload)) { bannerData = payload; break; }
+        if (!payload || typeof payload !== 'object') break;
+        payload = payload.data ?? payload.banners ?? payload.items;
       }
+      if (!bannerData.length && Array.isArray(payload)) bannerData = payload;
       
       const activeBanners = bannerData
-        .filter(banner => banner.is_active === true)
+        .filter(banner => banner.is_active === true || banner.is_active === 1 || banner.is_active === '1' || banner.is_active === 'true')
         .sort((a, b) => a.order - b.order);
       
       setBanners(activeBanners);
@@ -106,12 +108,11 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
   }, [fetchBanners]);
 
   const getImageUrl = (banner: Banner, isMobile = false): string => {
-    const imagePath = (isMobile && banner.mobile_image_url)
-      ? banner.mobile_image_url
-      : (banner.image_url || banner.image);
-    // Laravel Storage::url may return /storage/...; resolve it against the API
-    // host instead of the website host so banners load in production.
-    return api.getImageUrl(imagePath, '/images/placeholder-banner.jpg');
+    const candidates = isMobile
+      ? [banner.mobile_image_url, banner.mobile_image, banner.image_url, banner.image, (banner as any).banner_image, (banner as any).image_path]
+      : [banner.image_url, banner.image, banner.mobile_image_url, banner.mobile_image, (banner as any).banner_image, (banner as any).image_path];
+    const imagePath = candidates.find(value => typeof value === 'string' && value.trim().length > 0);
+    return imagePath ? api.getImageUrl(imagePath, '/images/placeholder-banner.jpg') : '/images/placeholder-banner.jpg';
   };
 
   const nextSlide = useCallback(() => {

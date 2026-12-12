@@ -80,16 +80,6 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[1440px] px-3 py-4 sm:px-5 lg:px-6">
-        <div className="flex flex-col gap-1 rounded-lg bg-[#FFF5E8] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#A85B12]">New customer offer</p>
-            <p className="text-base font-extrabold text-[#704214]">Get 5% off your first order</p>
-          </div>
-          <p className="text-xs font-medium text-[#875A2A]">No account needed — check out as a guest or sign up.</p>
-        </div>
-      </section>
-
       <section className="reveal-section section-hidden py-7 md:py-9">
         <TopCategories limit={12} showHeader={true} />
       </section>

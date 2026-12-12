@@ -308,6 +308,9 @@ const Header: React.FC = () => {
               </div>
               <div className="ml-auto flex flex-shrink-0 items-center gap-6 text-[12px] font-semibold text-[#334155]">
                 <Link href="/support" className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[#166534]"><Phone size={14}/> Help &amp; Support</Link>
+                <Link href="/support" className="inline-flex items-center whitespace-nowrap rounded-full bg-[#FFF5E8] px-3 py-1.5 text-[11px] font-extrabold text-[#A85B12] hover:bg-[#FDEBD5]">
+                  5% OFF first order
+                </Link>
                 <button type="button" onClick={() => {
                   const promptEvent = (window as any).__landoInstallPrompt;
                   if (promptEvent) {

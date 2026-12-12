@@ -31,8 +31,15 @@ const TopCategories: React.FC<TopCategoriesProps> = ({ limit = 12, showHeader = 
     let active = true;
     api.categories.getTree()
       .then((response) => {
-        const roots: CategoryData[] = Array.isArray(response.data) ? response.data : [];
-        if (active) setCategories(roots.filter(c => c.is_active).sort((a,b) => (a.order || 0) - (b.order || 0)).slice(0, limit));
+        let payload: any = response.data;
+        for (let depth = 0; depth < 4; depth++) {
+          if (Array.isArray(payload)) break;
+          if (!payload || typeof payload !== 'object') { payload = []; break; }
+          payload = payload.data ?? payload.categories ?? payload.items;
+        }
+        const roots: CategoryData[] = Array.isArray(payload) ? payload : [];
+        if (active) setCategories(roots.filter(c => c.is_active === true || c.is_active === 1 || c.is_active === '1' || c.is_active === 'true')
+          .sort((a,b) => (a.order || 0) - (b.order || 0)).slice(0, limit));
       })
       .catch(error => {
         console.error('Failed to load homepage departments:', error);
@@ -42,9 +49,12 @@ const TopCategories: React.FC<TopCategoriesProps> = ({ limit = 12, showHeader = 
     return () => { active = false; };
   }, [limit]);
 
-  const imageUrl = (path?: string | null) => {
+  const imageUrl = (category: CategoryData) => {
+    const item = category as any;
+    const path = [item.image_url, item.image, item.thumbnail_url, item.thumbnail, item.icon_url, item.image_path]
+      .find(value => typeof value === 'string' && value.trim().length > 0);
     if (!path) return '';
-    if (path.startsWith('http://') || path.startsWith('https://')) return path;
+    if (path.startsWith('http://') || path.startsWith('https://')) return api.getImageUrl(path, '');
     const clean = path.replace(/^\//, '').replace(/^storage\//, '');
     return api.getImageUrl(clean, '');
   };
@@ -78,7 +88,7 @@ const TopCategories: React.FC<TopCategoriesProps> = ({ limit = 12, showHeader = 
       ) : categories.length > 0 ? (
         <div ref={railRef} className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5 md:gap-6">
           {categories.map(category => {
-            const src = imageUrl(category.image);
+            const src = imageUrl(category);
             return (
               <Link key={category.id} href={`/categories/${category.slug}`} className="group w-[112px] flex-none snap-start overflow-hidden rounded-md border border-gray-200 bg-white transition-colors hover:border-gray-300 sm:w-[140px] md:w-[156px]">
                 <div className="flex h-28 items-center justify-center bg-transparent p-1 sm:h-32 md:h-36">
