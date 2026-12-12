@@ -96,12 +96,6 @@ const ProductCard: React.FC<ProductCardProps> = ({
     }
   }, [isAuthenticated, product.id, hasCheckedWishlist, checkWishlistStatus]);
 
-  useEffect(() => {
-    setImageError(false);
-    setImageLoaded(false);
-    setImageSrc(imageUrl);
-  }, [product.id, imageUrl]);
-
   const formatKSH = useCallback((amount: any) => {
     const n = amount ? parseFloat(String(amount)) : 0;
     if (isNaN(n) || n <= 0) return 'Kshs 0';
@@ -133,6 +127,12 @@ const ProductCard: React.FC<ProductCardProps> = ({
     const ts = product.updated_at ? new Date(product.updated_at).getTime() : Date.now();
     return `${resolved}${resolved.includes('?') ? '&' : '?'}t=${ts}`;
   }, [product, product.updated_at]);
+
+  useEffect(() => {
+    setImageError(false);
+    setImageLoaded(false);
+    setImageSrc(imageUrl);
+  }, [product.id, imageUrl]);
 
   const handleAddToCart = async () => {
     // Guest carts are supported by the API through the persistent X-Guest-Id header.
