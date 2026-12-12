@@ -106,10 +106,12 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
   }, [fetchBanners]);
 
   const getImageUrl = (banner: Banner, isMobile = false): string => {
-    if (isMobile && banner.mobile_image_url) {
-      return banner.mobile_image_url;
-    }
-    return banner.image_url || '/images/placeholder-banner.jpg';
+    const imagePath = (isMobile && banner.mobile_image_url)
+      ? banner.mobile_image_url
+      : (banner.image_url || banner.image);
+    // Laravel Storage::url may return /storage/...; resolve it against the API
+    // host instead of the website host so banners load in production.
+    return api.getImageUrl(imagePath, '/images/placeholder-banner.jpg');
   };
 
   const nextSlide = useCallback(() => {
