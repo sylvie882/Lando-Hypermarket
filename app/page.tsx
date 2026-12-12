@@ -70,16 +70,6 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Store benefits */}
-      <section className="border-y border-gray-100 bg-[#f7f9f7]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-3 px-4 py-3 text-xs font-semibold text-[#344054] sm:px-6 md:grid-cols-4 md:gap-6 md:text-sm lg:px-6">
-          <div className="flex items-center gap-2"><span className="text-[#166534]">✓</span> Fresh picks every day</div>
-          <div className="flex items-center gap-2"><span className="text-[#166534]">✓</span> Secure checkout</div>
-          <div className="flex items-center gap-2"><span className="text-[#166534]">✓</span> Pay with M-Pesa</div>
-          <div className="flex items-center gap-2"><span className="text-[#166534]">✓</span> Convenient local delivery</div>
-        </div>
-      </section>
-
       <section className="reveal-section section-hidden py-7 md:py-9">
         <TopCategories limit={12} showHeader={true} />
       </section>
