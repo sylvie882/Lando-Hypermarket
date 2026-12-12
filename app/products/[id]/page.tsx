@@ -225,7 +225,7 @@ const ProductDetailPage: React.FC = () => {
 
   const handleAddToCart = async () => {
     if (!product) return false;
-    if (!isAuthenticated) { toast.error('Please login to add items to cart'); router.push('/auth/login'); return false; }
+    // Anonymous shoppers use the persistent guest cart session header.
     if (product.stock_quantity === 0) { toast.error('Out of stock'); return false; }
     setAddingToCart(true);
     try {
