@@ -11,7 +11,7 @@ interface TopDealsProps {
   className?: string;
 }
 
-const TopDeals: React.FC<TopDealsProps> = ({ limit = 100, showHeader = true, className = '' }) => {
+const TopDeals: React.FC<TopDealsProps> = ({ showHeader = true, className = '' }) => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
