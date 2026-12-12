@@ -111,17 +111,26 @@ const ProductCard: React.FC<ProductCardProps> = ({
   }, []);
 
   const imageUrl = useMemo(() => {
-    const baseUrl = 'https://api.hypermarket.co.ke';
+    const item = product as any;
+    const candidates = [
+      item.main_image, item.image_url, item.thumbnail_url, item.thumbnail,
+      item.image, item.image_path, item.photo_url, item.product_image,
+      ...(Array.isArray(item.images) ? item.images : []),
+      ...(Array.isArray(item.product_images) ? item.product_images : []),
+    ];
+    const imageValue = candidates.find((value: any) =>
+      (typeof value === 'string' && value.trim().length > 0) ||
+      (value && typeof value === 'object' && [value.url, value.image_url, value.path, value.original_url]
+        .some((url: any) => typeof url === 'string' && url.trim().length > 0))
+    );
+    const imagePath = typeof imageValue === 'string'
+      ? imageValue.trim()
+      : imageValue?.url || imageValue?.image_url || imageValue?.path || imageValue?.original_url;
+    if (!imagePath) return '/images/placeholder.jpg';
+    const resolved = api.getImageUrl(String(imagePath), '/images/placeholder.jpg');
     const ts = product.updated_at ? new Date(product.updated_at).getTime() : Date.now();
-    const imagePath = product.main_image || product.thumbnail;
-    if (!imagePath)
-      return `https://via.placeholder.com/400x400/E8F0FB/004E9A?text=Product`;
-    if (imagePath.startsWith('http'))
-      return `${imagePath}${imagePath.includes('?') ? '&' : '?'}t=${ts}`;
-    let clean = imagePath.startsWith('/') ? imagePath.substring(1) : imagePath;
-    if (!clean.startsWith('storage/')) clean = `storage/${clean}`;
-    return `${baseUrl}/${clean}?t=${ts}`;
-  }, [product.main_image, product.thumbnail, product.updated_at]);
+    return `${resolved}${resolved.includes('?') ? '&' : '?'}t=${ts}`;
+  }, [product, product.updated_at]);
 
   const handleAddToCart = async () => {
     // Guest carts are supported by the API through the persistent X-Guest-Id header.
