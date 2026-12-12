@@ -290,19 +290,19 @@ const TopCategories: React.FC<TopCategoriesProps> = ({
                   href={`/categories/${category.slug}`}
                   className="category-card bg-white rounded-xl p-3 hover:shadow-lg transition-all duration-300 text-center group border border-gray-100 hover:border-[#004E9A] h-full block"
                 >
-                  <div className="w-16 h-16 md:w-20 md:h-20 mx-auto mb-3 bg-gradient-to-br from-[#004E9A] to-[#003E9A] rounded-full flex items-center justify-center group-hover:from-[#004E9A] group-hover:to-[#003E9A] transition-all duration-300">
+                  <div className="w-full aspect-[5/4] md:aspect-[4/3] mb-3 bg-[#F7FAF7] rounded-xl overflow-hidden flex items-center justify-center transition-all duration-300 group-hover:bg-[#EEF7EF]">
                     {category.image ? (
                       <img 
                         src={getImageUrl(category.image)} 
                         alt={category.name}
-                        className="w-full h-full object-cover rounded-full p-1"
+                        className="w-full h-full object-contain p-3 md:p-4"
                         loading="lazy"
                       />
                     ) : (
-                      <ShoppingBag size={24} className="text-emerald-600 group-hover:text-emerald-700" />
+                      <ShoppingBag size={24} className="text-[#166534] group-hover:text-[#14532D]" />
                     )}
                   </div>
-                  <h3 className="font-medium text-gray-900 text-xs md:text-sm group-hover:text-emerald-600 line-clamp-2">
+                  <h3 className="font-semibold text-gray-900 text-sm md:text-base group-hover:text-[#166534] line-clamp-2 text-left">
                     {category.name}
                   </h3>
                   {category.products_count && (

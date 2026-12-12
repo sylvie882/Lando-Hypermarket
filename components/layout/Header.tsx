@@ -280,7 +280,7 @@ const Header: React.FC = () => {
       <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${isScrolled ? 'shadow-md' : ''}`} role="banner">
 
         {/* TOP STRIP - ATTRACTIVE VERSION */}
-<div className="hidden md:block bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700 border-b border-blue-600/30">
+<div className="hidden md:block bg-[#14532D] border-b border-[#166534]">
   <div className="w-full px-4 sm:px-6 lg:px-12 flex items-center justify-between py-2">
     <div className="flex items-center gap-2">
       <button className="flex items-center gap-2 px-4 py-1.5 text-xs font-bold transition-all rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/10" style={{ color: '#fff' }}>
@@ -299,7 +299,7 @@ const Header: React.FC = () => {
         Scheduled
         <span className="ml-1 text-[8px] font-bold uppercase bg-white/20 px-1.5 py-0.5 rounded-full">New</span>
       </button>
-      <button className="flex items-center gap-2 px-4 py-1.5 text-xs font-bold transition-all rounded-full bg-orange-500/20 hover:bg-orange-500/30 backdrop-blur-sm border border-orange-400/20 text-orange-100">
+      <button className="flex items-center gap-2 px-4 py-1.5 text-xs font-bold transition-all rounded-full bg-orange-500/20 hover:bg-orange-500/30 backdrop-blur-sm border border-orange-400/20 text-green-50">
         <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
         </svg>
@@ -340,7 +340,7 @@ const Header: React.FC = () => {
 <Link href="/" className="flex-shrink-0 -ml-4 lg:-ml-12" aria-label="Home">
   <Image src="/logo10.png" alt="Lando Hypermarket" width={300} height={100} className="object-cover w-[300px] h-[80px]" priority />
 </Link>
-              <button onClick={getLocation} className="flex items-center gap-1.5 text-gray-700 hover:text-blue-700 transition-colors flex-shrink-0 py-2 px-2 rounded-lg hover:bg-blue-50" aria-label="Set delivery location">
+              <button onClick={getLocation} className="flex items-center gap-1.5 text-gray-700 hover:text-[#166534] transition-colors flex-shrink-0 py-2 px-2 rounded-lg hover:bg-blue-50" aria-label="Set delivery location">
                 <MapPin size={16} className="flex-shrink-0" style={{ color: '#004E9A' }} />
                 <div className="text-left">
                   <div className="text-[10px] text-gray-400 leading-none mb-0.5">Deliver to</div>
@@ -375,7 +375,7 @@ const Header: React.FC = () => {
                     ) : searchError ? (
                       <div className="px-5 py-4 text-center">
                         <p className="text-red-500 text-sm mb-2">{searchError}</p>
-                        <button onClick={() => fetchSuggestions(searchQuery)} className="text-sm text-blue-700 hover:underline">Retry</button>
+                        <button onClick={() => fetchSuggestions(searchQuery)} className="text-sm text-[#166534] hover:underline">Retry</button>
                       </div>
                     ) : suggestions.length === 0 ? (
                       <div className="px-5 py-4 text-center text-sm text-gray-500">No results for "<strong>{searchQuery}</strong>"</div>
@@ -483,10 +483,10 @@ const Header: React.FC = () => {
               <button onClick={scrollLeft} className="absolute -left-1 z-20 p-1 text-gray-400 hover:text-gray-700 transition-colors" aria-label="Scroll left"><ChevronLeft size={22}/></button>
               <div className="w-5 flex-shrink-0"/>
               <div ref={scrollContainerRef} className="flex items-center overflow-x-auto scroll-smooth w-full" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-                <Link href="/" className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all border-b-2 ${pathname==='/'?'border-blue-700 text-blue-700':'border-transparent text-gray-700 hover:text-blue-700 hover:border-blue-200'}`}>
+                <Link href="/" className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all border-b-2 ${pathname==='/'?'border-[#166534] text-[#166534]':'border-transparent text-gray-700 hover:text-[#166534] hover:border-green-200'}`}>
                   <Home size={14}/> Home
                 </Link>
-                <Link href="/products" className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all border-b-2 ${pathname==='/products'?'border-blue-700 text-blue-700':'border-transparent text-gray-700 hover:text-blue-700 hover:border-blue-200'}`}>
+                <Link href="/products" className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all border-b-2 ${pathname==='/products'?'border-[#166534] text-[#166534]':'border-transparent text-gray-700 hover:text-[#166534] hover:border-green-200'}`}>
                   All Products
                 </Link>
                 {/* <Link href="/deals" className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold whitespace-nowrap flex-shrink-0 transition-all border-b-2 border-transparent hover:border-red-300`} style={{ color: '#E3000B' }}>
@@ -498,8 +498,8 @@ const Header: React.FC = () => {
                   <Link key={category.id} href={`/categories/${category.slug}`}
                     className={`text-sm font-semibold px-3.5 py-3 whitespace-nowrap flex-shrink-0 transition-all border-b-2 ${
                       pathname === `/categories/${category.slug}`
-                        ? 'border-blue-700 text-blue-700'
-                        : 'border-transparent text-gray-700 hover:text-blue-700 hover:border-blue-200'
+                        ? 'border-[#166534] text-[#166534]'
+                        : 'border-transparent text-gray-700 hover:text-[#166534] hover:border-green-200'
                     }`}>
                     {category.name}
                   </Link>
@@ -689,7 +689,7 @@ const Header: React.FC = () => {
                 {categories.length > 0 ? categories.map(c=>(
                   <div key={c.id}>
                     <Link href={`/categories/${c.slug}`} onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-4 py-3 rounded text-sm font-semibold text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors">
+                      className="flex items-center justify-between px-4 py-3 rounded text-sm font-semibold text-gray-700 hover:bg-blue-50 hover:text-[#166534] transition-colors">
                       {c.name} 
                       {hasChildren(c) && <ChevronRight size={14} className="text-gray-300"/>}
                     </Link>
@@ -706,17 +706,17 @@ const Header: React.FC = () => {
         <div className="flex justify-around items-center py-2 pb-safe">
           {[{href:'/',icon:Home,label:'Home'},{href:'/products',icon:ShoppingBag,label:'Shop'},{href:'/deals',icon:Flame,label:'Deals',accent:true}].map(item=>(
             <Link key={item.href} href={item.href}
-              className={`flex flex-col items-center py-1 px-3 rounded transition-all ${pathname===item.href?'text-blue-700':item.accent?'text-red-600':'text-gray-500'}`}>
+              className={`flex flex-col items-center py-1 px-3 rounded transition-all ${pathname===item.href?'text-[#166534]':item.accent?'text-red-600':'text-gray-500'}`}>
               <item.icon size={20}/> <span className="text-[10px] mt-0.5 font-bold">{item.label}</span>
             </Link>
           ))}
           <button onClick={() => setMobileMenuOpen(true)}
-            className={`flex flex-col items-center py-1 px-3 rounded transition-all ${mobileMenuOpen?'text-blue-700':'text-gray-500'}`}>
+            className={`flex flex-col items-center py-1 px-3 rounded transition-all ${mobileMenuOpen?'text-[#166534]':'text-gray-500'}`}>
             <LayoutGrid size={20}/> <span className="text-[10px] mt-0.5 font-bold">Categories</span>
           </button>
           {isAuthenticated ? (
             <button onClick={() => setMobileAccountMenuOpen(true)}
-              className={`flex flex-col items-center py-1 px-3 rounded transition-all ${pathname==='/profile'?'text-blue-700':'text-gray-500'}`}>
+              className={`flex flex-col items-center py-1 px-3 rounded transition-all ${pathname==='/profile'?'text-[#166534]':'text-gray-500'}`}>
               <div className="w-5 h-5 rounded-full overflow-hidden ring-1 ring-gray-200 mb-0.5">
                 <img src={getAvatarUrl()} alt="Profile" className="w-full h-full object-cover" onError={() => setAvatarError(true)}/>
               </div>

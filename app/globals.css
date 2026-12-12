@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,7 +7,7 @@
 @layer base {
   :root {
     --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-    --font-display: 'Fraunces', Georgia, serif;
+    --font-display: 'DM Sans', system-ui, sans-serif;
     --color-brand: #166534;
     --color-brand-dark: #14532D;
     --color-brand-light: #ECFDF3;
@@ -133,11 +133,11 @@
   font-size: 0.875rem;
   transition: all 0.2s ease;
 }
-.btn-primary:hover { background: var(--color-brand-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,78,154,0.3); }
+.btn-primary:hover { background: var(--color-brand-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(22,101,52,0.18); }
 .btn-primary:active { transform: translateY(0); }
 
 .category-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-.category-card:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.category-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20,83,45,0.08); }
 
 .fab { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease; }
 .fab:hover { transform: scale(1.1) translateY(-2px); }
@@ -145,7 +145,7 @@
 
 .header-scrolled { box-shadow: 0 2px 12px rgba(0,0,0,0.12); }
 
-.search-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(0,78,154,0.15); border-color: var(--color-brand); }
+.search-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(22,101,52,0.15); border-color: var(--color-brand); }
 
 .price-current { font-size: 1.05rem; font-weight: 800; color: #111827; }
 .price-original { font-size: 0.8rem; color: #9ca3af; text-decoration: line-through; }
@@ -163,7 +163,7 @@
 .img-blur-up.loaded { filter: blur(0); }
 
 .stripe-bg {
-  background-image: repeating-linear-gradient(-45deg, transparent, transparent 4px, rgba(0,78,154,0.04) 4px, rgba(0,78,154,0.04) 8px);
+  background-image: repeating-linear-gradient(-45deg, transparent, transparent 4px, rgba(22,101,52,0.04) 4px, rgba(22,101,52,0.04) 8px);
 }
 
 .scrollbar-thin::-webkit-scrollbar { height: 4px; }
