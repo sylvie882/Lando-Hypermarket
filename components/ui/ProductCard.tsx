@@ -164,9 +164,9 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
   return (
     <article
-      className="group relative bg-white flex flex-col h-full transition-all duration-200 ease-out"
+      className="group relative flex h-full flex-col border border-gray-200 rounded-sm bg-white transition-colors duration-200 ease-out hover:border-gray-300"
       style={{
-        borderRadius: '0',
+        borderRadius: '3px',
         boxShadow: 'none',
         transform: 'none',
         overflow: 'hidden',
@@ -231,7 +231,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
         <button
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleAddToWishlist(); }}
           disabled={isAddingToWishlist}
-          className={`absolute top-2 right-2 z-30 p-1.5 rounded-full bg-white shadow-md border transition-all duration-200 ${
+          className={`absolute top-2 right-2 z-30 p-1.5 rounded-full bg-white shadow-md border transition-all duration-200 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 ${
             inWishlist
               ? 'border-red-200 text-red-500'
               : 'border-gray-200 text-gray-400 hover:text-red-500 hover:border-red-200'
@@ -284,7 +284,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
               handleAddToCart();
             }}
             disabled={isAddingToCart}
-            className={`absolute bottom-3 right-3 z-40 w-10 h-10 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 ${
+            className={`absolute bottom-3 right-3 z-40 w-10 h-10 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 ${
               isHovered ? 'scale-110' : 'scale-100'
             } ${
               isAddingToCart ? 'opacity-70' : 'hover:scale-110'
