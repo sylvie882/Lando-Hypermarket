@@ -39,6 +39,10 @@ const CheckoutPage: React.FC = () => {
 
   // Order fields
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null);
+  const [guestDetails, setGuestDetails] = useState({
+    name: '', email: '', phone: '', address_line_1: '',
+    address_line_2: '', city: '', state: '', postal_code: '',
+  });
   const [selectedShippingMethod, setSelectedShippingMethod] = useState<string>('standard');
 
   useEffect(() => {
@@ -77,26 +81,23 @@ const CheckoutPage: React.FC = () => {
   // ─── Data loading ──────────────────────────────────────────────────────────
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      router.push('/auth/login');
-      return;
-    }
     fetchData();
   }, [isAuthenticated]);
 
   const fetchData = async () => {
     try {
       setIsLoading(true);
-      const [cartRes, addressesRes] = await Promise.all([
-        api.cart.get(),
-        api.addresses.getAll(),
-      ]);
+      const cartRes = await api.cart.get();
+      setCart(cartRes.data?.cart ?? cartRes.data);
 
-      setCart(cartRes.data.cart);
-      setAddresses(addressesRes.data);
-
-      const defaultAddress = addressesRes.data.find((a: Address) => a.is_default);
-      if (defaultAddress) setSelectedAddressId(defaultAddress.id);
+      if (isAuthenticated) {
+        const addressesRes = await api.addresses.getAll();
+        setAddresses(addressesRes.data || []);
+        const defaultAddress = (addressesRes.data || []).find((a: Address) => a.is_default);
+        if (defaultAddress) setSelectedAddressId(defaultAddress.id);
+      } else {
+        setAddresses([]);
+      }
     } catch (error) {
       console.error('Fetch error:', error);
       toast.error('Failed to load checkout data');
@@ -168,16 +169,34 @@ const CheckoutPage: React.FC = () => {
   // ─── Create Order FIRST ─────────────────────────────────────────────────
 
   const createOrder = async (): Promise<number | null> => {
-    if (!selectedAddressId) { 
-      toast.error('Please select a delivery address'); 
+    if (isAuthenticated && !selectedAddressId) {
+      toast.error('Please select a delivery address');
+      return null;
+    }
+    if (!isAuthenticated && (
+      !guestDetails.name.trim() || !guestDetails.email.trim() ||
+      !guestDetails.phone.trim() || !guestDetails.address_line_1.trim() ||
+      !guestDetails.city.trim()
+    )) {
+      toast.error('Please complete your contact and delivery details.');
       return null;
     }
 
     setIsCreatingOrder(true);
-    
+
     try {
       const orderData = {
-        address_id: selectedAddressId,
+        ...(isAuthenticated ? { address_id: selectedAddressId } : {
+          guest_name: guestDetails.name.trim(),
+          guest_email: guestDetails.email.trim(),
+          guest_phone: guestDetails.phone.trim(),
+          guest_address_line_1: guestDetails.address_line_1.trim(),
+          guest_address_line_2: guestDetails.address_line_2.trim(),
+          guest_city: guestDetails.city.trim(),
+          guest_state: guestDetails.state.trim(),
+          guest_country: 'Kenya',
+          guest_postal_code: guestDetails.postal_code.trim(),
+        }),
         payment_method: 'mpesa',
         shipping_method: selectedShippingMethod,
         notes: deliveryNotes,
@@ -187,8 +206,11 @@ const CheckoutPage: React.FC = () => {
       };
 
       const orderResponse = await api.orders.create(orderData);
-      const orderId = orderResponse.data.order?.id || orderResponse.data.id;
-      
+      const createdOrder = orderResponse.data.order || orderResponse.data;
+      const orderId = createdOrder?.id;
+      // The backend is authoritative for first-order eligibility and discount.
+      setAppliedDiscount(Number(createdOrder?.discount || 0));
+
       if (!orderId) {
         throw new Error('No order ID returned from server');
       }
@@ -213,8 +235,16 @@ const CheckoutPage: React.FC = () => {
   // ─── Navigation handlers ─────────────────────────────────────────────────
 
   const handleContinueToPayment = () => {
-    if (!selectedAddressId) {
+    if (isAuthenticated && !selectedAddressId) {
       toast.error('Please select a delivery address');
+      return;
+    }
+    if (!isAuthenticated && (
+      !guestDetails.name.trim() || !guestDetails.email.trim() ||
+      !guestDetails.phone.trim() || !guestDetails.address_line_1.trim() ||
+      !guestDetails.city.trim()
+    )) {
+      toast.error('Please complete your contact and delivery details.');
       return;
     }
     setStep(2);
@@ -265,7 +295,7 @@ const CheckoutPage: React.FC = () => {
 
   // ─── Guards ───────────────────────────────────────────────────────────────
 
-  if (!isAuthenticated || isLoading) {
+  if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <LoadingSpinner size="lg" />
@@ -336,6 +366,7 @@ const CheckoutPage: React.FC = () => {
               <div className="bg-white rounded-xl shadow-lg p-6">
                 <h2 className="text-2xl font-bold mb-6">Delivery Address</h2>
 
+                {isAuthenticated && (<>
                 <div className="space-y-4 mb-6">
                   {addresses.length > 0 ? addresses.map((address) => (
                     <div
@@ -500,6 +531,40 @@ const CheckoutPage: React.FC = () => {
                   </div>
                 )}
 
+                </>)}
+
+                {!isAuthenticated && (
+                  <div className="mb-6 rounded-xl border border-gray-200 bg-gray-50 p-5">
+                    <div className="mb-4">
+                      <h3 className="font-bold text-lg">Checkout as a guest</h3>
+                      <p className="text-sm text-gray-600">No account needed. Enter your contact and delivery details below.</p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {([
+                        ['name', 'Full name *', 'text'],
+                        ['email', 'Email address *', 'email'],
+                        ['phone', 'Contact phone *', 'tel'],
+                        ['address_line_1', 'Delivery address *', 'text'],
+                        ['address_line_2', 'Apartment / building (optional)', 'text'],
+                        ['city', 'Town / city *', 'text'],
+                        ['state', 'County (optional)', 'text'],
+                        ['postal_code', 'Postal code (optional)', 'text'],
+                      ] as const).map(([key, label, type]) => (
+                        <div key={key} className={key === 'address_line_1' || key === 'address_line_2' ? 'md:col-span-2' : ''}>
+                          <label className="mb-1 block text-sm font-medium">{label}</label>
+                          <input
+                            type={type}
+                            value={guestDetails[key]}
+                            onChange={(e) => setGuestDetails({ ...guestDetails, [key]: e.target.value })}
+                            className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:ring-2 focus:ring-orange-500"
+                            required={['name', 'email', 'phone', 'address_line_1', 'city'].includes(key)}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* Shipping method */}
                 <div className="mt-8">
                   <h3 className="font-bold text-lg mb-4">Shipping Method</h3>
@@ -556,7 +621,11 @@ const CheckoutPage: React.FC = () => {
                 <div className="mt-8 flex justify-end">
                   <button
                     onClick={handleContinueToPayment}
-                    disabled={!selectedAddressId}
+                    disabled={isAuthenticated ? !selectedAddressId : (
+                      !guestDetails.name.trim() || !guestDetails.email.trim() ||
+                      !guestDetails.phone.trim() || !guestDetails.address_line_1.trim() ||
+                      !guestDetails.city.trim()
+                    )}
                     className="px-8 py-4 bg-orange-500 text-white rounded-xl hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed font-bold text-lg transition-all shadow-lg hover:shadow-xl"
                   >
                     Continue to Payment →
@@ -702,7 +771,11 @@ const CheckoutPage: React.FC = () => {
                   <span>Total</span>
                   <span>{formatKSH(total)}</span>
                 </div>
-                <div className="p-3 bg-green-50 rounded-lg border border-green-200 mt-4">
+                <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 mt-4">
+                  <p className="text-sm text-amber-800 font-bold">🎉 Get 5% off your first order</p>
+                  <p className="text-xs text-amber-700 mt-1">Automatically applied at checkout for eligible first-time customers — guest or registered.</p>
+                </div>
+                <div className="p-3 bg-green-50 rounded-lg border border-green-200 mt-3">
                   <p className="text-sm text-green-700 font-medium">🎉 Free shipping on all orders!</p>
                   <p className="text-xs text-green-600 mt-1">No hidden charges • No VAT</p>
                 </div>
