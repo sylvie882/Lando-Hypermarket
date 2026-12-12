@@ -124,7 +124,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
   }, [product.main_image, product.thumbnail, product.updated_at]);
 
   const handleAddToCart = async () => {
-    if (!isAuthenticated) { toast.error('Please login to add items to cart'); return; }
+    // Guest carts are supported by the API through the persistent X-Guest-Id header.
     if (!isInStock) { toast.error('Product is out of stock'); return; }
     setIsAddingToCart(true);
     try {
