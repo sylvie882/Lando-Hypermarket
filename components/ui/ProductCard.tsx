@@ -30,6 +30,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
   const [inWishlist, setInWishlist] = useState(false);
   const [hasCheckedWishlist, setHasCheckedWishlist] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [imageSrc, setImageSrc] = useState('/images/placeholder.jpg');
   const [imageLoaded, setImageLoaded] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -98,7 +99,8 @@ const ProductCard: React.FC<ProductCardProps> = ({
   useEffect(() => {
     setImageError(false);
     setImageLoaded(false);
-  }, [product.id]);
+    setImageSrc(imageUrl);
+  }, [product.id, imageUrl]);
 
   const formatKSH = useCallback((amount: any) => {
     const n = amount ? parseFloat(String(amount)) : 0;
@@ -270,13 +272,22 @@ const ProductCard: React.FC<ProductCardProps> = ({
             } ${isHovered ? 'scale-105' : 'scale-100'}`}
           >
             <Image
-              src={imageUrl}
+              src={imageSrc}
+              unoptimized
               alt={product.name || 'Product'}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 16vw"
               className="object-contain p-3 sm:p-4 transition-transform duration-300"
               onLoad={() => setImageLoaded(true)}
-              onError={() => { setImageError(true); setImageLoaded(true); }}
+              onError={() => {
+                if (imageSrc !== '/images/placeholder.jpg') {
+                  setImageSrc('/images/placeholder.jpg');
+                  setImageLoaded(false);
+                } else {
+                  setImageError(true);
+                  setImageLoaded(true);
+                }
+              }}
               loading={isPriority ? undefined : 'lazy'}
               priority={isPriority}
               quality={85}
