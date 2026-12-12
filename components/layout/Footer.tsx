@@ -80,9 +80,9 @@ export default function Footer() {
                 <div key={item.text} className="flex items-center gap-2.5">
                   <item.icon size={13} className="flex-shrink-0" style={{ color: '#FFD100' }} />
                   {item.href ? (
-                    <a href={item.href} className="text-sm text-gray-400 hover:text-white transition-colors">{item.text}</a>
+                    <a href={item.href} className="text-sm text-gray-600 hover:text-[#166534] transition-colors">{item.text}</a>
                   ) : (
-                    <span className="text-sm text-gray-400">{item.text}</span>
+                    <span className="text-sm text-gray-600">{item.text}</span>
                   )}
                 </div>
               ))}
@@ -96,7 +96,7 @@ export default function Footer() {
               ].map(s => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
                   className="w-8 h-8 rounded flex items-center justify-center transition-all bg-gray-100 hover:bg-blue-700" aria-label={s.label}>
-                  <s.icon size={15} className="text-gray-400 hover:text-white" />
+                  <s.icon size={15} className="text-gray-600 group-hover:text-white" />
                 </a>
               ))}
             </div>
@@ -108,7 +108,7 @@ export default function Footer() {
             <ul className="space-y-2.5" role="list">
               {shopLinks.map(link => (
                 <li key={link.label}>
-                  <Link href={link.href} className="flex items-center gap-2 group text-sm text-gray-400 hover:text-white transition-colors">
+                  <Link href={link.href} className="flex items-center gap-2 group text-sm text-gray-600 hover:text-[#166534] transition-colors">
                     <ChevronRight size={12} className="group-hover:translate-x-0.5 transition-transform flex-shrink-0" style={{ color: '#004E9A' }} />
                     {link.label}
                   </Link>
@@ -129,7 +129,7 @@ export default function Footer() {
             <ul className="space-y-2.5" role="list">
               {supportLinks.map(link => (
                 <li key={link.label}>
-                  <Link href={link.href} className="flex items-center gap-2 group text-sm text-gray-400 hover:text-white transition-colors">
+                  <Link href={link.href} className="flex items-center gap-2 group text-sm text-gray-600 hover:text-[#166534] transition-colors">
                     <ChevronRight size={12} className="group-hover:translate-x-0.5 transition-transform flex-shrink-0" style={{ color: '#004E9A' }} />
                     {link.label}
                   </Link>
@@ -152,8 +152,8 @@ export default function Footer() {
               <div className="flex items-center gap-2.5">
                 <Store size={13} className="flex-shrink-0" style={{ color: '#FFD100' }} />
                 <div>
-                  <p className="text-sm text-white font-bold">Nationwide Delivery</p>
-                  <p className="text-xs text-gray-500">Kenya-wide coverage</p>
+                  <p className="text-sm text-gray-900 font-bold">Nationwide Delivery</p>
+                  <p className="text-xs text-gray-600">Kenya-wide coverage</p>
                 </div>
               </div>
             </div>
@@ -165,7 +165,7 @@ export default function Footer() {
             </div>
             <div className="mt-4 p-3 rounded border" style={{ background: 'rgba(0,78,154,0.15)', borderColor: 'rgba(0,78,154,0.4)' }}>
               <p className="text-xs font-bold mb-0.5" style={{ color: '#FFD100' }}>🛡 Secure Shopping</p>
-              <p className="text-xs text-gray-500">All payments are encrypted and secure</p>
+              <p className="text-xs text-gray-600">All payments are encrypted and secure</p>
             </div>
           </div>
         </div>
@@ -180,7 +180,7 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-4 text-xs">
               {legalLinks.map(link => (
-                <Link key={link.href} href={link.href} className="text-white/60 hover:text-white transition-colors">{link.label}</Link>
+                <Link key={link.href} href={link.href} className="text-white/60 hover:text-[#166534] transition-colors">{link.label}</Link>
               ))}
             </div>
           </div>
