@@ -110,10 +110,10 @@ const PromoBanners: React.FC<PromoBannersProps> = ({
           .pb-section { padding: 24px 16px; max-width: 1400px; margin: 0 auto; }
           @media (min-width: 1024px) { .pb-section { padding: 32px 48px; } }
           .pb-skeleton {
-            height: 40vh;
-            min-height: 200px;
+            height: 84px;
+            min-height: 64px;
             border-radius: 24px;
-            background: linear-gradient(90deg, #1c1d24 25%, #26272f 50%, #1c1d24 75%);
+            background: linear-gradient(90deg, #f3f5f3 25%, #e9eee9 50%, #f3f5f3 75%);
             background-size: 200% 100%;
             animation: pb-shimmer 1.4s infinite;
           }
@@ -213,13 +213,13 @@ const PromoBanners: React.FC<PromoBannersProps> = ({
 
       <style jsx global>{`
         .pb-section {
-          padding: 24px 16px;
-          max-width: 1400px;
+          padding: 10px 12px;
+          max-width: 1440px;
           margin: 0 auto;
           width: 100%;
         }
-        @media (min-width: 640px)  { .pb-section { padding: 28px 24px; } }
-        @media (min-width: 1024px) { .pb-section { padding: 36px 48px; } }
+        @media (min-width: 640px)  { .pb-section { padding: 12px 20px; } }
+        @media (min-width: 1024px) { .pb-section { padding: 12px 24px; } }
 
         .pb-stage {
           position: relative;
@@ -228,8 +228,8 @@ const PromoBanners: React.FC<PromoBannersProps> = ({
         /* ─── Story-style progress track ─── */
         .pb-progress-track {
           display: flex;
-          gap: 6px;
-          margin-bottom: 12px;
+          gap: 5px;
+          margin-bottom: 5px;
           padding: 0 2px;
         }
         .pb-progress-seg {
@@ -266,14 +266,14 @@ const PromoBanners: React.FC<PromoBannersProps> = ({
           position: relative;
           display: block;
           width: 100%;
-          height: 50vh;
-          min-height: 200px;
-          max-height: 500px;
-          border-radius: 24px;
+          height: 76px;
+          min-height: 64px;
+          max-height: 112px;
+          border-radius: 5px;
           overflow: hidden;
           text-decoration: none;
-          background: #14151a;
-          box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5);
+          background: #f3f4f6;
+          box-shadow: none;
         }
 
         .pb-img {

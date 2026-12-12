@@ -5,10 +5,7 @@ import BannerCarousel from '@/components/ui/BannerCarousel';
 import PromoBanners from '@/components/ui/PromoBanners';
 import TopCategories from '@/components/ui/TopCategories';
 import FeaturedProducts from '@/components/ui/FeaturedProducts';
-import WoodenUtensilsPage from '@/components/ui/WoodenUtensils';
-import HandicraftsPage from '@/components/ui/Handicrafts';
 import NewArrivals from '@/components/ui/NewArrivals';
-import PersonalizedRecommendations from '@/components/ui/PersonalizedRecommendations';
 import ProductsPage from '@/components/ui/ProductsPage';
 import OffersTickerStrip from '@/components/ui/OffersTickerStrip';
 import { api } from '@/lib/api';
@@ -93,6 +90,10 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white pb-20 md:pb-0">
+      <div className="reveal-section section-hidden">
+        <PromoBanners limit={8} />
+      </div>
+
       {/* Main campaign hero — images and links remain managed in the admin */}
       <section className="bg-white pt-4 pb-2">
         <div className="mx-auto w-full max-w-[1440px] px-3 sm:px-5 lg:px-6">
@@ -114,10 +115,6 @@ const HomePage: React.FC = () => {
       <section className="reveal-section section-hidden py-7 md:py-9">
         <TopCategories limit={12} showHeader={true} />
       </section>
-
-      <div className="reveal-section section-hidden">
-        <PromoBanners limit={8} />
-      </div>
 
       <div className="reveal-section section-hidden py-2">
         <FeaturedProducts limit={12} showHeader={true} title="Popular in store" />
