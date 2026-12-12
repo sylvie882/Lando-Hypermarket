@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/api';
 import { Product } from '@/types';
 import ProductCard from '@/components/ui/ProductCard';
@@ -14,6 +14,7 @@ interface TopDealsProps {
 const TopDeals: React.FC<TopDealsProps> = ({ showHeader = true, className = '' }) => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const railRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -73,15 +74,15 @@ const TopDeals: React.FC<TopDealsProps> = ({ showHeader = true, className = '' }
             <h2 className="text-xl font-extrabold tracking-tight text-gray-900 md:text-2xl">Top deals</h2>
           </div>
         )}
-        {loading ? (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-            {Array.from({length:6}).map((_,i)=><div key={i} className="animate-pulse"><div className="aspect-square bg-gray-100"/><div className="mt-3 h-3 w-3/4 bg-gray-100"/><div className="mt-2 h-4 w-1/2 bg-gray-100"/></div>)}
+        <div className="relative">
+          <button type="button" aria-label="Scroll deals left" onClick={() => railRef.current?.scrollBy({ left: -railRef.current.clientWidth * 0.8, behavior: 'smooth' })} className="absolute -left-2 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-xl shadow-sm md:flex">‹</button>
+          <div ref={railRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4">
+            {loading
+              ? Array.from({length:5}).map((_,i)=><div key={i} className="w-[44%] shrink-0 snap-start animate-pulse sm:w-[30%] md:w-[22%] lg:w-[18%]"><div className="aspect-square bg-gray-100"/><div className="mt-3 h-3 w-3/4 bg-gray-100"/><div className="mt-2 h-4 w-1/2 bg-gray-100"/></div>)
+              : products.map(product => <div key={product.id} className="w-[44%] shrink-0 snap-start sm:w-[30%] md:w-[22%] lg:w-[18%]"><ProductCard product={product} hideFeaturedBadge={true}/></div>)}
           </div>
-        ) : (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-            {products.map(product => <ProductCard key={product.id} product={product} hideFeaturedBadge={true}/>)}
-          </div>
-        )}
+          <button type="button" aria-label="Scroll deals right" onClick={() => railRef.current?.scrollBy({ left: railRef.current.clientWidth * 0.8, behavior: 'smooth' })} className="absolute -right-2 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-xl shadow-sm md:flex">›</button>
+        </div>
       </div>
     </section>
   );
