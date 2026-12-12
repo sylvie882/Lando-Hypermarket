@@ -66,7 +66,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-1">
             <Link href="/" className="inline-block -ml-2 mb-4" aria-label="Home">
-              <Image src="/logo10.png" alt="Lando Hypermarket Kenya" width={160} height={55} className="object-cover w-[150px] h-[55px]" />
+              <Image src="/logo10.png" alt="Lando Hypermarket Kenya" width={160} height={55} className="object-contain w-[150px] h-[55px]" style={{ mixBlendMode: "multiply" }} />
             </Link>
             <p className="text-sm text-gray-400 leading-relaxed mb-5">
               Kenya's premier online hypermarket. Fresh farm produce, household essentials & more — delivered fast across Nairobi.
