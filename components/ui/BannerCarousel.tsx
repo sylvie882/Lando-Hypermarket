@@ -60,11 +60,11 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
   useEffect(() => {
     setMounted(true);
     setWindowWidth(window.innerWidth);
-    
+
     const handleResize = () => {
       setWindowWidth(window.innerWidth);
     };
-    
+
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
@@ -73,9 +73,9 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
     try {
       setIsLoading(true);
       const response = await api.banners.getHomepage();
-      
+
       let bannerData: Banner[] = [];
-      
+
       let payload: any = response.data;
       for (let depth = 0; depth < 4; depth++) {
         if (Array.isArray(payload)) { bannerData = payload; break; }
@@ -83,18 +83,18 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
         payload = payload.data ?? payload.banners ?? payload.items;
       }
       if (!bannerData.length && Array.isArray(payload)) bannerData = payload;
-      
+
       const activeBanners = bannerData
-        .filter(banner => banner.is_active === true || banner.is_active === 1 || banner.is_active === '1' || banner.is_active === 'true')
+        .filter(banner => banner.is_active)
         .sort((a, b) => a.order - b.order);
-      
+
       setBanners(activeBanners);
       setActiveIndex(0);
-      
+
       activeBanners.forEach(banner => {
         api.banners.trackImpression(banner.id).catch(console.error);
       });
-      
+
     } catch (error) {
       console.error('Failed to fetch homepage banners:', error);
       setBanners([]);
@@ -117,40 +117,36 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
 
   const nextSlide = useCallback(() => {
     if (banners.length <= 1 || isAnimating) return;
-    
-    // Start zoom out animation
+
     setIsZoomingOut(true);
     setIsAnimating(true);
-    
-    // After zoom out, change slide
+
     setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % banners.length);
       setIsZoomingOut(false);
-      
+
       if (banners[activeIndex]) {
         api.banners.trackClick(banners[activeIndex].id).catch(console.error);
       }
-      
+
       setTimeout(() => setIsAnimating(false), 300);
     }, 700);
   }, [banners.length, isAnimating, banners, activeIndex]);
 
   const prevSlide = useCallback(() => {
     if (banners.length <= 1 || isAnimating) return;
-    
-    // Start zoom out animation
+
     setIsZoomingOut(true);
     setIsAnimating(true);
-    
-    // After zoom out, change slide
+
     setTimeout(() => {
       setActiveIndex((prev) => (prev - 1 + banners.length) % banners.length);
       setIsZoomingOut(false);
-      
+
       if (banners[activeIndex]) {
         api.banners.trackClick(banners[activeIndex].id).catch(console.error);
       }
-      
+
       setTimeout(() => setIsAnimating(false), 300);
     }, 700);
   }, [banners.length, isAnimating, banners, activeIndex]);
@@ -161,12 +157,10 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
 
   const goToSlide = (index: number) => {
     if (index === activeIndex || isAnimating) return;
-    
-    // Start zoom out animation
+
     setIsZoomingOut(true);
     setIsAnimating(true);
-    
-    // After zoom out, change slide
+
     setTimeout(() => {
       setActiveIndex(index);
       setIsZoomingOut(false);
@@ -176,15 +170,14 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
 
   useEffect(() => {
     if (!autoPlay || isHovering || banners.length <= 1 || isAnimating) return;
-    
+
     const intervalId = setInterval(() => {
       nextSlide();
     }, interval);
-    
+
     return () => clearInterval(intervalId);
   }, [banners.length, autoPlay, isHovering, interval, nextSlide, isAnimating]);
 
-  // Get current height based on window width (only on client side)
   const getCurrentHeight = () => {
     if (!mounted) return '20vh';
     const isMobile = windowWidth < 768;
@@ -193,7 +186,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
 
   if (isLoading) {
     return (
-      <div 
+      <div
         className={`relative overflow-hidden bg-gradient-to-r from-[#E67E22]/20 via-[#F8FAF5] to-[#E67E22]/20 animate-pulse ${rounded ? 'rounded-xl md:rounded-2xl' : ''}`}
         style={{ height: '20vh', minHeight: '150px', maxHeight: '300px' }}
       />
@@ -206,7 +199,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
 
   if (!mounted) {
     return (
-      <div 
+      <div
         className={`relative overflow-hidden bg-gradient-to-r from-[#E67E22]/20 via-[#F8FAF5] to-[#E67E22]/20 ${rounded ? 'rounded-xl md:rounded-2xl' : ''}`}
         style={{ height: '20vh', minHeight: '150px', maxHeight: '300px' }}
       />
@@ -216,54 +209,50 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
   const isMobile = windowWidth < 768;
 
   return (
-    <div 
+    <div
       className="relative group"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
       <div className={`relative overflow-hidden shadow-xl ${rounded ? 'rounded-xl md:rounded-2xl' : ''}`}>
-        <div style={{ 
+        <div style={{
           height: getCurrentHeight(),
           minHeight: '300px',
           maxHeight: '600px'
         }}>
-          {/* Current Banner - Zooms out when transitioning */}
           {banners.map((banner, index) => {
             const isActive = index === activeIndex;
             const isNext = index === (activeIndex + 1) % banners.length;
             const isPrev = index === (activeIndex - 1 + banners.length) % banners.length;
-            
-            // Only show current, next, and previous banners
+
             if (!isActive && !isNext && !isPrev) return null;
-            
+
             let opacity = 0;
             let scale = 1;
             let zIndex = 0;
-            
+
             if (isActive) {
-              // Current banner - zooms out when transitioning
               opacity = isZoomingOut ? 0 : 1;
               scale = isZoomingOut ? 1.1 : 1;
               zIndex = 20;
             } else if (isNext || isPrev) {
-              // Next/Previous banner - fades in
               opacity = isZoomingOut ? 1 : 0;
               scale = isZoomingOut ? 1 : 0.95;
               zIndex = 10;
             }
-            
+
             return (
               <div
                 key={banner.id}
                 className="absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"
-                style={{ 
-                  opacity, 
+                style={{
+                  opacity,
                   transform: `scale(${scale})`,
                   zIndex,
                   pointerEvents: isActive ? 'auto' : 'none'
                 }}
               >
-                <BannerSlide 
+                <BannerSlide
                   banner={banner}
                   imageUrl={getImageUrl(banner, isMobile)}
                   isActive={isActive}
@@ -305,8 +294,8 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
                 aria-label={`Go to slide ${index + 1}`}
               >
                 <div className={`w-2 h-2 md:w-2.5 md:h-2.5 rounded-full transition-all duration-300 ${
-                  index === activeIndex 
-                    ? 'bg-[#E67E22] scale-125 ring-4 ring-[#E67E22]/30' 
+                  index === activeIndex
+                    ? 'bg-[#E67E22] scale-125 ring-4 ring-[#E67E22]/30'
                     : 'bg-white/70 hover:bg-white'
                 }`} />
               </button>
@@ -318,14 +307,12 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
   );
 };
 
-// Banner Slide Component - Only Image, No Text with fixed height
 const BannerSlide: React.FC<{
   banner: Banner;
   imageUrl: string;
   isActive: boolean;
   onTrackClick: (id: number) => void;
 }> = ({ banner, imageUrl, isActive, onTrackClick }) => {
-  
   const getBannerLink = (): string => {
     if (banner.button_link) {
       return banner.button_link;
@@ -353,7 +340,7 @@ const BannerSlide: React.FC<{
           priority={imagePriority}
           sizes="100vw"
           quality={90}
-          style={{ 
+          style={{
             objectFit: 'cover',
             width: '100%',
             height: '100%'
