@@ -102,7 +102,7 @@ const InteractiveBannerRail: React.FC = () => {
             return (
               <Link key={`${item.id}-${index}`} href={href}
                 onClick={() => api.banners.trackClick(item.id).catch(console.error)}
-                className="interactive-banner-card group/card relative isolate flex h-[112px] w-[250px] flex-none items-end overflow-hidden rounded-xl bg-[#EAF2FB] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:h-[124px] sm:w-[285px]">
+                className="interactive-banner-card group/card relative isolate flex h-[160px] w-[250px] flex-none items-end overflow-hidden rounded-xl bg-[#EAF2FB] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:h-[180px] sm:w-[285px] lg:h-[200px]">
                 <picture className="absolute inset-0 -z-20 h-full w-full">
                   {item.mobile_image_url && <source media="(max-width: 639px)" srcSet={api.getImageUrl(item.mobile_image_url, '/images/placeholder-banner.jpg')} />}
                   <img src={imageUrl(item)} alt={item.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover/card:scale-110" />
