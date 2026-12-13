@@ -467,16 +467,16 @@ const Header: React.FC = () => {
         </div>
 
         {/* DEPARTMENT NAVIGATION — evenly distributed supermarket departments */}
-        <nav className="hidden md:block border-y border-[#e5e7eb] bg-white" aria-label="Product categories">
+        <nav className="hidden md:block bg-white" aria-label="Product categories">
           <div className="mx-auto max-w-[1440px] px-4 lg:px-5">
-            <div className="flex min-h-[50px] items-stretch justify-between gap-1 overflow-x-auto whitespace-nowrap" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-              <Link href="/products" className="inline-flex flex-shrink-0 items-center gap-2 border-r border-gray-200 pr-5 text-[13px] font-bold text-[#263b70] hover:text-[#004E9A]">
+            <div className="flex min-h-[46px] items-stretch justify-between gap-1 overflow-x-auto whitespace-nowrap" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+              <Link href="/products" className="inline-flex flex-shrink-0 items-center gap-2 pr-5 text-[14px] font-extrabold text-[#263238] hover:text-[#004E9A]">
                 <LayoutGrid size={17} /> All Categories
               </Link>
-              <Link href="/deals" className="inline-flex flex-shrink-0 items-center px-3 text-[13px] font-bold text-[#263b70] hover:text-[#004E9A]">Promotions</Link>
+              <Link href="/deals" className="inline-flex flex-shrink-0 items-center px-3 text-[14px] font-extrabold text-[#263238] hover:text-[#004E9A]">Promotions</Link>
               {categories.filter(category => !category.parent_id).map(category => (
                 <Link key={category.id} href={`/categories/${category.slug}`}
-                  className={`inline-flex min-w-0 flex-shrink-0 items-center justify-center border-b-[3px] px-3 pt-[3px] text-center text-[13px] font-bold transition-colors ${pathname === `/categories/${category.slug}` ? 'border-[#004E9A] text-[#004E9A]' : 'border-transparent text-[#263b70] hover:text-[#004E9A]'}`}>
+                  className={`inline-flex min-w-0 flex-shrink-0 items-center justify-center px-3 text-center text-[14px] font-extrabold tracking-[-0.01em] transition-colors ${pathname === `/categories/${category.slug}` ? 'text-[#004E9A]' : 'text-[#263238] hover:text-[#004E9A]'}`}>
                   {category.name}
                 </Link>
               ))}
@@ -485,7 +485,7 @@ const Header: React.FC = () => {
         </nav>
 
         {/* MOBILE HEADER - WITH HORIZONTAL CATEGORIES */}
-        <div className="md:hidden bg-white border-b border-gray-100">
+        <div className="md:hidden bg-white">
           <div className="px-3 pt-2 pb-2">
             <div className="flex items-center justify-between gap-3 mb-3">
               <Link href="/" aria-label="Home" className="flex-shrink-0">
