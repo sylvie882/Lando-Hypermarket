@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { api } from '@/lib/api';
 
@@ -298,24 +297,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
           </>
         )}
 
-        {banners.length > 1 && (
-          <div className="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 flex space-x-2 md:space-x-3 z-30">
-            {banners.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                className="transition-all duration-300 flex items-center"
-                aria-label={`Go to slide ${index + 1}`}
-              >
-                <div className={`w-2 h-2 md:w-2.5 md:h-2.5 rounded-full transition-all duration-300 ${
-                  index === activeIndex
-                    ? 'bg-[#E67E22] scale-125 ring-4 ring-[#E67E22]/30'
-                    : 'bg-white/70 hover:bg-white'
-                }`} />
-              </button>
-            ))}
-          </div>
-        )}
+
       </div>
     </div>
   );
