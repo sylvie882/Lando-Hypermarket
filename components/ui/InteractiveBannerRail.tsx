@@ -24,7 +24,7 @@ const InteractiveBannerRail: React.FC = () => {
 
   useEffect(() => {
     let mounted = true;
-    api.banners.getAll({ type: 'interactive', limit: 12 })
+    api.banners.getInteractive(12)
       .then(response => {
         const payload = response.data?.data;
         const records = Array.isArray(payload) ? payload : Array.isArray(payload?.data) ? payload.data : [];
