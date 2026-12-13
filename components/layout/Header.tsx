@@ -43,6 +43,7 @@ const Header: React.FC = () => {
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [hoveredCategory, setHoveredCategory] = useState<number | null>(null);
+  const [headerPromotion, setHeaderPromotion] = useState<any>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -168,6 +169,16 @@ const Header: React.FC = () => {
     setDeliveryMode(mode);
     window.localStorage.setItem('lando_delivery_mode', mode);
   };
+
+  useEffect(() => {
+    let active = true;
+    api.promotions.getAll().then((response) => {
+      const rows = Array.isArray(response.data) ? response.data : (response.data?.data || []);
+      const promotion = rows.find((item: any) => item.is_active && item.is_public);
+      if (active) setHeaderPromotion(promotion || null);
+    }).catch(() => { if (active) setHeaderPromotion(null); });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -308,11 +319,13 @@ const Header: React.FC = () => {
               </div>
               <div className="ml-auto flex flex-shrink-0 items-center gap-6 text-[12px] font-semibold text-[#334155]">
                 <Link href="/support" className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[#004E9A]"><Phone size={14}/> Help &amp; Support</Link>
-                <Link href="/support" className="inline-flex max-w-[330px] flex-col rounded-lg bg-[#FFF5E8] px-3 py-1.5 leading-tight text-[#8A4B10] hover:bg-[#FDEBD5]" aria-label="New customer offer: Get 5% off your first order. No account needed — check out as a guest or sign up.">
-                  <span className="text-[10px] font-bold uppercase tracking-wide">New customer offer</span>
-                  <span className="text-[12px] font-extrabold">Get 5% off your first order</span>
-                  <span className="text-[10px] font-medium">No account needed — check out as a guest or sign up.</span>
-                </Link>
+                {headerPromotion && (
+                  <Link href="/checkout" className="inline-flex max-w-[330px] flex-col rounded-lg bg-[#FFF5E8] px-3 py-1.5 leading-tight text-[#8A4B10] hover:bg-[#FDEBD5]" aria-label={`Public promotion ${headerPromotion.code}`}>
+                    <span className="text-[10px] font-bold uppercase tracking-wide">{headerPromotion.name}</span>
+                    <span className="text-[12px] font-extrabold">{headerPromotion.code} · {headerPromotion.discount_value}{headerPromotion.type === 'percentage' ? '%' : ''} OFF</span>
+                    <span className="text-[10px] font-medium">Use this code at checkout</span>
+                  </Link>
+                )}
                 <button type="button" onClick={() => {
                   const promptEvent = (window as any).__landoInstallPrompt;
                   if (promptEvent) {
@@ -491,11 +504,13 @@ const Header: React.FC = () => {
                 </Link>
               </div>
             </div>
-            <Link href="/support" className="mb-2 flex flex-col rounded-md bg-[#FFF5E8] px-3 py-2 leading-tight text-[#8A4B10]" aria-label="New customer offer: Get 5% off your first order. No account needed — check out as a guest or sign up.">
-              <span className="text-[9px] font-bold uppercase tracking-wide">New customer offer</span>
-              <span className="text-[11px] font-extrabold">Get 5% off your first order</span>
-              <span className="text-[9px] font-medium">No account needed — check out as a guest or sign up.</span>
-            </Link>
+            {headerPromotion && (
+              <Link href="/checkout" className="mb-2 flex flex-col rounded-md bg-[#FFF5E8] px-3 py-2 leading-tight text-[#8A4B10]" aria-label={`Public promotion ${headerPromotion.code}`}>
+                <span className="text-[9px] font-bold uppercase tracking-wide">{headerPromotion.name}</span>
+                <span className="text-[11px] font-extrabold">{headerPromotion.code} · {headerPromotion.discount_value}{headerPromotion.type === 'percentage' ? '%' : ''} OFF</span>
+                <span className="text-[9px] font-medium">Use this code at checkout</span>
+              </Link>
+            )}
             <div className="flex items-center gap-2">
               <div className="flex-1 relative" ref={searchRef}>
                 <form onSubmit={handleSearchSubmit} role="search">
