@@ -215,7 +215,7 @@ export default function EditBannerPage() {
             is_active: bannerData.is_active !== false,
             start_date: bannerData.start_date ? new Date(bannerData.start_date).toISOString().split('T')[0] : '',
             end_date: bannerData.end_date ? new Date(bannerData.end_date).toISOString().split('T')[0] : '',
-            type: bannerData.type || 'homepage',
+            type: bannerData.type || 'interactive',
             category_slug: bannerData.category_slug || '',
           });
           
@@ -278,7 +278,7 @@ export default function EditBannerPage() {
         is_active: banner.is_active !== false,
         start_date: banner.start_date ? new Date(banner.start_date).toISOString().split('T')[0] : '',
         end_date: banner.end_date ? new Date(banner.end_date).toISOString().split('T')[0] : '',
-        type: banner.type || 'homepage',
+        type: banner.type || 'interactive',
         category_slug: banner.category_slug || '',
       });
 
