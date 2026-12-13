@@ -233,12 +233,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
       onMouseLeave={() => setIsHovering(false)}
     >
       <div className={`relative overflow-hidden shadow-xl ${rounded ? 'rounded-xl md:rounded-2xl' : ''}`}>
-        <div style={{
-          height: isMobile ? 'clamp(180px, 56vw, 360px)' : (height.desktop || '420px'),
-          minHeight: isMobile ? '180px' : '300px',
-          maxHeight: isMobile ? '360px' : '600px',
-          width: '100%'
-        }}>
+        <div style={{ width: '100%', aspectRatio: '2172 / 724', height: 'auto' }}>
           {banners.map((banner, index) => {
             const isActive = index === activeIndex;
             const isNext = index === (activeIndex + 1) % banners.length;
