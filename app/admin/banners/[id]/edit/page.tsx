@@ -862,7 +862,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               {/* Desktop Image Card */}
               <div className="bg-white rounded-xl border border-gray-200 p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-lg font-semibold text-gray-900">Desktop Image *</h2>
+                  <h2 className="text-lg font-semibold text-gray-900">{formData.type === 'interactive' ? 'Tile Image (Desktop) *' : 'Desktop Image *'}</h2>
                   <div className="flex items-center text-xs text-amber-600 bg-amber-50 px-2 py-1 rounded">
                     <AlertTriangle size={12} className="mr-1" />
                     Max 100MB
@@ -945,7 +945,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               {/* Mobile Image Card */}
               <div className="bg-white rounded-xl border border-gray-200 p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-lg font-semibold text-gray-900">Mobile Image (Optional)</h2>
+                  <h2 className="text-lg font-semibold text-gray-900">{formData.type === 'interactive' ? 'Tile Image (Mobile)' : 'Mobile Image (Optional)'}</h2>
                   <div className="flex items-center text-xs text-amber-600 bg-amber-50 px-2 py-1 rounded">
                     <AlertTriangle size={12} className="mr-1" />
                     Max 100MB
