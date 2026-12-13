@@ -19,26 +19,76 @@ type InteractiveBanner = {
   order?: number;
 };
 
+const unwrapBanners = (response: any): InteractiveBanner[] => {
+  let value = response?.data ?? response;
+  for (let depth = 0; depth < 4; depth++) {
+    if (Array.isArray(value)) return value;
+    if (!value || typeof value !== 'object') return [];
+    value = value.data ?? value.banners ?? value.items ?? value.results ?? [];
+  }
+  return Array.isArray(value) ? value : [];
+};
+
 const InteractiveBannerRail: React.FC = () => {
   const [items, setItems] = useState<InteractiveBanner[]>([]);
   const [ready, setReady] = useState(false);
   const railRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    let mounted = true;
-    api.banners.getInteractive(12)
-      .then(response => {
-        const payload = response.data?.data;
-        const records = Array.isArray(payload) ? payload : Array.isArray(payload?.data) ? payload.data : [];
-        if (mounted) setItems(records.filter((item: any) => item && item.title && (item.image_url || item.image)).sort((a: any, b: any) => (a.order || 0) - (b.order || 0)));
-      })
-      .catch(error => console.error('Failed to load interactive banners:', error))
-      .finally(() => { if (mounted) setReady(true); });
-    return () => { mounted = false; };
+  const loadBanners = useCallback(async () => {
+    try {
+      let records: InteractiveBanner[] = [];
+      try {
+        records = unwrapBanners(await api.banners.getInteractive(30));
+      } catch (error) {
+        console.warn('Interactive banner endpoint unavailable; trying the public banner feed.', error);
+      }
+
+      // The general public feed is a compatible fallback for deployments where
+      // the dedicated interactive endpoint has not yet been deployed.
+      if (!records.length) {
+        records = unwrapBanners(await api.banners.getAll({ type: 'interactive', limit: 30 }));
+      }
+
+      const visible = records
+        .filter((item: any) => {
+          const image = item?.image_url || item?.image || item?.desktop_image_url || item?.desktop_image;
+          return item && String(item.type || 'interactive').toLowerCase() === 'interactive'
+            && item.is_active !== false && item.is_active !== 0 && item.is_active !== '0'
+            && item.title && image;
+        })
+        .map((item: any) => ({
+          ...item,
+          image: item.image || item.desktop_image || item.image_url || item.desktop_image_url,
+          image_url: item.image_url || item.desktop_image_url || item.image || item.desktop_image,
+          mobile_image_url: item.mobile_image_url || item.mobile_image || null,
+        }))
+        .sort((a: any, b: any) => Number(a.order || 0) - Number(b.order || 0));
+
+      setItems(visible);
+    } catch (error) {
+      console.error('Failed to load interactive banners:', error);
+    } finally {
+      setReady(true);
+    }
   }, []);
 
-  const imageUrl = useCallback((item: InteractiveBanner) => api.getImageUrl(item.image_url || item.image || '', '/images/placeholder-banner.jpg'), []);
-  const scroll = (direction: -1 | 1) => railRef.current?.scrollBy({ left: direction * 300, behavior: 'smooth' });
+  useEffect(() => {
+    let mounted = true;
+    const refresh = () => { if (mounted) void loadBanners(); };
+    refresh();
+    const interval = window.setInterval(refresh, 60000);
+    window.addEventListener('focus', refresh);
+    return () => {
+      mounted = false;
+      window.clearInterval(interval);
+      window.removeEventListener('focus', refresh);
+    };
+  }, [loadBanners]);
+
+  const imageUrl = useCallback((item: InteractiveBanner) =>
+    api.getImageUrl(item.image_url || item.image || '', '/images/placeholder-banner.jpg'), []);
+  const scroll = (direction: -1 | 1) =>
+    railRef.current?.scrollBy({ left: direction * 300, behavior: 'smooth' });
   const duplicated = useMemo(() => items.length > 3 ? [...items, ...items] : items, [items]);
 
   if (!ready || items.length === 0) return null;
@@ -50,11 +100,12 @@ const InteractiveBannerRail: React.FC = () => {
           {duplicated.map((item, index) => {
             const href = item.button_link || (item.category_slug ? `/categories/${item.category_slug}` : '/products');
             return (
-              <Link key={`${item.id}-${index}`} href={href} onClick={() => api.banners.trackClick(item.id).catch(console.error)}
+              <Link key={`${item.id}-${index}`} href={href}
+                onClick={() => api.banners.trackClick(item.id).catch(console.error)}
                 className="interactive-banner-card group/card relative isolate flex h-[112px] w-[250px] flex-none items-end overflow-hidden rounded-xl bg-[#EAF2FB] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:h-[124px] sm:w-[285px]">
                 <picture className="absolute inset-0 -z-20 h-full w-full">
                   {item.mobile_image_url && <source media="(max-width: 639px)" srcSet={api.getImageUrl(item.mobile_image_url, '/images/placeholder-banner.jpg')} />}
-                  <img src={imageUrl(item)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover/card:scale-110" />
+                  <img src={imageUrl(item)} alt={item.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover/card:scale-110" />
                 </picture>
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071B32]/85 via-[#071B32]/20 to-transparent" />
                 <div className="flex w-full items-end justify-between gap-2 p-3 text-white">
