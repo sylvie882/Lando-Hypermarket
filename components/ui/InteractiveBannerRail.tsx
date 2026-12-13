@@ -87,9 +87,10 @@ const InteractiveBannerRail: React.FC = () => {
 
   const imageUrl = useCallback((item: InteractiveBanner) =>
     api.getImageUrl(item.image_url || item.image || '', '/images/placeholder-banner.jpg'), []);
-  const scroll = (direction: -1 | 1) =>
-    railRef.current?.scrollBy({ left: direction * 300, behavior: 'smooth' });
-  const duplicated = useMemo(() => items.length > 3 ? [...items, ...items] : items, [items]);
+  const scroll = (direction: -1 | 1) => {
+    const rail = railRef.current;
+    if (rail) rail.scrollBy({ left: direction * rail.clientWidth * 0.9, behavior: 'smooth' });
+  };
 
   if (!ready || items.length === 0) return null;
 
@@ -97,12 +98,12 @@ const InteractiveBannerRail: React.FC = () => {
     <section className="relative mx-auto w-full max-w-[1440px] px-3 py-3 sm:px-5 lg:px-6" aria-label="Featured offers">
       <div className="group relative">
         <div ref={railRef} className="interactive-banner-rail flex gap-3 overflow-x-auto scroll-smooth pb-1" style={{ scrollbarWidth: 'none' }}>
-          {duplicated.map((item, index) => {
+          {items.map((item) => {
             const href = item.button_link || (item.category_slug ? `/categories/${item.category_slug}` : '/products');
             return (
-              <Link key={`${item.id}-${index}`} href={href}
+              <Link key={item.id} href={href}
                 onClick={() => api.banners.trackClick(item.id).catch(console.error)}
-                className="interactive-banner-card group/card relative isolate flex h-[160px] w-[250px] flex-none items-end overflow-hidden rounded-xl bg-[#EAF2FB] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:h-[180px] sm:w-[285px] lg:h-[200px]">
+                className="interactive-banner-card group/card relative isolate flex h-[160px] w-[calc((100%-12px)/2)] flex-none items-end overflow-hidden rounded-xl bg-[#EAF2FB] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:h-[180px] sm:w-[calc((100%-24px)/3)] lg:h-[200px] lg:w-[calc((100%-36px)/4)]">
                 <picture className="absolute inset-0 -z-20 h-full w-full">
                   {item.mobile_image_url && <source media="(max-width: 639px)" srcSet={api.getImageUrl(item.mobile_image_url, '/images/placeholder-banner.jpg')} />}
                   <img src={imageUrl(item)} alt={item.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover/card:scale-110" />
@@ -120,7 +121,7 @@ const InteractiveBannerRail: React.FC = () => {
             );
           })}
         </div>
-        {items.length > 2 && (
+        {items.length > 4 && (
           <>
             <button type="button" onClick={() => scroll(-1)} aria-label="Scroll offers left" className="absolute -left-2 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-[#004E9A] shadow-md transition hover:scale-105 md:flex"><ChevronLeft size={20}/></button>
             <button type="button" onClick={() => scroll(1)} aria-label="Scroll offers right" className="absolute -right-2 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-[#004E9A] shadow-md transition hover:scale-105 md:flex"><ChevronRight size={20}/></button>
