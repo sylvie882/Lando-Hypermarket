@@ -488,144 +488,67 @@ const Header: React.FC = () => {
         {/* MOBILE HEADER - WITH HORIZONTAL CATEGORIES */}
         <div className="md:hidden bg-white border-b border-gray-100">
           <div className="px-3 pt-2 pb-2">
-            <div className="flex items-center justify-between mb-2.5">
-              <Link href="/" aria-label="Home">
-                <Image src="/logo10.png" alt="Lando Ranch" width={130} height={45} className="w-[110px] h-[38px] object-cover" priority />
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <Link href="/" aria-label="Home" className="flex-shrink-0">
+                <Image src="/logo10.png" alt="Lando Hypermarket" width={130} height={45} className="w-[110px] h-[38px] object-contain" priority />
               </Link>
-              <div className="flex items-center gap-2">
-                <button onClick={getLocation} className="flex items-center gap-1 bg-gray-100 rounded-full px-2.5 py-1.5">
-                  <MapPin size={11} style={{ color: '#004E9A' }} className="flex-shrink-0"/>
-                  <span className="text-xs font-bold text-gray-700 truncate max-w-[60px]">{isLocating?'…':location.length>8?location.substring(0,8)+'…':location}</span>
-                  <ChevronDown size={10} className="text-gray-400"/>
+              <div className="flex min-w-0 items-center gap-3">
+                <button onClick={getLocation} className="flex min-w-0 items-center gap-1.5 rounded-full bg-gray-100 px-2.5 py-2">
+                  <MapPin size={13} style={{ color: '#004E9A' }} className="flex-shrink-0"/>
+                  <span className="max-w-[76px] truncate text-xs font-bold text-gray-700">{isLocating ? '…' : location.length > 10 ? location.substring(0, 10) + '…' : location}</span>
+                  <ChevronDown size={11} className="text-gray-400"/>
                 </button>
-                <Link href="/cart" className="relative p-1.5" aria-label={`Cart (${cartCount})`}>
-                  <ShoppingCart size={22} style={{ color: '#004E9A' }}/>
-                  {cartCount > 0 && <span className="absolute -top-1 -right-1 text-white text-[9px] font-black rounded-full w-4 h-4 flex items-center justify-center" style={{ background: '#D71920' }}>{cartCount}</span>}
+                <Link href="/cart" className="relative flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#EAF2FB]" aria-label={`Cart (${cartCount})`}>
+                  <ShoppingCart size={21} style={{ color: '#004E9A' }}/>
+                  {cartCount > 0 && <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[9px] font-black text-white" style={{ background: '#D71920' }}>{cartCount > 99 ? '99+' : cartCount}</span>}
                 </Link>
+                {isAuthenticated ? (
+                  <button onClick={() => setMobileAccountMenuOpen(true)} aria-label="Open profile" className="h-10 w-10 flex-shrink-0 overflow-hidden rounded-full bg-gray-100 ring-2 ring-[#004E9A]">
+                    <img src={getAvatarUrl()} alt={getDisplayName()} className="h-full w-full object-cover" onError={() => setAvatarError(true)}/>
+                  </button>
+                ) : (
+                  <Link href="/auth/login" aria-label="Login" className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#004E9A] text-white">
+                    <User size={19}/>
+                  </Link>
+                )}
               </div>
             </div>
             {headerPromotion && (
-              <Link href="/checkout" className="mb-2 flex flex-col rounded-md bg-[#FFF5E8] px-3 py-2 leading-tight text-[#8A4B10]" aria-label={`Public promotion ${headerPromotion.code}`}>
+              <Link href="/checkout" className="mb-3 flex flex-col rounded-lg bg-[#FFF5E8] px-3 py-2 leading-tight text-[#8A4B10]" aria-label={`Public promotion ${headerPromotion.code}`}>
                 <span className="text-[9px] font-bold uppercase tracking-wide">{headerPromotion.name}</span>
                 <span className="text-[11px] font-extrabold">{headerPromotion.code} · {headerPromotion.discount_value}{headerPromotion.type === 'percentage' ? '%' : ''} OFF</span>
                 <span className="text-[9px] font-medium">Use this code at checkout</span>
               </Link>
             )}
-            <div className="flex items-center gap-2">
-              <div className="flex-1 relative" ref={searchRef}>
-                <form onSubmit={handleSearchSubmit} role="search">
-                  <div className="flex items-center bg-gray-100 rounded-full overflow-hidden">
-                    <input type="search" placeholder="Search products…" value={searchQuery} onChange={handleSearchChange}
-                      onFocus={() => { if (suggestions.length>0) setShowSuggestions(true); }}
-                      className="flex-1 pl-4 pr-2 py-2 bg-transparent text-xs focus:outline-none font-medium text-gray-800 placeholder-gray-400" autoComplete="off" />
-                    <button type="submit" className="w-8 h-8 flex items-center justify-center rounded-full m-0.5 flex-shrink-0" style={{ background: '#004E9A' }}><Search size={13} className="text-white"/></button>
-                  </div>
-                </form>
-                {showSuggestions && (
-                  <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded shadow-xl z-[9999] max-h-64 overflow-y-auto">
-                    {searchLoading ? <div className="p-4 flex items-center justify-center gap-2"><div className="w-5 h-5 rounded-full border-2 border-green-200 border-t-green-700 animate-spin"/><p className="text-xs text-gray-500">Searching…</p></div>
-                    : suggestions.length === 0 ? <div className="p-4 text-center text-xs text-gray-500">No results</div>
-                    : <>
-                      {suggestions.slice(0,5).map((p: any)=>(
-                        <button key={p.id} onClick={() => handleSuggestionClick(p)} disabled={isNavigating}
-                          className="w-full px-3 py-2.5 flex items-center gap-2 hover:bg-blue-50 transition-colors border-b border-gray-50 last:border-0 text-left">
-                          <div className="w-9 h-9 bg-gray-100 rounded overflow-hidden flex-shrink-0">
-                            <img src={getProductImageUrl(p.thumbnail)} alt={p.name} className="w-full h-full object-cover" onError={(e)=>{(e.target as HTMLImageElement).src='/images/placeholder.jpg';}}/>
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-xs font-semibold text-gray-900 truncate">{p.name}</p>
-                            <p className="text-xs font-black" style={{ color: '#D71920' }}>{formatPrice(p.price)}</p>
-                          </div>
-                        </button>
-                      ))}
-                      <button onClick={handleSearchSubmit} className="w-full px-3 py-2.5 text-xs text-center font-bold border-t border-gray-100" style={{ color: '#004E9A' }}>View all →</button>
-                    </>}
-                  </div>
-                )}
-              </div>
-              {!isAuthenticated ? (
-                <Link href="/auth/login" className="flex-shrink-0 flex items-center gap-1 px-3 py-2 text-white rounded-full text-xs font-bold" style={{ background: '#004E9A' }}>
-                  <LogIn size={13}/> <span className="hidden sm:inline">Login</span>
-                </Link>
-              ) : (
-                <button onClick={() => setMobileAccountMenuOpen(!mobileAccountMenuOpen)} className="flex-shrink-0 w-9 h-9 rounded-full ring-2 overflow-hidden bg-gray-100" style={{ boxShadow: '0 0 0 2px #004E9A' }}>
-                  <img src={getAvatarUrl()} alt={getDisplayName()} className="w-full h-full object-cover" onError={() => setAvatarError(true)}/>
-                </button>
+            <div className="relative w-full" ref={searchRef}>
+              <form onSubmit={handleSearchSubmit} role="search" aria-label="Search products">
+                <div className="flex h-12 items-center overflow-hidden rounded-xl border border-[#CBD5E1] bg-white shadow-sm transition focus-within:border-[#004E9A] focus-within:ring-2 focus-within:ring-[#004E9A]/15">
+                  <Search size={19} className="ml-4 flex-shrink-0 text-[#64748B]"/>
+                  <input type="search" placeholder="Search products and groceries…" value={searchQuery} onChange={handleSearchChange}
+                    onFocus={() => { if (suggestions.length > 0) setShowSuggestions(true); }}
+                    className="h-full min-w-0 flex-1 bg-transparent px-3 text-sm font-medium text-gray-800 placeholder:text-gray-400 focus:outline-none" autoComplete="off" aria-autocomplete="list" aria-haspopup="listbox"/>
+                  <button type="submit" className="mr-1.5 flex h-9 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-[#004E9A] text-white" aria-label="Search">
+                    <Search size={17}/>
+                  </button>
+                </div>
+              </form>
+              {showSuggestions && (
+                <div className="absolute left-0 right-0 top-full z-[9999] mt-1 max-h-64 overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-xl">
+                  {searchLoading ? <div className="p-4 text-center text-xs text-gray-500">Searching…</div>
+                  : searchError ? <div className="p-4 text-center text-xs text-red-500">{searchError}</div>
+                  : suggestions.length === 0 ? <div className="p-4 text-center text-xs text-gray-500">No results</div>
+                  : <>
+                    {suggestions.slice(0,5).map((p: any) => (
+                      <button key={p.id} onClick={() => handleSuggestionClick(p)} disabled={isNavigating} className="flex w-full items-center gap-2 border-b border-gray-50 px-3 py-2.5 text-left last:border-0 hover:bg-blue-50">
+                        <img src={getProductImageUrl(p.thumbnail)} alt={p.name} className="h-9 w-9 rounded object-cover" onError={(e)=>{(e.target as HTMLImageElement).src='/images/placeholder.jpg';}}/>
+                        <span className="min-w-0 flex-1"><span className="block truncate text-xs font-semibold text-gray-900">{p.name}</span><span className="text-xs font-black text-[#D71920]">{formatPrice(p.price)}</span></span>
+                      </button>
+                    ))}
+                    <button onClick={handleSearchSubmit} className="w-full border-t border-gray-100 px-3 py-2.5 text-center text-xs font-bold text-[#004E9A]">View all products</button>
+                  </>}
+                </div>
               )}
             </div>
-          </div>
-          
-          {/* HORIZONTAL CATEGORIES ON MOBILE - WITH SCROLL BUTTONS */}
-          <div className="bg-white border-t border-gray-100 relative">
-            <div className="flex items-center relative">
-              <button 
-                onClick={mobileScrollLeft} 
-                className="absolute left-0 z-20 p-1.5 bg-white shadow-md rounded-full ml-1 text-gray-400 hover:text-gray-700 transition-colors border border-gray-200"
-                aria-label="Scroll categories left"
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-              >
-                <ChevronLeft size={16} />
-              </button>
-              <div className="w-6 flex-shrink-0"/>
-              <div 
-                ref={mobileScrollContainerRef} 
-                className="flex items-center overflow-x-auto scroll-smooth w-full py-2"
-                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-              >
-                <Link href="/" className={`text-xs font-semibold px-3 py-1.5 whitespace-nowrap flex-shrink-0 rounded-full transition-all mx-0.5 ${
-                  pathname==='/' 
-                    ? 'bg-[#004E9A] text-white' 
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}>
-                  Home
-                </Link>
-                <Link href="/products" className={`text-xs font-semibold px-3 py-1.5 whitespace-nowrap flex-shrink-0 rounded-full transition-all mx-0.5 ${
-                  pathname==='/products' 
-                    ? 'bg-[#004E9A] text-white' 
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}>
-                  All Products
-                </Link>
-                {/* <Link href="/deals" className={`text-xs font-bold px-3 py-1.5 whitespace-nowrap flex-shrink-0 rounded-full transition-all mx-0.5 ${
-                  pathname==='/deals' 
-                    ? 'bg-[#D71920] text-white' 
-                    : 'bg-red-50 text-red-600 hover:bg-red-100'
-                }`}>
-                  🔥 Hot Deals
-                </Link> */}
-                
-                {categories.length > 0 ? categories.map(category => (
-                  <Link 
-                    key={category.id} 
-                    href={`/categories/${category.slug}`}
-                    className={`text-xs font-semibold px-3 py-1.5 whitespace-nowrap flex-shrink-0 rounded-full transition-all mx-0.5 ${
-                      pathname === `/categories/${category.slug}`
-                        ? 'bg-[#004E9A] text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                    }`}
-                  >
-                    {category.name}
-                  </Link>
-                )) : (
-                  <>
-                    {[1,2,3,4,5].map(i => (
-                      <div key={i} className="w-16 h-7 bg-gray-100 rounded-full animate-pulse flex-shrink-0 mx-0.5"/>
-                    ))}
-                  </>
-                )}
-              </div>
-              <div className="w-6 flex-shrink-0"/>
-              <button 
-                onClick={mobileScrollRight} 
-                className="absolute right-0 z-20 p-1.5 bg-white shadow-md rounded-full mr-1 text-gray-400 hover:text-gray-700 transition-colors border border-gray-200"
-                aria-label="Scroll categories right"
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-              >
-                <ChevronRight size={16} />
-              </button>
-            </div>
-          </div>
-        </div>
       </header>
 
       {/* Mobile Account Drawer */}
