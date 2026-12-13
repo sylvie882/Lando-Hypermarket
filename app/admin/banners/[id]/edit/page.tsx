@@ -750,6 +750,9 @@ const handleSubmit = async (e: React.FormEvent) => {
                       <option value="sidebar">Sidebar Banner</option>
                       <option value="interactive">Interactive Homepage Tile</option>
                     </select>
+                    <p className="mt-2 text-xs text-blue-700">
+                      To display this tile below the homepage hero, choose “Interactive Homepage Tile” and keep the banner Active.
+                    </p>
                   </div>
 
                   <div>
