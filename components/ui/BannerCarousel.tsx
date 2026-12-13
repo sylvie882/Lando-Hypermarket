@@ -184,7 +184,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
-      <div className={`relative h-[300px] w-full overflow-hidden shadow-xl ${rounded ? 'rounded-xl md:rounded-2xl' : ''}`}>
+      <div className={`relative h-[300px] w-full overflow-hidden shadow-xl ${rounded ? 'rounded-[28px] md:rounded-[36px]' : ''}`}>
         {banners.map((banner, index) => {
           const isActive = index === activeIndex;
           const isNext = index === (activeIndex + 1) % banners.length;
