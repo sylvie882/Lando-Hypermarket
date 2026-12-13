@@ -27,6 +27,7 @@ export default function PromotionForm({ promotion, onClose, onSuccess }: Promoti
     valid_from: new Date().toISOString().split('T')[0],
     valid_until: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
     is_active: true,
+    is_public: false,
   });
 
   useEffect(() => {
@@ -43,6 +44,7 @@ export default function PromotionForm({ promotion, onClose, onSuccess }: Promoti
         valid_from: promotion.valid_from.split('T')[0],
         valid_until: promotion.valid_until.split('T')[0],
         is_active: promotion.is_active,
+        is_public: promotion.is_public ?? false,
       });
     }
   }, [promotion]);
@@ -62,6 +64,7 @@ export default function PromotionForm({ promotion, onClose, onSuccess }: Promoti
         valid_from: formData.valid_from,
         valid_until: formData.valid_until,
         is_active: formData.is_active,
+        is_public: formData.is_public,
       };
 
       // Only send fields that have values
@@ -355,7 +358,20 @@ export default function PromotionForm({ promotion, onClose, onSuccess }: Promoti
               )}
             </div>
 
-            <div className="md:col-span-2">
+            <div className="md:col-span-2 space-y-3">
+              <label className="flex items-center">
+                <input
+                  type="checkbox"
+                  name="is_public"
+                  checked={formData.is_public}
+                  onChange={handleChange}
+                  className="h-4 w-4 text-blue-600 rounded focus:ring-blue-500"
+                />
+                <span className="ml-2 text-sm text-gray-700">
+                  Public promotion — show this offer to customers in the website and app header.
+                </span>
+              </label>
+              <p className="text-xs text-gray-500">Private promotions remain usable only by customers who know the code. Public promotions are listed only while active and within their validity dates.</p>
               <label className="flex items-center">
                 <input
                   type="checkbox"
