@@ -925,7 +925,7 @@ export default function CreateBannerPage() {
             <div className="space-y-6">
               {/* Desktop Image Card */}
               <div className="bg-white rounded-xl border border-gray-200 p-6">
-                <h2 className="text-lg font-semibold text-gray-900 mb-4">Desktop Image *</h2>
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">{formData.type === 'interactive' ? 'Tile Image (Desktop) *' : 'Desktop Image *'}</h2>
                 
                 <div className="space-y-4">
                   <div>
@@ -1004,12 +1004,12 @@ export default function CreateBannerPage() {
 
               {/* Mobile Image Card */}
               <div className="bg-white rounded-xl border border-gray-200 p-6">
-                <h2 className="text-lg font-semibold text-gray-900 mb-4">Mobile Image</h2>
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">{formData.type === 'interactive' ? 'Tile Image (Mobile)' : 'Mobile Image'}</h2>
                 
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Upload Mobile Image (Optional)
+                      {formData.type === 'interactive' ? 'Upload Mobile Tile Image (Optional)' : 'Upload Mobile Image (Optional)'}
                     </label>
                     <div className="flex items-center justify-center w-full">
                       <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
