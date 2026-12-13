@@ -28,7 +28,7 @@ export default function DeleteAccountPage() {
               <li>Open Lando and sign in to the account you want to delete.</li>
               <li>Open <strong>My Account</strong>.</li>
               <li>Select <strong>Delete account</strong> and follow the confirmation steps.</li>
-              <li>Enter your account password and confirm the deletion.</li>
+              <li>Type DELETE in the confirmation field and confirm the deletion.</li>
             </ol>
           </section>
 
@@ -51,7 +51,7 @@ export default function DeleteAccountPage() {
           <section>
             <h2 className="text-xl font-bold">Information we may retain</h2>
             <p className="mt-3 text-slate-700">
-              We may retain order, payment, delivery, tax, fraud-prevention and dispute records for the period required by applicable law or legitimate business obligations. Where appropriate, identifying details in retained records are restricted or anonymised. These records are not used to restore your deleted shopping account.
+              We retain tax and transaction records for five years from the end of the reporting period to which they relate, as required by section 23 of Kenya’s Tax Procedures Act, or longer where an amended assessment or legal proceeding requires it. Relevant order, payment, delivery and dispute records may therefore remain during that period. Delivery addresses and contact details needed to evidence or fulfil an order may remain attached to those retained records. Other profile details are removed or anonymised, and retained records are access-restricted and not used to reactivate your shopping account.
             </p>
           </section>
 
