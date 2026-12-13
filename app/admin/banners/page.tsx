@@ -300,7 +300,7 @@ export default function BannersPage() {
     let filtered = [...banners];
 
     if (filterType !== 'all') {
-      filtered = filtered.filter(banner => banner.type?.toLowerCase() === filterType.toLowerCase());
+      filtered = filtered.filter(banner => (banner.type?.trim() ? banner.type.trim().toLowerCase() : 'interactive') === filterType.toLowerCase());
     }
 
     if (filterStatus !== 'all') {
