@@ -304,18 +304,17 @@ const Header: React.FC = () => {
           <div className="mx-auto max-w-[1440px] px-4">
             {/* Delivery modes — selectable fulfilment preference */}
             <div className="flex items-center justify-between gap-4 border-b border-[#F1F1F1] py-3">
-              <div className="flex items-center gap-2">
-
-              <button type="button" onClick={() => selectDeliveryMode('scheduled')}
-                aria-pressed={deliveryMode === 'scheduled'}
-                className={`inline-flex h-12 min-w-[154px] items-center justify-center gap-2 rounded-full px-6 text-sm font-extrabold transition-all duration-200 ${deliveryMode === 'scheduled' ? 'bg-[#F58220] text-white shadow-md shadow-orange-200' : 'bg-[#F3F4F6] text-[#263238] hover:bg-orange-50'}`}>
-                <Truck size={21} /> Scheduled
-              </button>
-              <button type="button" onClick={() => selectDeliveryMode('express')}
-                aria-pressed={deliveryMode === 'express'}
-                className={`inline-flex h-12 min-w-[174px] items-center justify-center gap-2 rounded-full px-6 text-sm font-extrabold transition-all duration-200 ${deliveryMode === 'express' ? 'bg-[#F58220] text-white shadow-md shadow-orange-200' : 'bg-[#F3F4F6] text-[#263238] hover:bg-orange-50'}`}>
-                <Store size={21} /> Pick at store
-              </button>
+              <div role="group" aria-label="Delivery method" className="inline-flex items-center gap-0 rounded-full bg-[#F3F4F6] p-1">
+                <button type="button" onClick={() => selectDeliveryMode('scheduled')}
+                  aria-pressed={deliveryMode === 'scheduled'}
+                  className={`inline-flex h-11 min-w-[154px] items-center justify-center gap-2 rounded-full px-5 text-sm font-extrabold transition-all duration-200 ${deliveryMode === 'scheduled' ? 'bg-[#F58220] text-white shadow-sm' : 'bg-transparent text-[#263238] hover:bg-white/70'}`}>
+                  <Truck size={21} /> Scheduled
+                </button>
+                <button type="button" onClick={() => selectDeliveryMode('express')}
+                  aria-pressed={deliveryMode === 'express'}
+                  className={`inline-flex h-11 min-w-[174px] items-center justify-center gap-2 rounded-full px-5 text-sm font-extrabold transition-all duration-200 ${deliveryMode === 'express' ? 'bg-[#F58220] text-white shadow-sm' : 'bg-transparent text-[#263238] hover:bg-white/70'}`}>
+                  <Store size={21} /> Pick at store
+                </button>
               </div>
               <div className="ml-auto flex flex-shrink-0 items-center gap-6 text-[12px] font-semibold text-[#334155]">
                 <Link href="/support" className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[#004E9A]"><Phone size={14}/> Help &amp; Support</Link>
