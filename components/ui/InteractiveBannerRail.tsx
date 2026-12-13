@@ -97,22 +97,20 @@ const InteractiveBannerRail: React.FC = () => {
   return (
     <section className="relative mx-auto w-full max-w-[1440px] px-3 py-3 sm:px-5 lg:px-6" aria-label="Featured offers">
       <div className="group relative">
-        <div ref={railRef} className="interactive-banner-rail flex gap-3 overflow-x-auto scroll-smooth pb-1" style={{ scrollbarWidth: 'none' }}>
+        <div ref={railRef} className="interactive-banner-rail flex items-start gap-3 overflow-x-auto scroll-smooth pb-1" style={{ scrollbarWidth: 'none' }}>
           {items.map((item) => {
             const href = item.button_link || (item.category_slug ? `/categories/${item.category_slug}` : '/products');
             return (
               <Link key={item.id} href={href}
                 onClick={() => api.banners.trackClick(item.id).catch(console.error)}
-                className="interactive-banner-card group/card relative isolate flex h-[400px] w-[calc((100%-12px)/2)] flex-none items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg sm:h-[400px] sm:w-[calc((100%-24px)/3)] lg:h-[400px] lg:w-[calc((100%-36px)/4)]">
-                <picture className="absolute inset-0 z-0 flex h-full w-full items-center justify-center bg-white">
-                  <img
-                    src={imageUrl(item)}
-                    alt={item.title}
-                    loading="lazy"
-                    className="!m-0 block h-full w-full object-contain object-center"
-                    style={{ objectFit: 'contain', objectPosition: 'center' }}
-                  />
-                </picture>
+                className="interactive-banner-card group/card block h-auto w-[calc((100%-12px)/2)] flex-none overflow-visible rounded-xl bg-transparent transition-opacity duration-300 hover:opacity-95 sm:w-[calc((100%-24px)/3)] lg:w-[calc((100%-36px)/4)]">
+                <img
+                  src={imageUrl(item)}
+                  alt={item.title}
+                  loading="lazy"
+                  className="!m-0 block h-auto w-full rounded-xl"
+                  style={{ height: 'auto', objectFit: 'initial' }}
+                />
 
               </Link>
             );
