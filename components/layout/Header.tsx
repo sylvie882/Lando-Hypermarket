@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { 
   Search, ShoppingCart, ChevronDown, X, Home, User, LayoutGrid, Tag, ShoppingBag, MapPin, LogOut, Heart, Package, UserIcon,
-  ChevronLeft, ChevronRight, LogIn, UserPlus, Truck, Flame, Menu, Phone, Download
+  ChevronLeft, ChevronRight, LogIn, UserPlus, Truck, Store, Flame, Menu, Phone, Download
 } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { api } from '@/lib/api';
@@ -300,21 +300,21 @@ const Header: React.FC = () => {
     <>
       <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${isScrolled ? 'shadow-md' : ''}`} role="banner">
         {/* CARREFOUR-STYLE DESKTOP HEADER: delivery modes, main search row, departments */}
-        <div className="hidden md:block bg-gradient-to-b from-[#aebed2] via-[#e8edf3] to-white">
+        <div className="hidden md:block bg-white">
           <div className="mx-auto max-w-[1440px] px-4">
             {/* Delivery modes — selectable fulfilment preference */}
-            <div className="flex items-center justify-between gap-4 py-3">
+            <div className="flex items-center justify-between gap-4 border-b border-[#F1F1F1] py-3">
               <div className="flex items-center gap-2">
 
               <button type="button" onClick={() => selectDeliveryMode('scheduled')}
                 aria-pressed={deliveryMode === 'scheduled'}
-                className={`inline-flex h-12 min-w-[168px] items-center justify-center gap-2 rounded-md border-2 px-5 text-sm font-extrabold shadow-sm transition-colors ${deliveryMode === 'scheduled' ? 'border-[#243b70] bg-[#243b70] text-white' : 'border-[#243b70] bg-white text-[#243b70] hover:bg-blue-50'}`}>
-                <Truck size={22} /> Scheduled
+                className={`inline-flex h-12 min-w-[154px] items-center justify-center gap-2 rounded-full px-6 text-sm font-extrabold transition-all duration-200 ${deliveryMode === 'scheduled' ? 'bg-[#F58220] text-white shadow-md shadow-orange-200' : 'bg-[#F3F4F6] text-[#263238] hover:bg-orange-50'}`}>
+                <Truck size={21} /> Scheduled
               </button>
               <button type="button" onClick={() => selectDeliveryMode('express')}
                 aria-pressed={deliveryMode === 'express'}
-                className={`inline-flex h-12 min-w-[168px] items-center justify-center gap-2 rounded-md border-2 px-5 text-sm font-extrabold shadow-sm transition-colors ${deliveryMode === 'express' ? 'border-[#d5a928] bg-[#fff8df] text-[#304a7d]' : 'border-[#d5a928] bg-white text-[#304a7d] hover:bg-amber-50'}`}>
-                <Truck size={22} /> Express
+                className={`inline-flex h-12 min-w-[174px] items-center justify-center gap-2 rounded-full px-6 text-sm font-extrabold transition-all duration-200 ${deliveryMode === 'express' ? 'bg-[#F58220] text-white shadow-md shadow-orange-200' : 'bg-[#F3F4F6] text-[#263238] hover:bg-orange-50'}`}>
+                <Store size={21} /> Pick at store
               </button>
               </div>
               <div className="ml-auto flex flex-shrink-0 items-center gap-6 text-[12px] font-semibold text-[#334155]">
