@@ -805,6 +805,9 @@ export default function CreateBannerPage() {
                       <option value="sidebar">Sidebar Banner</option>
                       <option value="interactive">Interactive Homepage Tile</option>
                     </select>
+                    <p className="mt-2 text-xs text-blue-700">
+                      To show this tile directly below the homepage hero, select “Interactive Homepage Tile” and turn on “Active”. It will appear automatically on the storefront.
+                    </p>
                   </div>
 
                   {/* Display Order */}
