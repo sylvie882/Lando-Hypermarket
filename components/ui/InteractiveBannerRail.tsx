@@ -103,12 +103,12 @@ const InteractiveBannerRail: React.FC = () => {
             return (
               <Link key={item.id} href={href}
                 onClick={() => api.banners.trackClick(item.id).catch(console.error)}
-                className="interactive-banner-card group/card relative isolate flex h-[160px] w-[calc((100%-12px)/2)] flex-none items-end overflow-hidden rounded-xl bg-[#EAF2FB] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:h-[180px] sm:w-[calc((100%-24px)/3)] lg:h-[200px] lg:w-[calc((100%-36px)/4)]">
-                <picture className="absolute inset-0 -z-20 h-full w-full">
+                className="interactive-banner-card group/card relative isolate flex h-[400px] w-[calc((100%-12px)/2)] flex-none items-end overflow-hidden rounded-xl bg-[#EAF2FB] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:h-[400px] sm:w-[calc((100%-24px)/3)] lg:h-[400px] lg:w-[calc((100%-36px)/4)]">
+                <picture className="absolute inset-0 -z-20 flex h-full w-full items-center justify-center bg-white">
                   {item.mobile_image_url && <source media="(max-width: 639px)" srcSet={api.getImageUrl(item.mobile_image_url, '/images/placeholder-banner.jpg')} />}
-                  <img src={imageUrl(item)} alt={item.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover/card:scale-110" />
+                  <img src={imageUrl(item)} alt={item.title} loading="lazy" className="h-full w-full object-contain" />
                 </picture>
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071B32]/85 via-[#071B32]/20 to-transparent" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071B32]/75 via-[#071B32]/10 to-transparent" />
                 <div className="flex w-full items-end justify-between gap-2 p-3 text-white">
                   <div className="min-w-0">
                     <p className="line-clamp-1 text-sm font-extrabold leading-tight sm:text-base">{item.title}</p>
