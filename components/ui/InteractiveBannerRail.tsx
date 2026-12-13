@@ -108,15 +108,7 @@ const InteractiveBannerRail: React.FC = () => {
                   {item.mobile_image_url && <source media="(max-width: 639px)" srcSet={api.getImageUrl(item.mobile_image_url, '/images/placeholder-banner.jpg')} />}
                   <img src={imageUrl(item)} alt={item.title} loading="lazy" className="h-full w-full object-contain" />
                 </picture>
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071B32]/75 via-[#071B32]/10 to-transparent" />
-                <div className="flex w-full items-end justify-between gap-2 p-3 text-white">
-                  <div className="min-w-0">
-                    <p className="line-clamp-1 text-sm font-extrabold leading-tight sm:text-base">{item.title}</p>
-                    {item.subtitle && <p className="mt-1 line-clamp-1 text-[11px] font-medium text-white/90 sm:text-xs">{item.subtitle}</p>}
-                  </div>
-                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white/95 text-[#004E9A] transition-transform duration-300 group-hover/card:translate-x-1"><ChevronRight size={18}/></span>
-                </div>
-                <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-white/90 p-1.5 text-[#004E9A] shadow-sm"><Sparkles size={13}/></span>
+
               </Link>
             );
           })}
