@@ -364,9 +364,9 @@ export default function EditBannerPage() {
     }
 
     // Check file type
-    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'];
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml', 'image/avif'];
     if (!validTypes.includes(file.type)) {
-      toast.error('Please upload a valid image (JPEG, PNG, WEBP, GIF, SVG)');
+      toast.error('Please upload a valid image (JPEG, PNG, WEBP, GIF, SVG, AVIF)');
       e.target.value = '';
       return;
     }
