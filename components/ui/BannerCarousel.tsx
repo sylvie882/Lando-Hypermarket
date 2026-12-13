@@ -112,7 +112,21 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
       ? [banner.mobile_image_url, banner.mobile_image, banner.image_url, banner.image, (banner as any).banner_image, (banner as any).image_path]
       : [banner.image_url, banner.image, banner.mobile_image_url, banner.mobile_image, (banner as any).banner_image, (banner as any).image_path];
     const imagePath = candidates.find(value => typeof value === 'string' && value.trim().length > 0);
-    return imagePath ? api.getImageUrl(imagePath, '/images/placeholder-banner.jpg') : '/images/placeholder-banner.jpg';
+    if (!imagePath) return '/images/placeholder-banner.jpg';
+
+    // Laravel Storage::url() can return an absolute URL using an old APP_URL
+    // (for example localhost or the storefront host). Rebuild storage URLs
+    // against the public API host so both desktop and mobile use the real file.
+    try {
+      const parsed = new URL(imagePath, window.location.origin);
+      const storageIndex = parsed.pathname.indexOf('/storage/');
+      if (storageIndex >= 0) {
+        return api.getImageUrl(parsed.pathname.slice(storageIndex), '/images/placeholder-banner.jpg');
+      }
+    } catch {
+      // Continue with the API helper for relative storage paths.
+    }
+    return api.getImageUrl(imagePath, '/images/placeholder-banner.jpg');
   };
 
   const nextSlide = useCallback(() => {
@@ -220,9 +234,10 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
     >
       <div className={`relative overflow-hidden shadow-xl ${rounded ? 'rounded-xl md:rounded-2xl' : ''}`}>
         <div style={{
-          height: getCurrentHeight(),
+          height: isMobile ? 'clamp(180px, 56vw, 360px)' : (height.desktop || '420px'),
           minHeight: isMobile ? '180px' : '300px',
-          maxHeight: isMobile ? '360px' : '600px'
+          maxHeight: isMobile ? '360px' : '600px',
+          width: '100%'
         }}>
           {banners.map((banner, index) => {
             const isActive = index === activeIndex;
@@ -336,19 +351,19 @@ const BannerSlide: React.FC<{
       className="absolute inset-0 w-full h-full block group/slide"
     >
       <div className="relative w-full h-full">
-        <Image
+        <img
           src={imageUrl}
-          alt={banner.title}
-          fill
-          className="object-contain transition-transform duration-700"
-          priority={imagePriority}
-          sizes="100vw"
-          quality={90}
-          style={{
-            objectFit: 'contain',
-            backgroundColor: '#F8FAFC',
-            width: '100%',
-            height: '100%'
+          alt={banner.title || 'Lando promotional banner'}
+          loading={imagePriority ? 'eager' : 'lazy'}
+          fetchPriority={imagePriority ? 'high' : 'auto'}
+          className="absolute inset-0 block h-full w-full object-contain"
+          style={{ backgroundColor: '#F8FAFC' }}
+          onError={(event) => {
+            const image = event.currentTarget;
+            if (image.dataset.fallbackApplied !== 'true') {
+              image.dataset.fallbackApplied = 'true';
+              image.src = '/images/placeholder-banner.jpg';
+            }
           }}
         />
       </div>
