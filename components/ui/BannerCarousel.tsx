@@ -219,11 +219,11 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
         })}
         {banners.length > 1 && (
           <>
-            <button onClick={prevSlide} disabled={isAnimating} className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-30 p-1.5 md:p-2 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/40 transition-all duration-300 opacity-0 group-hover:opacity-100 disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Previous slide">
-              <ChevronLeft size={20} className="md:w-6 md:h-6" />
+            <button onClick={prevSlide} disabled={isAnimating} className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 md:h-16 md:w-16 items-center justify-center rounded-full border border-gray-200 bg-white text-[#004E9A] shadow-lg transition-all duration-200 hover:scale-105 hover:bg-gray-50 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Previous slide">
+              <ChevronLeft size={28} className="md:w-9 md:h-9" strokeWidth={2.5} />
             </button>
-            <button onClick={nextSlide} disabled={isAnimating} className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-30 p-1.5 md:p-2 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/40 transition-all duration-300 opacity-0 group-hover:opacity-100 disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Next slide">
-              <ChevronRight size={20} className="md:w-6 md:h-6" />
+            <button onClick={nextSlide} disabled={isAnimating} className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 md:h-16 md:w-16 items-center justify-center rounded-full border border-gray-200 bg-white text-[#004E9A] shadow-lg transition-all duration-200 hover:scale-105 hover:bg-gray-50 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Next slide">
+              <ChevronRight size={28} className="md:w-9 md:h-9" strokeWidth={2.5} />
             </button>
           </>
         )}
