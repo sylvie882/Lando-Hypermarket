@@ -194,7 +194,11 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
   }
 
   if (banners.length === 0) {
-    return null;
+    return (
+      <div className={`flex w-full items-center justify-center bg-gradient-to-r from-[#003B6F] to-[#004E9A] text-center text-white ${rounded ? 'rounded-xl md:rounded-2xl' : ''}`} style={{ minHeight: 'clamp(180px, 32vw, 420px)' }}>
+        <p className="px-6 text-xl font-extrabold sm:text-2xl">Good choices. Great prices.</p>
+      </div>
+    );
   }
 
   if (!mounted) {
@@ -217,8 +221,8 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
       <div className={`relative overflow-hidden shadow-xl ${rounded ? 'rounded-xl md:rounded-2xl' : ''}`}>
         <div style={{
           height: getCurrentHeight(),
-          minHeight: '300px',
-          maxHeight: '600px'
+          minHeight: isMobile ? '180px' : '300px',
+          maxHeight: isMobile ? '360px' : '600px'
         }}>
           {banners.map((banner, index) => {
             const isActive = index === activeIndex;
@@ -336,12 +340,13 @@ const BannerSlide: React.FC<{
           src={imageUrl}
           alt={banner.title}
           fill
-          className="object-cover transition-transform duration-700 group-hover/slide:scale-105"
+          className="object-contain transition-transform duration-700"
           priority={imagePriority}
           sizes="100vw"
           quality={90}
           style={{
-            objectFit: 'cover',
+            objectFit: 'contain',
+            backgroundColor: '#F8FAFC',
             width: '100%',
             height: '100%'
           }}
