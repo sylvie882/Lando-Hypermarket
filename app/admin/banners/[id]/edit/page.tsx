@@ -7,6 +7,22 @@ import { api } from '@/lib/api';
 import { ArrowLeft, Save, Upload, Eye, EyeOff, Calendar, Trash2, Loader2, AlertTriangle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
+
+// Convert each uploaded banner to the required 2172 × 724 (3:1) image.
+const normalizeBannerImage = async (file: File): Promise<File> => {
+  const dataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader(); reader.onload = () => resolve(reader.result as string); reader.onerror = () => reject(new Error('Could not read banner image')); reader.readAsDataURL(file);
+  });
+  const img = await new Promise<HTMLImageElement>((resolve, reject) => { const image = new window.Image(); image.onload = () => resolve(image); image.onerror = () => reject(new Error('Could not decode banner image')); image.src = dataUrl; });
+  const canvas = document.createElement('canvas'); canvas.width = 2172; canvas.height = 724;
+  const ctx = canvas.getContext('2d'); if (!ctx) throw new Error('Canvas is unavailable');
+  const scale = Math.max(2172 / img.width, 724 / img.height); const cropWidth = 2172 / scale; const cropHeight = 724 / scale;
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 2172, 724);
+  ctx.drawImage(img, (img.width - cropWidth) / 2, (img.height - cropHeight) / 2, cropWidth, cropHeight, 0, 0, 2172, 724);
+  const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Banner processing failed')), 'image/jpeg', 0.88));
+  return new File([blob], file.name.replace(/\.[^.]+$/, '') + '-2172x724.jpg', { type: 'image/jpeg', lastModified: Date.now() });
+};
+
 interface BannerFormData {
   title: string;
   subtitle: string;
@@ -385,11 +401,11 @@ export default function EditBannerPage() {
       setCompressing(true);
       const toastId = toast.loading(`Processing ${type} image (${(file.size / 1024 / 1024).toFixed(2)}MB)...`);
       
-      const maxWidth = type === 'desktop' ? 1920 : 768;
+      const maxWidth = 2172;
       let processedFile;
       
       try {
-        processedFile = await compressImage(file, maxWidth);
+        processedFile = await normalizeBannerImage(file);
         
         const originalMB = (file.size / 1024 / 1024).toFixed(2);
         const processedMB = (processedFile.size / 1024 / 1024).toFixed(2);
