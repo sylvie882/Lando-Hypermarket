@@ -157,7 +157,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
 
   const carouselStyle: React.CSSProperties = {
     width: '100%',
-    maxWidth: '2000px',
+    maxWidth: '2100px',
     height: '250px'
   };
 
@@ -180,7 +180,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
   return (
     <div
       className="relative group mx-auto w-full"
-      style={{ maxWidth: '2000px' }}
+      style={{ maxWidth: '2100px' }}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
