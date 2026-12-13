@@ -6,7 +6,10 @@ import { api } from '@/lib/api';
 import { Save, Settings as SettingsIcon, Mail, Bell, Shield, Store, CreditCard, Truck, Upload, Trash2 } from 'lucide-react';
 
 export default function SettingsPage() {
-  const [loading, setLoading] = useState(false);\n  const [logoUrl, setLogoUrl] = useState<string | null>(null);\n  const [logoBusy, setLogoBusy] = useState(false);\n  const [logoMessage, setLogoMessage] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [logoUrl, setLogoUrl] = useState<string | null>(null);
+  const [logoBusy, setLogoBusy] = useState(false);
+  const [logoMessage, setLogoMessage] = useState('');
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [settings, setSettings] = useState({
     store: {
@@ -61,7 +64,26 @@ export default function SettingsPage() {
     }
   };
 
-  const handleLogoUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {\n    const file = event.target.files?.[0];\n    if (!file) return;\n    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) { setLogoMessage('Please choose a PNG, JPG or WebP image.'); return; }\n    if (file.size > 5 * 1024 * 1024) { setLogoMessage('Logo must be 5 MB or smaller.'); return; }\n    const form = new FormData(); form.append('logo', file);\n    setLogoBusy(true); setLogoMessage('');\n    try { const response = await api.admin.uploadStoreLogo(form); setLogoUrl(response.data?.logo_url || null); setLogoMessage('Logo updated successfully.'); }\n    catch (error: any) { setLogoMessage(error?.response?.data?.message || 'Could not upload logo. Please try again.'); }\n    finally { setLogoBusy(false); event.target.value = ''; }\n  };\n\n  const handleLogoRemove = async () => {\n    setLogoBusy(true); setLogoMessage('');\n    try { await api.admin.removeStoreLogo(); setLogoUrl(null); setLogoMessage('Custom logo removed. The default logo will be used.'); }\n    catch (error: any) { setLogoMessage(error?.response?.data?.message || 'Could not remove logo.'); }\n    finally { setLogoBusy(false); }\n  };\n\n  const handleChange = (section: string, field: string, value: any) => {
+  const handleLogoUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) { setLogoMessage('Please choose a PNG, JPG or WebP image.'); return; }
+    if (file.size > 5 * 1024 * 1024) { setLogoMessage('Logo must be 5 MB or smaller.'); return; }
+    const form = new FormData(); form.append('logo', file);
+    setLogoBusy(true); setLogoMessage('');
+    try { const response = await api.admin.uploadStoreLogo(form); setLogoUrl(response.data?.logo_url || null); setLogoMessage('Logo updated successfully.'); }
+    catch (error: any) { setLogoMessage(error?.response?.data?.message || 'Could not upload logo. Please try again.'); }
+    finally { setLogoBusy(false); event.target.value = ''; }
+  };
+
+  const handleLogoRemove = async () => {
+    setLogoBusy(true); setLogoMessage('');
+    try { await api.admin.removeStoreLogo(); setLogoUrl(null); setLogoMessage('Custom logo removed. The default logo will be used.'); }
+    catch (error: any) { setLogoMessage(error?.response?.data?.message || 'Could not remove logo.'); }
+    finally { setLogoBusy(false); }
+  };
+
+  const handleChange = (section: string, field: string, value: any) => {
     setSettings(prev => ({
       ...prev,
       [section]: {
@@ -215,7 +237,29 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        {/* Store Logo */}\n        <div className="bg-white rounded-lg shadow">\n          <div className="px-6 py-4 border-b">\n            <div className="flex items-center"><Store className="w-5 h-5 text-blue-500 mr-3" /><h2 className="text-lg font-semibold text-gray-900">Store Logo</h2></div>\n            <p className="mt-1 text-sm text-gray-500">Upload the logo displayed across the customer-facing store.</p>\n          </div>\n          <div className="p-6 flex flex-col sm:flex-row sm:items-center gap-6">\n            <div className="flex h-28 w-56 items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4">\n              {logoUrl ? <img src={logoUrl} alt="Current store logo" className="max-h-full max-w-full object-contain" /> : <span className="text-sm text-gray-400">Default Lando logo</span>}\n            </div>\n            <div className="space-y-3">\n              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">\n                <Upload size={16} /> {logoBusy ? 'Please wait…' : logoUrl ? 'Replace logo' : 'Upload logo'}\n                <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" disabled={logoBusy} onChange={handleLogoUpload} />\n              </label>\n              {logoUrl && <button type="button" onClick={handleLogoRemove} disabled={logoBusy} className="ml-2 inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"><Trash2 size={16} /> Remove</button>}\n              <p className="text-xs text-gray-500">PNG, JPG or WebP · Maximum 5 MB · Transparent PNG recommended.</p>\n              {logoMessage && <p role="status" className="text-sm text-gray-600">{logoMessage}</p>}\n            </div>\n          </div>\n        </div>\n\n        {/* Notification Settings */}
+        {/* Store Logo */}
+        <div className="bg-white rounded-lg shadow">
+          <div className="px-6 py-4 border-b">
+            <div className="flex items-center"><Store className="w-5 h-5 text-blue-500 mr-3" /><h2 className="text-lg font-semibold text-gray-900">Store Logo</h2></div>
+            <p className="mt-1 text-sm text-gray-500">Upload the logo displayed across the customer-facing store.</p>
+          </div>
+          <div className="p-6 flex flex-col sm:flex-row sm:items-center gap-6">
+            <div className="flex h-28 w-56 items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4">
+              {logoUrl ? <img src={logoUrl} alt="Current store logo" className="max-h-full max-w-full object-contain" /> : <span className="text-sm text-gray-400">Default Lando logo</span>}
+            </div>
+            <div className="space-y-3">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                <Upload size={16} /> {logoBusy ? 'Please wait…' : logoUrl ? 'Replace logo' : 'Upload logo'}
+                <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" disabled={logoBusy} onChange={handleLogoUpload} />
+              </label>
+              {logoUrl && <button type="button" onClick={handleLogoRemove} disabled={logoBusy} className="ml-2 inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"><Trash2 size={16} /> Remove</button>}
+              <p className="text-xs text-gray-500">PNG, JPG or WebP · Maximum 5 MB · Transparent PNG recommended.</p>
+              {logoMessage && <p role="status" className="text-sm text-gray-600">{logoMessage}</p>}
+            </div>
+          </div>
+        </div>
+
+        {/* Notification Settings */}
         <div className="bg-white rounded-lg shadow">
           <div className="px-6 py-4 border-b">
             <div className="flex items-center">
