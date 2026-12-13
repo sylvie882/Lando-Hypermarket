@@ -34,6 +34,22 @@ interface BannerFormData {
   category_slug: string;
 }
 
+
+// Convert each uploaded banner to the required 2172 × 724 (3:1) image.
+const normalizeBannerImage = async (file: File): Promise<File> => {
+  const dataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader(); reader.onload = () => resolve(reader.result as string); reader.onerror = () => reject(new Error('Could not read banner image')); reader.readAsDataURL(file);
+  });
+  const img = await new Promise<HTMLImageElement>((resolve, reject) => { const image = new window.Image(); image.onload = () => resolve(image); image.onerror = () => reject(new Error('Could not decode banner image')); image.src = dataUrl; });
+  const canvas = document.createElement('canvas'); canvas.width = 2172; canvas.height = 724;
+  const ctx = canvas.getContext('2d'); if (!ctx) throw new Error('Canvas is unavailable');
+  const scale = Math.max(2172 / img.width, 724 / img.height); const cropWidth = 2172 / scale; const cropHeight = 724 / scale;
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 2172, 724);
+  ctx.drawImage(img, (img.width - cropWidth) / 2, (img.height - cropHeight) / 2, cropWidth, cropHeight, 0, 0, 2172, 724);
+  const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Banner processing failed')), 'image/jpeg', 0.88));
+  return new File([blob], file.name.replace(/\.[^.]+$/, '') + '-2172x724.jpg', { type: 'image/jpeg', lastModified: Date.now() });
+};
+
 // Helper function to get authentication token
 const getAuthToken = (): string | null => {
   // Try to get token from localStorage
@@ -425,9 +441,9 @@ export default function CreateBannerPage() {
 
       try {
         // Try advanced compression first (PNG/GIF files will be skipped to preserve transparency)
-        processedImage = await compressImage(image, 1920, 0.8);
+        processedImage = await normalizeBannerImage(image);
         if (mobileImage) {
-          processedMobileImage = await compressImage(mobileImage, 768, 0.8);
+          processedMobileImage = await normalizeBannerImage(mobileImage);
         }
         toast.success('Images optimized!', { id: 'compression' });
       } catch (compressionError) {
@@ -923,7 +939,7 @@ export default function CreateBannerPage() {
                             <span className="font-semibold">Click to upload</span>
                           </p>
                           <p className="text-xs text-gray-500">JPEG, PNG, WEBP, GIF (Max 50MB)</p>
-                          <p className="text-xs text-gray-400 mt-1">Recommended: 1920×600px</p>
+                          <p className="text-xs text-gray-400 mt-1">Output: 2172×724px (3:1). Images are center-cropped automatically.</p>
                         </div>
                         <input
                           type="file"
@@ -1003,7 +1019,7 @@ export default function CreateBannerPage() {
                           </p>
                           <p className="text-xs text-gray-500">JPEG, PNG, WEBP, GIF (Max 50MB)</p>
                           <p className="text-xs text-gray-400 mt-1">Uses desktop image if not provided</p>
-                          <p className="text-xs text-gray-400">Recommended: 768×400px</p>
+                          <p className="text-xs text-gray-400">Output: 2172×724px (3:1), same dimensions as desktop.</p>
                         </div>
                         <input
                           type="file"
