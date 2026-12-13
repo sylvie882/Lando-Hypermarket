@@ -307,12 +307,12 @@ const Header: React.FC = () => {
               <div role="group" aria-label="Delivery method" className="inline-flex items-center gap-0 rounded-full bg-[#F3F4F6] p-1">
                 <button type="button" onClick={() => selectDeliveryMode('scheduled')}
                   aria-pressed={deliveryMode === 'scheduled'}
-                  className={`inline-flex h-11 min-w-[154px] items-center justify-center gap-2 rounded-full px-5 text-sm font-extrabold transition-all duration-200 ${deliveryMode === 'scheduled' ? 'bg-[#F58220] text-white shadow-sm' : 'bg-transparent text-[#263238] hover:bg-white/70'}`}>
+                  className={`inline-flex h-11 min-w-[154px] items-center justify-center gap-2 rounded-full px-5 text-sm font-extrabold transition-all duration-200 ${deliveryMode === 'scheduled' ? 'bg-[#004E9A] text-white shadow-sm' : 'bg-transparent text-[#263238] hover:bg-white/70'}`}>
                   <Truck size={21} /> Scheduled
                 </button>
                 <button type="button" onClick={() => selectDeliveryMode('express')}
                   aria-pressed={deliveryMode === 'express'}
-                  className={`inline-flex h-11 min-w-[174px] items-center justify-center gap-2 rounded-full px-5 text-sm font-extrabold transition-all duration-200 ${deliveryMode === 'express' ? 'bg-[#F58220] text-white shadow-sm' : 'bg-transparent text-[#263238] hover:bg-white/70'}`}>
+                  className={`inline-flex h-11 min-w-[174px] items-center justify-center gap-2 rounded-full px-5 text-sm font-extrabold transition-all duration-200 ${deliveryMode === 'express' ? 'bg-[#004E9A] text-white shadow-sm' : 'bg-transparent text-[#263238] hover:bg-white/70'}`}>
                   <Store size={21} /> Pick at store
                 </button>
               </div>
