@@ -626,6 +626,7 @@ class ApiService {
   // Public API sections
   banners = {
     getHomepage: () => this.api.get('/banners/homepage'),
+    getInteractive: (limit = 12) => this.api.get('/banners/interactive', { params: { limit } }),
     getAll: (params?: any) => this.api.get('/banners', { params }),
     trackClick: (id: number) => this.api.post(`/banners/${id}/track-click`),
     getStats: (bannerId: string | number | undefined | null) => {
