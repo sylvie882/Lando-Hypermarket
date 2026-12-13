@@ -44,6 +44,7 @@ const Header: React.FC = () => {
   const [searchError, setSearchError] = useState<string | null>(null);
   const [hoveredCategory, setHoveredCategory] = useState<number | null>(null);
   const [headerPromotion, setHeaderPromotion] = useState<any>(null);
+  const [storeLogoUrl, setStoreLogoUrl] = useState<string | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -169,6 +170,12 @@ const Header: React.FC = () => {
     setDeliveryMode(mode);
     window.localStorage.setItem('lando_delivery_mode', mode);
   };
+
+  useEffect(() => {
+    let active = true;
+    api.admin.getStoreBranding().then((response) => { if (active) setStoreLogoUrl(response.data?.logo_url || null); }).catch(() => { if (active) setStoreLogoUrl(null); });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -342,7 +349,7 @@ const Header: React.FC = () => {
             {/* Logo, delivery location, search, country, account and cart */}
             <div className={`flex items-center gap-4 transition-all duration-300 ${isScrolled ? "min-h-[54px] py-1" : "min-h-[66px] py-1.5"}`}>
               <Link href="/" className={`flex-shrink-0 transition-all duration-300 ${isScrolled ? "w-[112px]" : "w-[142px]"}`} aria-label="Home">
-                <Image src="/logo10.png" alt="Lando Hypermarket" width={190} height={64} className={`w-full object-contain transition-all duration-300 ${isScrolled ? "h-[36px]" : "h-[46px]"}`} style={{ mixBlendMode: "multiply" }} priority />
+                <Image src={storeLogoUrl || "/logo10.png"} alt="Lando Hypermarket" width={190} height={64} unoptimized={!!storeLogoUrl} className={`w-full object-contain transition-all duration-300 ${isScrolled ? "h-[36px]" : "h-[46px]"}`} style={{ mixBlendMode: "multiply" }} priority />
               </Link>
 
               <button onClick={getLocation} className={`flex w-[175px] flex-shrink-0 items-center gap-2 overflow-hidden text-left text-[#26364f] transition-all duration-300 hover:text-[#004E9A] ${isScrolled ? "max-w-0 opacity-0 pointer-events-none" : "max-w-[175px] opacity-100"}`} aria-label="Set delivery location">
@@ -489,7 +496,7 @@ const Header: React.FC = () => {
           <div className="px-3 pt-2 pb-2">
             <div className="flex items-center justify-between gap-3 mb-3">
               <Link href="/" aria-label="Home" className="flex-shrink-0">
-                <Image src="/logo10.png" alt="Lando Hypermarket" width={130} height={45} className="w-[110px] h-[38px] object-contain" priority />
+                <Image src={storeLogoUrl || "/logo10.png"} alt="Lando Hypermarket" width={130} height={45} unoptimized={!!storeLogoUrl} className="w-[110px] h-[38px] object-contain" priority />
               </Link>
               <div className="flex min-w-0 items-center gap-3">
                 <button onClick={getLocation} className="flex min-w-0 items-center gap-1.5 rounded-full bg-gray-100 px-2.5 py-2">
