@@ -33,7 +33,7 @@ interface BannerFormData {
   is_active: boolean;
   start_date: string;
   end_date: string;
-  type: 'homepage' | 'category' | 'promotional' | 'sidebar';
+  type: 'homepage' | 'category' | 'promotional' | 'sidebar' | 'interactive';
   category_slug: string;
 }
 
@@ -748,6 +748,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                       <option value="category">Category Banner</option>
                       <option value="promotional">Promotional Banner</option>
                       <option value="sidebar">Sidebar Banner</option>
+                      <option value="interactive">Interactive Homepage Tile</option>
                     </select>
                   </div>
 
