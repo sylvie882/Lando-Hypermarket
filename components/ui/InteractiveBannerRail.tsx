@@ -103,10 +103,10 @@ const InteractiveBannerRail: React.FC = () => {
             return (
               <Link key={item.id} href={href}
                 onClick={() => api.banners.trackClick(item.id).catch(console.error)}
-                className="interactive-banner-card group/card relative isolate flex h-[400px] w-[calc((100%-12px)/2)] flex-none items-end overflow-hidden rounded-xl bg-[#EAF2FB] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:h-[400px] sm:w-[calc((100%-24px)/3)] lg:h-[400px] lg:w-[calc((100%-36px)/4)]">
+                className="interactive-banner-card group/card relative isolate flex h-[400px] w-[calc((100%-12px)/2)] flex-none items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg sm:h-[400px] sm:w-[calc((100%-24px)/3)] lg:h-[400px] lg:w-[calc((100%-36px)/4)]">
                 <picture className="absolute inset-0 -z-20 flex h-full w-full items-center justify-center bg-white">
                   {item.mobile_image_url && <source media="(max-width: 639px)" srcSet={api.getImageUrl(item.mobile_image_url, '/images/placeholder-banner.jpg')} />}
-                  <img src={imageUrl(item)} alt={item.title} loading="lazy" className="h-full w-full object-contain" />
+                  <img src={imageUrl(item)} alt={item.title} loading="lazy" className="block h-auto w-auto max-h-full max-w-full object-contain" />
                 </picture>
 
               </Link>
