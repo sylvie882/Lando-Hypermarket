@@ -332,7 +332,7 @@ export default function BannersPage() {
   const filteredBanners = filterBanners();
 
   const typeCounts = banners.reduce((acc, b) => {
-    const type = b.type || 'unknown';
+    const type = b.type?.trim() ? b.type.trim().toLowerCase() : 'interactive';
     acc[type] = (acc[type] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
@@ -560,7 +560,7 @@ export default function BannersPage() {
                     </td>
                     <td className="px-6 py-4">
                       <span className={`px-2 py-1 text-xs font-medium rounded-full ${getTypeColor(banner.type)}`}>
-                        {banner.type ? banner.type.charAt(0).toUpperCase() + banner.type.slice(1) : 'Unknown'}
+                        {banner.type?.trim() ? banner.type.charAt(0).toUpperCase() + banner.type.slice(1) : 'Interactive'}
                       </span>
                     </td>
                     <td className="px-6 py-4">
