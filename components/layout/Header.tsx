@@ -303,7 +303,7 @@ const Header: React.FC = () => {
         <div className="hidden md:block bg-white">
           <div className="mx-auto max-w-[1440px] px-4">
             {/* Delivery modes — selectable fulfilment preference */}
-            <div className={`flex items-center justify-between gap-4 overflow-hidden transition-all duration-300 ${isScrolled ? "max-h-0 py-0 opacity-0 pointer-events-none" : "max-h-20 py-1 opacity-100"}`}>
+            <div className="flex items-center justify-between gap-4 py-1">
               <div role="group" aria-label="Delivery method" className="inline-flex items-center gap-0 rounded-full bg-[#F3F4F6] p-1">
                 <button type="button" onClick={() => selectDeliveryMode('scheduled')}
                   aria-pressed={deliveryMode === 'scheduled'}
