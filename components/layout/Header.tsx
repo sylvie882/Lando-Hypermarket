@@ -303,7 +303,7 @@ const Header: React.FC = () => {
         <div className="hidden md:block bg-white">
           <div className="mx-auto max-w-[1440px] px-4">
             {/* Delivery modes — selectable fulfilment preference */}
-            <div className="flex items-center justify-between gap-4 border-b border-[#F1F1F1] py-3">
+            <div className="flex items-center justify-between gap-4 py-1">
               <div role="group" aria-label="Delivery method" className="inline-flex items-center gap-0 rounded-full bg-[#F3F4F6] p-1">
                 <button type="button" onClick={() => selectDeliveryMode('scheduled')}
                   aria-pressed={deliveryMode === 'scheduled'}
@@ -340,9 +340,9 @@ const Header: React.FC = () => {
             </div>
 
             {/* Logo, delivery location, search, country, account and cart */}
-            <div className="flex min-h-[82px] items-center gap-5 py-3">
+            <div className="flex min-h-[66px] items-center gap-4 py-1.5">
               <Link href="/" className="w-[142px] flex-shrink-0" aria-label="Home">
-                <Image src="/logo10.png" alt="Lando Hypermarket" width={190} height={64} className="h-[58px] w-full object-contain" style={{ mixBlendMode: "multiply" }} priority />
+                <Image src="/logo10.png" alt="Lando Hypermarket" width={190} height={64} className="h-[46px] w-full object-contain" style={{ mixBlendMode: "multiply" }} priority />
               </Link>
 
               <button onClick={getLocation} className="flex w-[175px] flex-shrink-0 items-center gap-2 text-left text-[#26364f] hover:text-[#004E9A]" aria-label="Set delivery location">
