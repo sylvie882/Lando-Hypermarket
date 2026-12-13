@@ -549,6 +549,8 @@ const Header: React.FC = () => {
                 </div>
               )}
             </div>
+          </div>
+        </div>
       </header>
 
       {/* Mobile Account Drawer */}
