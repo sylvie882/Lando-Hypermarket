@@ -12,6 +12,8 @@ type InteractiveBanner = {
   description?: string | null;
   image?: string | null;
   image_url?: string | null;
+  desktop_image?: string | null;
+  desktop_image_url?: string | null;
   mobile_image_url?: string | null;
   mobile_image?: string | null;
   button_link?: string | null;
