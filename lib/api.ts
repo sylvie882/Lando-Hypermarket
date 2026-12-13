@@ -443,6 +443,11 @@ class ApiService {
 
   // Admin APIs
  admin = {
+    // Store branding
+    getStoreBranding: () => this.api.get('/store/branding'),
+    uploadStoreLogo: (data: FormData) => this.api.post('/admin/store/logo', data),
+    removeStoreLogo: () => this.api.delete('/admin/store/logo'),
+
     // Dashboard
     getDashboardStats: () => this.api.get('/admin/dashboard'),
     getSystemInfo: () => this.api.get('/admin/system-info'),
