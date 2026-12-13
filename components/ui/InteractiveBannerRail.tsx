@@ -1,0 +1,84 @@
+'use client';
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { api } from '@/lib/api';
+
+type InteractiveBanner = {
+  id: number;
+  title: string;
+  subtitle?: string | null;
+  description?: string | null;
+  image?: string | null;
+  image_url?: string | null;
+  button_link?: string | null;
+  category_slug?: string | null;
+  order?: number;
+};
+
+const InteractiveBannerRail: React.FC = () => {
+  const [items, setItems] = useState<InteractiveBanner[]>([]);
+  const [ready, setReady] = useState(false);
+  const railRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    api.banners.getAll({ type: 'interactive', limit: 12 })
+      .then(response => {
+        const payload = response.data?.data;
+        const records = Array.isArray(payload) ? payload : Array.isArray(payload?.data) ? payload.data : [];
+        if (mounted) setItems(records.filter((item: any) => item && item.title && (item.image_url || item.image)).sort((a: any, b: any) => (a.order || 0) - (b.order || 0)));
+      })
+      .catch(error => console.error('Failed to load interactive banners:', error))
+      .finally(() => { if (mounted) setReady(true); });
+    return () => { mounted = false; };
+  }, []);
+
+  const imageUrl = useCallback((item: InteractiveBanner) => api.getImageUrl(item.image_url || item.image || '', '/images/placeholder-banner.jpg'), []);
+  const scroll = (direction: -1 | 1) => railRef.current?.scrollBy({ left: direction * 300, behavior: 'smooth' });
+  const duplicated = useMemo(() => items.length > 3 ? [...items, ...items] : items, [items]);
+
+  if (!ready || items.length === 0) return null;
+
+  return (
+    <section className="relative mx-auto w-full max-w-[1440px] px-3 py-3 sm:px-5 lg:px-6" aria-label="Featured offers">
+      <div className="group relative">
+        <div ref={railRef} className="interactive-banner-rail flex gap-3 overflow-x-auto scroll-smooth pb-1" style={{ scrollbarWidth: 'none' }}>
+          {duplicated.map((item, index) => {
+            const href = item.button_link || (item.category_slug ? `/categories/${item.category_slug}` : '/products');
+            return (
+              <Link key={`${item.id}-${index}`} href={href} onClick={() => api.banners.trackClick(item.id).catch(console.error)}
+                className="interactive-banner-card group/card relative isolate flex h-[112px] w-[250px] flex-none items-end overflow-hidden rounded-xl bg-[#EAF2FB] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:h-[124px] sm:w-[285px]">
+                <img src={imageUrl(item)} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover/card:scale-110" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071B32]/85 via-[#071B32]/20 to-transparent" />
+                <div className="flex w-full items-end justify-between gap-2 p-3 text-white">
+                  <div className="min-w-0">
+                    <p className="line-clamp-1 text-sm font-extrabold leading-tight sm:text-base">{item.title}</p>
+                    {item.subtitle && <p className="mt-1 line-clamp-1 text-[11px] font-medium text-white/90 sm:text-xs">{item.subtitle}</p>}
+                  </div>
+                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white/95 text-[#004E9A] transition-transform duration-300 group-hover/card:translate-x-1"><ChevronRight size={18}/></span>
+                </div>
+                <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-white/90 p-1.5 text-[#004E9A] shadow-sm"><Sparkles size={13}/></span>
+              </Link>
+            );
+          })}
+        </div>
+        {items.length > 2 && (
+          <>
+            <button type="button" onClick={() => scroll(-1)} aria-label="Scroll offers left" className="absolute -left-2 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-[#004E9A] shadow-md transition hover:scale-105 md:flex"><ChevronLeft size={20}/></button>
+            <button type="button" onClick={() => scroll(1)} aria-label="Scroll offers right" className="absolute -right-2 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-[#004E9A] shadow-md transition hover:scale-105 md:flex"><ChevronRight size={20}/></button>
+          </>
+        )}
+      </div>
+      <style jsx>{`
+        .interactive-banner-rail::-webkit-scrollbar { display: none; }
+        .interactive-banner-card { animation: banner-arrive .65s cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes banner-arrive { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @media (prefers-reduced-motion: reduce) { .interactive-banner-card { animation: none; transition: none; } }
+      `}</style>
+    </section>
+  );
+};
+
+export default InteractiveBannerRail;
