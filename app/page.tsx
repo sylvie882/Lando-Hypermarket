@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useCallback } from 'react';
 import BannerCarousel from '@/components/ui/BannerCarousel';
+import InteractiveBannerRail from '@/components/ui/InteractiveBannerRail';
 import TopCategories from '@/components/ui/TopCategories';
 import FeaturedProducts from '@/components/ui/FeaturedProducts';
 import NewArrivals from '@/components/ui/NewArrivals';
@@ -69,6 +70,9 @@ const HomePage: React.FC = () => {
           <BannerCarousel height={{ mobile: 'auto', desktop: '420px' }} rounded={false} />
         </div>
       </section>
+
+      {/* Admin-managed animated offer tiles, directly beneath the hero */}
+      <InteractiveBannerRail />
 
       <section className="reveal-section section-hidden py-7 md:py-9">
         <TopCategories limit={12} showHeader={true} />
