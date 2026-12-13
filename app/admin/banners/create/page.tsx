@@ -289,7 +289,7 @@ export default function CreateBannerPage() {
     is_active: true,
     start_date: '',
     end_date: '',
-    type: 'homepage',
+    type: 'interactive',
     category_slug: '',
   });
 
