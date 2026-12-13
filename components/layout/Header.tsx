@@ -303,7 +303,7 @@ const Header: React.FC = () => {
         <div className="hidden md:block bg-white">
           <div className="mx-auto max-w-[1440px] px-4">
             {/* Delivery modes — selectable fulfilment preference */}
-            <div className="flex items-center justify-between gap-4 py-1">
+            <div className={`flex items-center justify-between gap-4 overflow-hidden transition-all duration-300 ${isScrolled ? "max-h-0 py-0 opacity-0 pointer-events-none" : "max-h-20 py-1 opacity-100"}`}>
               <div role="group" aria-label="Delivery method" className="inline-flex items-center gap-0 rounded-full bg-[#F3F4F6] p-1">
                 <button type="button" onClick={() => selectDeliveryMode('scheduled')}
                   aria-pressed={deliveryMode === 'scheduled'}
@@ -340,12 +340,12 @@ const Header: React.FC = () => {
             </div>
 
             {/* Logo, delivery location, search, country, account and cart */}
-            <div className="flex min-h-[66px] items-center gap-4 py-1.5">
-              <Link href="/" className="w-[142px] flex-shrink-0" aria-label="Home">
-                <Image src="/logo10.png" alt="Lando Hypermarket" width={190} height={64} className="h-[46px] w-full object-contain" style={{ mixBlendMode: "multiply" }} priority />
+            <div className={`flex items-center gap-4 transition-all duration-300 ${isScrolled ? "min-h-[54px] py-1" : "min-h-[66px] py-1.5"}`}>
+              <Link href="/" className={`flex-shrink-0 transition-all duration-300 ${isScrolled ? "w-[112px]" : "w-[142px]"}`} aria-label="Home">
+                <Image src="/logo10.png" alt="Lando Hypermarket" width={190} height={64} className={`w-full object-contain transition-all duration-300 ${isScrolled ? "h-[36px]" : "h-[46px]"}`} style={{ mixBlendMode: "multiply" }} priority />
               </Link>
 
-              <button onClick={getLocation} className="flex w-[175px] flex-shrink-0 items-center gap-2 text-left text-[#26364f] hover:text-[#004E9A]" aria-label="Set delivery location">
+              <button onClick={getLocation} className={`flex w-[175px] flex-shrink-0 items-center gap-2 overflow-hidden text-left text-[#26364f] transition-all duration-300 hover:text-[#004E9A] ${isScrolled ? "max-w-0 opacity-0 pointer-events-none" : "max-w-[175px] opacity-100"}`} aria-label="Set delivery location">
                 <MapPin size={20} className="flex-shrink-0 text-[#243b70]" />
                 <span className="min-w-0">
                   <span className="block text-[11px] font-bold text-[#34445e]">Deliver to</span>
@@ -356,9 +356,9 @@ const Header: React.FC = () => {
                 </span>
               </button>
 
-              <div className="relative min-w-[220px] flex-1" ref={searchRef}>
+              <div className={`relative min-w-[220px] flex-1 transition-all duration-300 ${isScrolled ? "mx-1" : ""}`} ref={searchRef}>
                 <form onSubmit={handleSearchSubmit} role="search" aria-label="Search products">
-                  <div className="flex h-[42px] items-center overflow-hidden rounded-lg border border-[#334b80] bg-white shadow-sm">
+                  <div className={`flex items-center overflow-hidden rounded-lg border border-[#334b80] bg-white shadow-sm transition-all duration-300 ${isScrolled ? "h-[46px]" : "h-[42px]"}`}>
                     <input ref={searchInputRef} type="search" placeholder="Search products and groceries…" value={searchQuery}
                       onChange={handleSearchChange} onFocus={() => { if (suggestions.length > 0) setShowSuggestions(true); }}
                       className="h-full min-w-0 flex-1 bg-transparent px-4 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none"
