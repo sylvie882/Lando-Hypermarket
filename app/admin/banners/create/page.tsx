@@ -366,9 +366,9 @@ export default function CreateBannerPage() {
     }
 
     // Check file type
-    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'];
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
     if (!validTypes.includes(file.type.toLowerCase())) {
-      toast.error('Invalid file type. Please upload JPEG, PNG, WEBP, or GIF image.');
+      toast.error('Invalid file type. Please upload JPEG, PNG, WEBP, GIF, or AVIF image.');
       return;
     }
 
