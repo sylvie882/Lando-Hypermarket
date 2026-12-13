@@ -239,6 +239,7 @@ export interface Promotion {
   valid_from: string;
   valid_until: string;
   is_active: boolean;
+  is_public?: boolean;
   applicable_categories?: number[];
   applicable_products?: number[];
   created_at: string;
