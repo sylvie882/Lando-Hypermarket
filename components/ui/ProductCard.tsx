@@ -295,29 +295,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         </Link>
 
-        {/* Mobile-visible product actions; desktop reveals them on hover. */}
-        <Link
-          href={`/products/${product.id}`}
-          onClick={() => onViewTrack?.(product.id)}
-          className="absolute bottom-3 right-14 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-md transition-all duration-200 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
-          aria-label={`View ${product.name}`}
-        >
-          <Eye size={18} />
-        </Link>
-        {isInStock && (
-          <button
-            onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleAddToCart(); }}
-            disabled={isAddingToCart}
-            className="absolute bottom-3 right-3 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-[#166534] bg-white text-[#166534] shadow-md transition-all duration-200 hover:bg-[#166534] hover:text-white md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 disabled:opacity-60"
-            aria-label="Add to cart"
-          >
-            {isAddingToCart ? (
-              <div className="h-4 w-4 rounded-full border-2 border-current/30 border-t-current animate-spin" />
-            ) : (
-              <ShoppingCart size={18} />
-            )}
-          </button>
-        )}
+
 
         {/* Hover Add to Cart (Full Width) - Hidden when plus icon is shown */}
         <div
@@ -411,6 +389,30 @@ const ProductCard: React.FC<ProductCardProps> = ({
             >
               SAVE {discountPercentage}%
             </span>
+          )}
+        </div>
+        <div className="mt-2 flex items-center justify-end gap-1.5">
+          <Link
+            href={`/products/${product.id}`}
+            onClick={() => onViewTrack?.(product.id)}
+            className="flex h-7 w-7 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
+            aria-label={`View ${product.name}`}
+          >
+            <Eye size={14} />
+          </Link>
+          {isInStock && (
+            <button
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleAddToCart(); }}
+              disabled={isAddingToCart}
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-[#166534] bg-white text-[#166534] hover:bg-[#166534] hover:text-white disabled:opacity-60"
+              aria-label="Add to cart"
+            >
+              {isAddingToCart ? (
+                <div className="h-3 w-3 rounded-full border-2 border-current/30 border-t-current animate-spin" />
+              ) : (
+                <ShoppingCart size={14} />
+              )}
+            </button>
           )}
         </div>
       </div>
