@@ -257,7 +257,7 @@ const BannerSlide: React.FC<{
         alt={banner.title || 'Lando promotional banner'}
         loading={isActive ? 'eager' : 'lazy'}
         fetchPriority={isActive ? 'high' : 'auto'}
-        className="absolute inset-0 block h-full w-full bg-white object-contain"
+        className="absolute inset-0 block h-full w-full bg-white object-cover"
         onError={event => {
           const image = event.currentTarget;
           if (image.dataset.fallbackApplied !== 'true') {
