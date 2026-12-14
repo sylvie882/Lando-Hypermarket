@@ -81,7 +81,9 @@ const InteractiveBannerRail: React.FC = () => {
   }, [loadBanners]);
 
   const imageUrl = useCallback((item: InteractiveBanner) => {
-    const source = item.mobile_image_url || item.mobile_image || item.image_url || item.desktop_image_url || item.image || item.desktop_image || '';
+    // Use the original desktop campaign artwork first. Mobile artwork is only a fallback;
+    // it may be a separately cropped mobile creative and should not replace the full image.
+    const source = item.desktop_image_url || item.image_url || item.image || item.desktop_image || item.mobile_image_url || item.mobile_image || '';
     return api.getImageUrl(source, '/images/placeholder-banner.jpg');
   }, []);
 
@@ -113,7 +115,7 @@ const InteractiveBannerRail: React.FC = () => {
                   src={imageUrl(item)}
                   alt={item.title}
                   loading="lazy"
-                  className="block h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                  className="block h-full w-full object-contain object-center"
                 />
               </div>
               <div className="pt-3 text-center">
