@@ -155,12 +155,12 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
     return () => clearInterval(intervalId);
   }, [banners.length, autoPlay, isHovering, interval, nextSlide, isAnimating]);
 
-  const desktopHeight = windowWidth > 0 ? Math.min(windowWidth / 3, 724) : 724;
+  const desktopHeight = windowWidth > 0 ? Math.max(150, Math.min(windowWidth * (250 / 1440), 250)) : 250;
 
   const carouselStyle: React.CSSProperties = {
     width: '100%',
     maxWidth: '2172px',
-    height: windowWidth > 0 && windowWidth < 768 ? 'clamp(180px, 55vw, 280px)' : `${desktopHeight}px`
+    height: windowWidth > 0 && windowWidth < 768 ? 'clamp(120px, 38vw, 160px)' : `${desktopHeight}px`
   };
 
   const shellClass = `relative mx-auto overflow-hidden bg-gradient-to-r from-[#E67E22]/20 via-[#F8FAF5] to-[#E67E22]/20 ${rounded ? 'rounded-2xl md:rounded-3xl' : ''}`;
@@ -186,7 +186,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
-      <div className="relative h-[clamp(180px,55vw,280px)] w-full overflow-hidden shadow-xl md:h-auto" style={{ height: isMobile ? undefined : `${desktopHeight}px`, borderRadius: rounded ? '12px' : '0px' }}>
+      <div className="relative h-[clamp(120px,38vw,160px)] w-full overflow-hidden shadow-xl md:h-auto" style={{ height: isMobile ? undefined : `${desktopHeight}px`, borderRadius: rounded ? '12px' : '0px' }}>
         {banners.map((banner, index) => {
           const isActive = index === activeIndex;
           const isNext = index === (activeIndex + 1) % banners.length;
