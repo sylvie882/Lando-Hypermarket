@@ -106,7 +106,7 @@ const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
   const nextPage = () => setCurrentPage(prev => (prev < totalPages - 1 ? prev + 1 : 0));
   const prevPage = () => setCurrentPage(prev => (prev > 0 ? prev - 1 : totalPages - 1));
 
-  const gridClass = 'grid gap-3 sm:gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6';
+  const gridClass = 'grid gap-3 sm:gap-4 grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6';
 
   if (isLoading) {
     return (
