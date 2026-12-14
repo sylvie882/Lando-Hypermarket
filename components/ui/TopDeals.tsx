@@ -78,8 +78,8 @@ const TopDeals: React.FC<TopDealsProps> = ({ showHeader = true, className = '' }
           <button type="button" aria-label="Scroll deals left" onClick={() => railRef.current?.scrollBy({ left: -railRef.current.clientWidth * 0.8, behavior: 'smooth' })} className="absolute -left-2 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-xl shadow-sm md:flex">‹</button>
           <div ref={railRef} className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4">
             {loading
-              ? Array.from({length:5}).map((_,i)=><div key={i} className="w-[44%] shrink-0 snap-start animate-pulse sm:w-[30%] md:w-[22%] lg:w-[18%]"><div className="aspect-square bg-gray-100"/><div className="mt-3 h-3 w-3/4 bg-gray-100"/><div className="mt-2 h-4 w-1/2 bg-gray-100"/></div>)
-              : products.map(product => <div key={product.id} className="w-[44%] shrink-0 snap-start sm:w-[30%] md:w-[22%] lg:w-[18%]"><ProductCard product={product} hideFeaturedBadge={true}/></div>)}
+              ? Array.from({length:5}).map((_,i)=><div key={i} className="w-[31%] shrink-0 snap-start animate-pulse sm:w-[30%] md:w-[22%] lg:w-[18%]"><div className="aspect-square bg-gray-100"/><div className="mt-3 h-3 w-3/4 bg-gray-100"/><div className="mt-2 h-4 w-1/2 bg-gray-100"/></div>)
+              : products.map(product => <div key={product.id} className="w-[31%] shrink-0 snap-start sm:w-[30%] md:w-[22%] lg:w-[18%]"><ProductCard product={product} hideFeaturedBadge={true}/></div>)}
           </div>
           <button type="button" aria-label="Scroll deals right" onClick={() => railRef.current?.scrollBy({ left: railRef.current.clientWidth * 0.8, behavior: 'smooth' })} className="absolute -right-2 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-xl shadow-sm md:flex">›</button>
         </div>
