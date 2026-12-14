@@ -91,7 +91,7 @@ const InteractiveBannerRail: React.FC = () => {
 
   return (
     <section className="mx-auto w-full max-w-[1440px] px-4 py-9 sm:px-6 sm:py-12 lg:px-8" aria-label="Explore campaign collections">
-      <div className="grid grid-cols-3 gap-x-2 gap-y-5 sm:gap-x-5 sm:gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
+      <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden">
         {items.map((item) => {
           const href = item.button_link || (item.category_slug ? `/categories/${item.category_slug}` : '/products');
           return (
@@ -99,18 +99,25 @@ const InteractiveBannerRail: React.FC = () => {
               key={item.id}
               href={href}
               onClick={() => api.banners.trackClick(item.id).catch(console.error)}
-              className="group block min-w-0"
+              className="block min-w-0 shrink-0 snap-start"
+              style={{ flex: '0 0 calc((100% - 1rem) / 3)' }}
               aria-label={`Explore ${item.title}`}
             >
               <div className="relative aspect-[848/1088] overflow-hidden bg-[#f7f7f5]">
-                <img
-                  src={imageUrl(item)}
-                  alt={item.title}
-                  loading="lazy"
-                  className="block h-full w-full object-contain object-center"
-                />
+                <img src={imageUrl(item)} alt={item.title} loading="lazy" className="block h-full w-full object-contain object-center" />
               </div>
-
+            </Link>
+          );
+        })}
+      </div>
+      <div className="hidden grid-cols-3 gap-x-5 gap-y-9 md:grid lg:grid-cols-4 lg:gap-x-6">
+        {items.map((item) => {
+          const href = item.button_link || (item.category_slug ? `/categories/${item.category_slug}` : '/products');
+          return (
+            <Link key={item.id} href={href} onClick={() => api.banners.trackClick(item.id).catch(console.error)} className="group block min-w-0" aria-label={`Explore ${item.title}`}>
+              <div className="relative aspect-[848/1088] overflow-hidden bg-[#f7f7f5]">
+                <img src={imageUrl(item)} alt={item.title} loading="lazy" className="block h-full w-full object-contain object-center" />
+              </div>
             </Link>
           );
         })}
