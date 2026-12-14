@@ -441,9 +441,13 @@ export default function CreateBannerPage() {
 
       try {
         // Try advanced compression first (PNG/GIF files will be skipped to preserve transparency)
-        processedImage = await normalizeBannerImage(image);
-        if (mobileImage) {
-          processedMobileImage = await normalizeBannerImage(mobileImage);
+        // Interactive campaign tiles keep their uploaded portrait proportions.
+        // Only standard hero/banner types are normalized to the 3:1 hero format.
+        if (formData.type !== 'interactive') {
+          processedImage = await normalizeBannerImage(image);
+          if (mobileImage) {
+            processedMobileImage = await normalizeBannerImage(mobileImage);
+          }
         }
         toast.success('Images optimized!', { id: 'compression' });
       } catch (compressionError) {
