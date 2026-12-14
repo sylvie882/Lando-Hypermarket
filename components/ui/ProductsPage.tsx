@@ -18,7 +18,7 @@ const tabs = [
 ];
 
 function getColCount(width: number): number {
-  if (width < 640)  return 2;
+  if (width < 640)  return 3;
   if (width < 768)  return 3;
   if (width < 1024) return 4;
   if (width < 1280) return 5;
