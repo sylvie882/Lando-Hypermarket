@@ -141,8 +141,34 @@ const ProductCard: React.FC<ProductCardProps> = ({
     if (!isInStock) { toast.error('Product is out of stock'); return; }
     setIsAddingToCart(true);
     try {
-      await api.cart.addItem({ product_id: product.id, quantity: 1 });
-      toast.success(`${product.name} added to cart!`, { icon: '🛒' });
+      const minimumOrderAmount = 100;
+      const unitPrice = Number(finalPriceNum);
+      if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
+        throw new Error('This product has an invalid price');
+      }
+
+      // Top up the quantity of the product being added so the basket reaches
+      // the KSh 100 minimum. Existing basket value is included in the calculation.
+      const cartResponse = await api.cart.get();
+      const cartData = cartResponse.data?.cart ?? cartResponse.data;
+      const currentSubtotal = (cartData?.items || []).reduce((sum: number, item: any) => {
+        return sum + Number(item.price || 0) * Number(item.quantity || 0);
+      }, 0);
+      const shortfall = Math.max(0, minimumOrderAmount - currentSubtotal);
+      const quantityToAdd = Math.max(1, Math.ceil(shortfall / unitPrice));
+
+      if (quantityToAdd > stockQuantity) {
+        throw new Error(`Only ${stockQuantity} available. Add other products to reach the KSh 100 minimum.`);
+      }
+
+      await api.cart.addItem({ product_id: product.id, quantity: quantityToAdd });
+      window.dispatchEvent(new Event('cart:itemAdded'));
+      toast.success(
+        quantityToAdd > 1
+          ? `${quantityToAdd} × ${product.name} added to meet the KSh 100 minimum.`
+          : `${product.name} added to cart!`,
+        { icon: '🛒' }
+      );
     } catch (e: any) {
       toast.error(e.response?.data?.message || 'Failed to add to cart');
     } finally {
