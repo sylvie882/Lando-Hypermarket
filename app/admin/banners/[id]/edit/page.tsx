@@ -405,7 +405,8 @@ export default function EditBannerPage() {
       let processedFile;
       
       try {
-        processedFile = await normalizeBannerImage(file);
+        // Interactive campaign tiles must retain their original image proportions.
+        processedFile = formData.type === 'interactive' ? file : await normalizeBannerImage(file);
         
         const originalMB = (file.size / 1024 / 1024).toFixed(2);
         const processedMB = (processedFile.size / 1024 / 1024).toFixed(2);
