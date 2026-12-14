@@ -158,7 +158,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
   const carouselStyle: React.CSSProperties = {
     width: '100%',
     maxWidth: '2100px',
-    height: '300px'
+    height: windowWidth > 0 && windowWidth < 768 ? 'clamp(180px, 55vw, 280px)' : '300px'
   };
 
   const shellClass = `relative mx-auto overflow-hidden bg-gradient-to-r from-[#E67E22]/20 via-[#F8FAF5] to-[#E67E22]/20 ${rounded ? 'rounded-2xl md:rounded-3xl' : ''}`;
@@ -184,7 +184,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
-      <div className="relative h-[300px] w-full overflow-hidden shadow-xl" style={{ borderRadius: rounded ? '12px' : '0px' }}>
+      <div className="relative h-[clamp(180px,55vw,280px)] w-full overflow-hidden shadow-xl md:h-[300px]" style={{ borderRadius: rounded ? '12px' : '0px' }}>
         {banners.map((banner, index) => {
           const isActive = index === activeIndex;
           const isNext = index === (activeIndex + 1) % banners.length;
@@ -255,7 +255,7 @@ const BannerSlide: React.FC<{
         alt={banner.title || 'Lando promotional banner'}
         loading={isActive ? 'eager' : 'lazy'}
         fetchPriority={isActive ? 'high' : 'auto'}
-        className="absolute inset-0 block h-full w-full object-cover"
+        className="absolute inset-0 block h-full w-full bg-white object-contain"
         onError={event => {
           const image = event.currentTarget;
           if (image.dataset.fallbackApplied !== 'true') {
