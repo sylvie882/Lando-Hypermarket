@@ -91,14 +91,6 @@ const InteractiveBannerRail: React.FC = () => {
 
   return (
     <section className="mx-auto w-full max-w-[1440px] px-4 py-9 sm:px-6 sm:py-12 lg:px-8" aria-label="Explore campaign collections">
-      <header className="mx-auto mb-7 max-w-3xl text-center sm:mb-9">
-        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#166534]">Discover more</p>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#172033] sm:text-3xl">Choose better for you</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-600 sm:text-base">
-          Explore collections and discover more ways to shop what you love.
-        </p>
-      </header>
-
       <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
         {items.map((item) => {
           const href = item.button_link || (item.category_slug ? `/categories/${item.category_slug}` : '/products');
