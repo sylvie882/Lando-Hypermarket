@@ -174,14 +174,14 @@ const InteractiveBannerRail: React.FC = () => {
                 href={href}
                 data-banner-card
                 onClick={() => api.banners.trackClick(item.id).catch(console.error)}
-                className="interactive-banner-card block h-auto w-[calc((100%-12px)/2)] flex-none snap-start overflow-visible rounded-xl bg-transparent transition-opacity duration-300 hover:opacity-95 sm:w-[calc((100%-24px)/3)] lg:w-[calc((100%-36px)/4)]"
+                className="interactive-banner-card block h-[min(1088px,calc(100vw*1.2830189))] w-[min(848px,calc(100vw-24px))] flex-none snap-start overflow-hidden rounded-xl bg-transparent transition-opacity duration-300 hover:opacity-95"
               >
                 <img
                   src={imageUrl(item)}
                   alt={item.title}
                   loading="lazy"
-                  className="!m-0 block h-auto w-full rounded-xl"
-                  style={{ height: 'auto', objectFit: 'initial' }}
+                  className="!m-0 block h-full w-full rounded-xl"
+                  style={{ objectFit: 'contain' }}
                 />
               </Link>
             );
