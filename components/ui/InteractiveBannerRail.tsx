@@ -110,11 +110,7 @@ const InteractiveBannerRail: React.FC = () => {
                   className="block h-full w-full object-contain object-center"
                 />
               </div>
-              <div className="pt-3 text-center">
-                <h3 className="text-sm font-bold text-[#172033] transition-colors group-hover:text-[#166534] sm:text-base">{item.title}</h3>
-                {item.subtitle && <p className="mt-1 text-xs leading-5 text-gray-500 sm:text-sm">{item.subtitle}</p>}
-                <span className="mt-2 inline-block border-b border-current pb-0.5 text-xs font-semibold text-[#166534] sm:text-sm">Explore</span>
-              </div>
+
             </Link>
           );
         })}
