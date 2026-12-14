@@ -111,7 +111,7 @@ const NewArrivals: React.FC<NewArrivalsProps> = ({
     setCurrentPage(prev => (prev > 0 ? prev - 1 : totalPages - 1));
   };
 
-  const gridClass = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 auto-rows-fr";
+  const gridClass = "grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 auto-rows-fr";
 
   if (isLoading) {
     return (
