@@ -1,241 +1,114 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Lock, Eye, EyeOff, Loader2, CheckCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { api } from '@/lib/api';
 
 export default function ResetPasswordPage() {
   const params = useParams();
   const router = useRouter();
   const token = params.token as string;
-  
-  const [formData, setFormData] = useState({
-    password: '',
-    password_confirmation: '',
-  });
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [passwordConfirmation, setPasswordConfirmation] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [showConfirmation, setShowConfirmation] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isValidating, setIsValidating] = useState(true);
-  const [isValidToken, setIsValidToken] = useState(false);
+  const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    // Validate token on component mount
-    validateToken();
-  }, [token]);
+    setEmail(new URLSearchParams(window.location.search).get('email') || '');
+    setIsReady(true);
+  }, []);
 
-  const validateToken = async () => {
-    try {
-      // In real app, validate token with backend
-      // await api.auth.validateResetToken(token);
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // For demo, always assume valid token
-      setIsValidToken(true);
-    } catch (error) {
-      toast.error('Invalid or expired reset token');
-      router.push('/auth/forgot-password');
-    } finally {
-      setIsValidating(false);
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!email.trim()) {
+      toast.error('The reset link is missing the account email. Request a new link.');
+      return;
     }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const validateForm = () => {
-    if (!formData.password) {
-      toast.error('Please enter a new password');
-      return false;
+    if (password.length < 8 || !/[a-z]/.test(password) || !/[A-Z]/.test(password)
+      || !/\d/.test(password) || !/[@$!%*?&#]/.test(password)) {
+      toast.error('Use at least 8 characters with uppercase, lowercase, a number and a special character.');
+      return;
     }
-    if (formData.password.length < 8) {
-      toast.error('Password must be at least 8 characters');
-      return false;
-    }
-    if (formData.password !== formData.password_confirmation) {
+    if (password !== passwordConfirmation) {
       toast.error('Passwords do not match');
-      return false;
+      return;
     }
-    return true;
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!validateForm()) return;
 
     setIsSubmitting(true);
     try {
-      // In real app, call: await api.auth.resetPassword({ token, ...formData });
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      toast.success('Password reset successful!');
+      const response = await api.auth.resetPassword({
+        token,
+        email: email.trim().toLowerCase(),
+        password,
+        password_confirmation: passwordConfirmation,
+      });
       setIsSubmitted(true);
-      
-      // Redirect to login after 3 seconds
-      setTimeout(() => {
-        router.push('/auth/login');
-      }, 3000);
-    } catch (error) {
-      toast.error('Failed to reset password. Please try again.');
+      toast.success(response.data?.message || 'Your password has been reset.');
+      window.setTimeout(() => router.replace('/auth/login'), 2500);
+    } catch (error: any) {
+      const message = error.response?.data?.message
+        || error.response?.data?.errors?.token?.[0]
+        || error.response?.data?.errors?.email?.[0]
+        || error.response?.data?.errors?.password?.[0]
+        || 'This reset link is invalid or expired. Request a new one.';
+      toast.error(message);
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  if (isValidating) {
-    return (
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10 text-center">
-          <Loader2 className="animate-spin h-8 w-8 text-primary-600 mx-auto" />
-          <p className="mt-4 text-sm text-gray-600">Validating reset token...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!isValidToken) {
-    return null; // Will redirect in validateToken
+  if (!isReady) {
+    return <div className="mt-8 text-center text-sm text-gray-600">Preparing password reset...</div>;
   }
 
   return (
     <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-      <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+      <div className="bg-white px-4 py-8 shadow sm:rounded-lg sm:px-10">
         {isSubmitted ? (
           <div className="text-center">
-            <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
               <CheckCircle className="h-6 w-6 text-green-600" />
             </div>
-            <h2 className="mt-6 text-3xl font-bold text-gray-900">Password Reset Successfully</h2>
-            <p className="mt-2 text-sm text-gray-600">
-              Your password has been updated. You will be redirected to the login page shortly.
-            </p>
-            <div className="mt-6">
-              <Link
-                href="/auth/login"
-                className="inline-flex items-center justify-center w-full py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700"
-              >
-                Go to Login
-              </Link>
-            </div>
+            <h2 className="mt-6 text-2xl font-bold text-gray-900">Password reset successful</h2>
+            <p className="mt-2 text-sm text-gray-600">Your password has been updated. You can now sign in with your new password.</p>
+            <Link href="/auth/login" className="mt-6 inline-flex w-full justify-center rounded-lg bg-primary-600 px-4 py-3 text-sm font-medium text-white">Go to Login</Link>
           </div>
         ) : (
           <>
-            <div className="text-center mb-8">
+            <div className="mb-8 text-center">
               <h2 className="text-3xl font-bold text-gray-900">Reset Password</h2>
-              <p className="mt-2 text-sm text-gray-600">
-                Enter your new password below
-              </p>
+              <p className="mt-2 text-sm text-gray-600">Create a new password for {email || 'your account'}.</p>
             </div>
-
             <form className="space-y-6" onSubmit={handleSubmit}>
-              {/* New Password */}
               <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-                  New Password
-                </label>
+                <label htmlFor="password" className="mb-2 block text-sm font-medium text-gray-700">New Password</label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-gray-400" />
-                  </div>
-                  <input
-                    id="password"
-                    name="password"
-                    type={showPassword ? "text" : "password"}
-                    autoComplete="new-password"
-                    required
-                    value={formData.password}
-                    onChange={handleChange}
-                    className="block w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                    placeholder="••••••••"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center"
-                  >
-                    {showPassword ? (
-                      <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-500" />
-                    ) : (
-                      <Eye className="h-5 w-5 text-gray-400 hover:text-gray-500" />
-                    )}
-                  </button>
+                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                  <input id="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required value={password} onChange={event => setPassword(event.target.value)} className="block w-full rounded-lg border border-gray-300 py-3 pl-10 pr-12 focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="New password" />
+                  <button type="button" onClick={() => setShowPassword(value => !value)} className="absolute inset-y-0 right-3 text-gray-500">{showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}</button>
                 </div>
-                <p className="mt-1 text-xs text-gray-500">
-                  Must be at least 8 characters long
-                </p>
+                <p className="mt-1 text-xs text-gray-500">At least 8 characters, including uppercase, lowercase, a number and a special character.</p>
               </div>
-
-              {/* Confirm Password */}
               <div>
-                <label htmlFor="password_confirmation" className="block text-sm font-medium text-gray-700 mb-2">
-                  Confirm New Password
-                </label>
+                <label htmlFor="password_confirmation" className="mb-2 block text-sm font-medium text-gray-700">Confirm New Password</label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-gray-400" />
-                  </div>
-                  <input
-                    id="password_confirmation"
-                    name="password_confirmation"
-                    type={showConfirmPassword ? "text" : "password"}
-                    autoComplete="new-password"
-                    required
-                    value={formData.password_confirmation}
-                    onChange={handleChange}
-                    className="block w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                    placeholder="••••••••"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center"
-                  >
-                    {showConfirmPassword ? (
-                      <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-500" />
-                    ) : (
-                      <Eye className="h-5 w-5 text-gray-400 hover:text-gray-500" />
-                    )}
-                  </button>
+                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                  <input id="password_confirmation" type={showConfirmation ? 'text' : 'password'} autoComplete="new-password" required value={passwordConfirmation} onChange={event => setPasswordConfirmation(event.target.value)} className="block w-full rounded-lg border border-gray-300 py-3 pl-10 pr-12 focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="Confirm new password" />
+                  <button type="button" onClick={() => setShowConfirmation(value => !value)} className="absolute inset-y-0 right-3 text-gray-500">{showConfirmation ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}</button>
                 </div>
-                {formData.password_confirmation && formData.password !== formData.password_confirmation && (
-                  <p className="mt-1 text-sm text-red-600">Passwords do not match</p>
-                )}
               </div>
-
-              <div>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="animate-spin h-5 w-5 mr-2" />
-                      Resetting...
-                    </>
-                  ) : (
-                    'Reset Password'
-                  )}
-                </button>
-              </div>
+              <button type="submit" disabled={isSubmitting || !email} className="flex w-full items-center justify-center rounded-lg bg-primary-600 px-4 py-3 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-50">
+                {isSubmitting ? <><Loader2 className="mr-2 h-5 w-5 animate-spin" />Resetting...</> : 'Reset Password'}
+              </button>
             </form>
-
-            <div className="mt-6 text-center">
-              <Link
-                href="/auth/login"
-                className="text-sm font-medium text-primary-600 hover:text-primary-500"
-              >
-                ← Back to Sign In
-              </Link>
-            </div>
+            <div className="mt-6 text-center"><Link href="/auth/login" className="text-sm font-medium text-primary-600 hover:text-primary-500">← Back to Sign In</Link></div>
           </>
         )}
       </div>
