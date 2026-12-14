@@ -157,8 +157,8 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
 
   const carouselStyle: React.CSSProperties = {
     width: '100%',
-    maxWidth: '2100px',
-    height: windowWidth > 0 && windowWidth < 768 ? 'clamp(180px, 55vw, 280px)' : '300px'
+    maxWidth: '2172px',
+    height: windowWidth > 0 && windowWidth < 768 ? 'clamp(180px, 55vw, 280px)' : '724px'
   };
 
   const shellClass = `relative mx-auto overflow-hidden bg-gradient-to-r from-[#E67E22]/20 via-[#F8FAF5] to-[#E67E22]/20 ${rounded ? 'rounded-2xl md:rounded-3xl' : ''}`;
@@ -180,11 +180,11 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
   return (
     <div
       className="relative group mx-auto w-full overflow-hidden"
-      style={{ maxWidth: '2100px', borderRadius: '12px' }}
+      style={{ maxWidth: '2172px', borderRadius: '12px' }}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
-      <div className="relative h-[clamp(180px,55vw,280px)] w-full overflow-hidden shadow-xl md:h-[300px]" style={{ borderRadius: rounded ? '12px' : '0px' }}>
+      <div className="relative h-[clamp(180px,55vw,280px)] w-full overflow-hidden shadow-xl md:h-[724px]" style={{ borderRadius: rounded ? '12px' : '0px' }}>
         {banners.map((banner, index) => {
           const isActive = index === activeIndex;
           const isNext = index === (activeIndex + 1) % banners.length;
