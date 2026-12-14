@@ -274,7 +274,8 @@ class ApiService {
       this.api.post('/forgot-password', { email }),
 
     resetPassword: (data: { 
-      token: string; 
+      token: string;
+      email: string;
       password: string; 
       password_confirmation: string 
     }) => this.api.post('/reset-password', data),
