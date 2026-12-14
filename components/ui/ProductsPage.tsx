@@ -198,7 +198,7 @@ const ProductsPage: React.FC<ProductsPageProps> = ({ title = 'Shop your Favourit
   };
 
   const slides = buildSlides();
-  const gridClass = 'grid gap-3 sm:gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6';
+  const gridClass = 'grid gap-3 sm:gap-4 grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6';
 
   if (loading && products.length === 0) {
     return (
