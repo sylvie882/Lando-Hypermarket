@@ -258,6 +258,38 @@ const CheckoutPage: React.FC = () => {
       return;
     }
 
+    // Final safety check: if the basket was reduced below KSh 100 after
+    // adding products, automatically increase the last cart item's quantity.
+    const minimumOrderAmount = 100;
+    const currentSubtotal = cart?.items.reduce((sum, item) => {
+      return sum + Number(item.price || 0) * Number(item.quantity || 0);
+    }, 0) || 0;
+
+    if (currentSubtotal < minimumOrderAmount && cart?.items.length) {
+      const itemToTopUp = cart.items[cart.items.length - 1];
+      const unitPrice = Number(itemToTopUp.price || 0);
+      const currentQuantity = Number(itemToTopUp.quantity || 0);
+      const requiredQuantity = unitPrice > 0
+        ? Math.ceil((minimumOrderAmount - currentSubtotal) / unitPrice)
+        : 0;
+      const availableStock = Number(itemToTopUp.product?.stock_quantity ?? 0);
+
+      if (requiredQuantity < 1 || currentQuantity + requiredQuantity > availableStock) {
+        toast.error('Your order must be at least KSh 100. Add another available product to continue.');
+        return;
+      }
+
+      try {
+        await api.cart.updateItem(itemToTopUp.id, { quantity: currentQuantity + requiredQuantity });
+        const refreshedCart = await api.cart.get();
+        setCart(refreshedCart.data?.cart ?? refreshedCart.data);
+        toast.success(`Added ${requiredQuantity} more item(s) to meet the KSh 100 minimum.`);
+      } catch (error: any) {
+        toast.error(error.response?.data?.message || 'Could not adjust your cart to the KSh 100 minimum.');
+        return;
+      }
+    }
+
     const orderId = await createOrder();
     
     if (orderId) {
