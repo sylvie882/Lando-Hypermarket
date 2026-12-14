@@ -174,7 +174,7 @@ const InteractiveBannerRail: React.FC = () => {
                 href={href}
                 data-banner-card
                 onClick={() => api.banners.trackClick(item.id).catch(console.error)}
-                className="interactive-banner-card block h-[min(1088px,calc(100vw*1.2830189))] w-[min(848px,calc(100vw-24px))] flex-none snap-start overflow-hidden rounded-xl bg-transparent transition-opacity duration-300 hover:opacity-95"
+                className="interactive-banner-card block h-[1088px] w-[848px] flex-none snap-start overflow-hidden rounded-xl bg-transparent transition-opacity duration-300 hover:opacity-95"
               >
                 <img
                   src={imageUrl(item)}
