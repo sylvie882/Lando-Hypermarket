@@ -10,6 +10,7 @@ import { useParams, notFound, useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
 import { Category, Product } from '@/types';
 import ProductCard from '@/components/ui/ProductCard';
+import InteractiveBannerRail from '@/components/ui/InteractiveBannerRail';
 import LoadingSpinner from '@/components/shared/LoadingSpinner';
 import {
   ArrowLeft, ShoppingBag, ChevronRight, Home, RefreshCw,
@@ -270,6 +271,9 @@ const CategoryPageClient = ({ slug }: Props) => {
           </div>
         </div>
       </div>
+
+      {/* Admin-managed promotional banners on category pages */}
+      <InteractiveBannerRail />
 
       {/* Products Section */}
       <div className="py-8">
