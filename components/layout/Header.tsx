@@ -614,8 +614,8 @@ const Header: React.FC = () => {
       )}
 
       {/* Mobile Bottom Nav */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 md:hidden z-50" aria-label="Main navigation">
-        <div className="flex justify-around items-center py-2 pb-safe">
+      <nav className="fixed inset-x-0 bottom-0 z-[100] block bg-white border-t border-gray-200 shadow-[0_-4px_14px_rgba(0,0,0,0.08)] md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)', transform: 'translateZ(0)' }} aria-label="Main navigation">
+        <div className="flex min-h-[60px] justify-around items-center px-1 py-1">
           {[{href:'/',icon:Home,label:'Home'},{href:'/products',icon:ShoppingBag,label:'Shop'},{href:'/deals',icon:Flame,label:'Deals',accent:true}].map(item=>(
             <Link key={item.href} href={item.href}
               className={`flex flex-col items-center py-1 px-3 rounded transition-all ${pathname===item.href?'text-[#004E9A]':item.accent?'text-red-600':'text-gray-500'}`}>
@@ -643,8 +643,7 @@ const Header: React.FC = () => {
       </nav>
 
       <style jsx global>{`
-        @media (max-width: 768px) { body { padding-bottom: 64px; } }
-        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 8px); }
+        @media (max-width: 768px) { body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); } }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
       `}</style>
