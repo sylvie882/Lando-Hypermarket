@@ -172,15 +172,19 @@ const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
           </div>
         )}
 
-        {/* Products Grid */}
-        <div className={gridClass}>
+        {/* Mobile: three cards visible, remaining products swipe horizontally. */}
+        <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden">
+          {featuredProducts.map((product) => (
+            <div key={product.id} className="min-w-0 shrink-0 snap-start" style={{ flex: '0 0 calc((100% - 1rem) / 3)' }}>
+              <ProductCard product={product} onViewTrack={trackProductView} hideFeaturedBadge={true} />
+            </div>
+          ))}
+        </div>
+        {/* Desktop keeps its existing paged grid. */}
+        <div className={`${gridClass} hidden md:grid`}>
           {currentProducts.map((product) => (
             <div key={product.id} className="flex flex-col h-full">
-              <ProductCard
-                product={product}
-                onViewTrack={trackProductView}
-                hideFeaturedBadge={true}
-              />
+              <ProductCard product={product} onViewTrack={trackProductView} hideFeaturedBadge={true} />
             </div>
           ))}
         </div>
