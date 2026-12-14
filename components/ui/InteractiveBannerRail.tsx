@@ -90,8 +90,8 @@ const InteractiveBannerRail: React.FC = () => {
   if (!ready || items.length === 0) return null;
 
   return (
-    <section className="mx-auto w-full max-w-[1440px] px-4 py-2 sm:px-6 sm:py-12 lg:px-8" aria-label="Explore campaign collections">
-      <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden">
+    <section className="mx-auto w-full max-w-[1440px] px-2 py-0 sm:px-6 sm:py-12 lg:px-8" aria-label="Explore campaign collections">
+      <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden">
         {items.map((item) => {
           const href = item.button_link || (item.category_slug ? `/categories/${item.category_slug}` : '/products');
           return (
