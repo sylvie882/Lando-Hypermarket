@@ -14,6 +14,7 @@ interface ProductCardProps {
   showActions?: boolean;
   onViewTrack?: (productId: number) => void;
   hideFeaturedBadge?: boolean;
+  hideDiscountLabel?: boolean;
 }
 
 const wishlistCheckCache = new Map<number, { timestamp: number; result: boolean; promise?: Promise<boolean> }>();
@@ -23,6 +24,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
   showActions = true,
   onViewTrack,
   hideFeaturedBadge = false,
+  hideDiscountLabel = false,
 }) => {
   const { isAuthenticated } = useAuth();
   const [isAddingToCart, setIsAddingToCart] = useState(false);
@@ -382,7 +384,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
               </span>
             )}
           </div>
-          {discountPercentage > 0 && (
+          {discountPercentage > 0 && !hideDiscountLabel && (
             <span
               className="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded"
               style={{ background: '#FFF1F1', color: '#D71920' }}
