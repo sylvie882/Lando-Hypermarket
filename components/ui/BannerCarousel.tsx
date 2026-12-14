@@ -221,11 +221,11 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
         })}
         {banners.length > 1 && (
           <>
-            <button onClick={prevSlide} disabled={isAnimating} className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 md:h-16 md:w-16 items-center justify-center rounded-full border border-gray-200 bg-white text-[#004E9A] shadow-lg transition-all duration-200 hover:scale-105 hover:bg-gray-50 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Previous slide">
-              <ChevronLeft size={28} className="md:w-9 md:h-9" strokeWidth={2.5} />
+            <button onClick={prevSlide} disabled={isAnimating} className="absolute left-2 md:left-5 top-1/2 -translate-y-1/2 z-30 flex h-16 w-12 md:h-20 md:w-16 items-center justify-center rounded-none border-0 bg-transparent p-0 text-[#004E9A] shadow-none transition-transform duration-200 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Previous slide">
+              <ChevronLeft size={44} className="md:!h-14 md:!w-14 drop-shadow-md" strokeWidth={3} />
             </button>
-            <button onClick={nextSlide} disabled={isAnimating} className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 md:h-16 md:w-16 items-center justify-center rounded-full border border-gray-200 bg-white text-[#004E9A] shadow-lg transition-all duration-200 hover:scale-105 hover:bg-gray-50 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Next slide">
-              <ChevronRight size={28} className="md:w-9 md:h-9" strokeWidth={2.5} />
+            <button onClick={nextSlide} disabled={isAnimating} className="absolute right-2 md:right-5 top-1/2 -translate-y-1/2 z-30 flex h-16 w-12 md:h-20 md:w-16 items-center justify-center rounded-none border-0 bg-transparent p-0 text-[#004E9A] shadow-none transition-transform duration-200 hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Next slide">
+              <ChevronRight size={44} className="md:!h-14 md:!w-14 drop-shadow-md" strokeWidth={3} />
             </button>
           </>
         )}
