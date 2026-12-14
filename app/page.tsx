@@ -65,8 +65,8 @@ const HomePage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white pb-20 md:pb-0">
       {/* Main campaign hero — images and links remain managed in the admin */}
-      <section className="bg-white px-2 pt-1 pb-0 sm:px-0 sm:pt-4 sm:pb-0">
-        <div className="mx-auto w-full max-w-[1440px] px-0 sm:px-5 lg:px-6">
+      <section className="bg-white px-2 pt-1 pb-0 sm:px-0 sm:pt-0 sm:pb-0">
+        <div className="mx-auto w-full max-w-[2172px] px-0 sm:px-0 lg:px-0">
           <BannerCarousel height={{ mobile: 'auto', desktop: '420px' }} rounded={false} />
         </div>
       </section>
