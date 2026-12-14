@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { Product } from '@/types';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { ShoppingCart, Heart, Plus } from 'lucide-react';
+import { ShoppingCart, Heart, Eye } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 interface ProductCardProps {
@@ -295,38 +295,26 @@ const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         </Link>
 
-        {/* Plus Icon - Bottom Right Corner (cycles with logo color) */}
+        {/* Mobile-visible product actions; desktop reveals them on hover. */}
+        <Link
+          href={`/products/${product.id}`}
+          onClick={() => onViewTrack?.(product.id)}
+          className="absolute bottom-3 right-14 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-md transition-all duration-200 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+          aria-label={`View ${product.name}`}
+        >
+          <Eye size={18} />
+        </Link>
         {isInStock && (
           <button
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              handleAddToCart();
-            }}
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleAddToCart(); }}
             disabled={isAddingToCart}
-            className={`absolute bottom-3 right-3 z-40 w-10 h-10 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 ${
-              isHovered ? 'scale-110' : 'scale-100'
-            } ${
-              isAddingToCart ? 'opacity-70' : 'hover:scale-110'
-            }`}
-            style={{
-              background: isHovered ? '#166534' : 'white',
-              color: isHovered ? 'white' : '#166534',
-              border: '1px solid #166534',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.10)',
-            }}
+            className="absolute bottom-3 right-3 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-[#166534] bg-white text-[#166534] shadow-md transition-all duration-200 hover:bg-[#166534] hover:text-white md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 disabled:opacity-60"
             aria-label="Add to cart"
           >
             {isAddingToCart ? (
-              <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+              <div className="h-4 w-4 rounded-full border-2 border-current/30 border-t-current animate-spin" />
             ) : (
-              <Plus 
-                size={20} 
-                className="transition-transform duration-300"
-                style={{
-                  transform: isHovered ? 'rotate(90deg)' : 'rotate(0deg)',
-                }}
-              />
+              <ShoppingCart size={18} />
             )}
           </button>
         )}
