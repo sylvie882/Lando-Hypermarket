@@ -160,7 +160,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
   const carouselStyle: React.CSSProperties = {
     width: '100%',
     maxWidth: '2172px',
-    height: windowWidth > 0 && windowWidth < 768 ? 'clamp(120px, 38vw, 160px)' : `${desktopHeight}px`
+    height: windowWidth > 0 && windowWidth < 768 ? 'clamp(150px, 44vw, 190px)' : `${desktopHeight}px`
   };
 
   const shellClass = `relative mx-auto overflow-hidden bg-gradient-to-r from-[#E67E22]/20 via-[#F8FAF5] to-[#E67E22]/20 ${rounded ? 'rounded-2xl md:rounded-3xl' : ''}`;
