@@ -91,7 +91,7 @@ const InteractiveBannerRail: React.FC = () => {
 
   return (
     <section className="mx-auto w-full max-w-[1440px] px-4 py-9 sm:px-6 sm:py-12 lg:px-8" aria-label="Explore campaign collections">
-      <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
+      <div className="grid grid-cols-3 gap-x-2 gap-y-5 sm:gap-x-5 sm:gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
         {items.map((item) => {
           const href = item.button_link || (item.category_slug ? `/categories/${item.category_slug}` : '/products');
           return (
