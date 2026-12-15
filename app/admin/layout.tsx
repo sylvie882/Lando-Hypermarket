@@ -115,6 +115,7 @@ export default function AdminLayout({
     { name: 'Products', href: '/admin/products', icon: Package, permission: 'products.manage' },
     { name: 'Sales & Orders', href: '/admin/orders', icon: ShoppingCart, permission: 'sales.view' },
     { name: 'Customers', href: '/admin/customers', icon: Users, permission: 'customers.manage' },
+    { name: 'Credit Accounts', href: '/admin/credit', icon: Wallet, permission: 'customers.manage' },
     { name: 'Staff & Roles', href: '/admin/staff', icon: Shield, permission: 'staff.manage' },
     { name: 'Reports', href: '/admin/analytics', icon: FileBarChart, permission: 'reports.view' },
     { name: 'Deliveries', href: '/admin/deliveries', icon: Truck, permission: 'deliveries.manage' },
