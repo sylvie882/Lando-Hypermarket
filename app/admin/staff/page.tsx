@@ -187,7 +187,7 @@ export default function StaffManagementPage() {
                   <p className="mt-1 text-xs capitalize text-gray-500">{person.role.replace('_', ' ')} · {(person.admin_permissions || []).length} permissions</p>
                 </div>
                 <span className={`rounded-full px-3 py-1 text-xs ${person.is_active ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-600'}`}>{person.is_active ? 'Active' : 'Inactive'}</span>
-                {person.role !== 'superadmin' && person.role !== 'super_admin' && <button onClick={() => edit(person)} className="rounded-lg border px-3 py-2 text-sm hover:bg-gray-50">Manage access</button>}
+                {(isSuperadmin || !['admin', 'superadmin', 'super_admin'].includes(person.role)) && <button onClick={() => edit(person)} className="rounded-lg border px-3 py-2 text-sm hover:bg-gray-50">Manage access</button>}
               </div>
             ))}
           </div>
