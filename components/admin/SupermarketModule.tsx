@@ -26,7 +26,28 @@ export default function SupermarketModule({module}:{module:ModuleKey}){
  const addItem=()=>{if(!form.product_id)return;setForm((x:any)=>({...x,items:[...(x.items||[]),{product_id:Number(x.product_id),quantity:Number(x.quantity||1),unit_cost:Number(x.unit_cost||0),batch_number:x.batch_number||null,expiry_date:x.expiry_date||null}],product_id:'',quantity:'1',unit_cost:'0'}));};
  const submit=async(e:any)=>{e.preventDefault();setSaving(true);try{
   const payload={...form,store_id:Number(storeId||stores[0]?.id)};
-  if(module==='pos'){await api.post('/admin/pos/checkout',{...payload,items:form.items.map((x:any)=>({product_id:x.product_id,quantity:x.quantity})),discount:Number(form.discount||0),tax:Number(form.tax||0),amount_paid:Number(form.amount_paid||0)});toast.success('Sale completed');}
+  if(module==='pos'){
+    let paidReference=form.payment_reference||'';
+    const saleTotal=Math.max(0,total-Number(form.discount||0)+Number(form.tax||0));
+    if(form.payment_method==='mpesa'){
+      if(!form.customer_phone)throw new Error('Enter the customer Safaricom phone number for M-Pesa STK Push.');
+      const initiated=await api.post('/admin/pos/mpesa',{store_id:Number(storeId),phone:form.customer_phone,amount:saleTotal});
+      const request=initiated.data?.data;
+      if(!request?.id)throw new Error('M-Pesa request was not created.');
+      toast.success('STK Push sent. Ask the customer to enter their M-Pesa PIN.');
+      let status='pending';
+      for(let attempt=0;attempt<45;attempt++){
+        await new Promise(resolve=>setTimeout(resolve,2000));
+        const check=await api.get('/admin/pos/mpesa/'+request.id,{params:{store_id:Number(storeId)}});
+        status=check.data?.data?.status||'pending';
+        if(status==='completed'){paidReference=check.data?.data?.receipt||request.reference;break;}
+        if(status==='failed')throw new Error(check.data?.data?.message||'M-Pesa payment was not completed.');
+      }
+      if(status!=='completed')throw new Error('M-Pesa payment is still pending. Check the payment status before completing this sale.');
+    }
+    await api.post('/admin/pos/checkout',{...payload,items:form.items.map((x:any)=>({product_id:x.product_id,quantity:x.quantity})),discount:Number(form.discount||0),tax:Number(form.tax||0),amount_paid:form.payment_method==='mpesa'?saleTotal:Number(form.amount_paid||0),payment_reference:paidReference});
+    toast.success('Sale completed and receipt issued');
+   }
   else if(module==='inventory'){await api.post('/admin/inventory/adjust',payload);toast.success('Stock movement saved');}
   else if(module==='purchases'){await api.post('/admin/purchases',{...payload,items:form.items});toast.success('Purchase order created');}
   else if(module==='suppliers'){await api.post('/admin/suppliers',payload);toast.success('Supplier saved');}
