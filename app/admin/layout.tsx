@@ -229,7 +229,7 @@ export default function AdminLayout({
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`flex items-center px-4 py-3 text-sm font-medium ${
+                    className={`flex min-h-28 flex-col items-center justify-center gap-3 rounded-2xl border bg-white px-2 py-4 text-center text-sm font-medium shadow-sm ${
                       pathname === item.href || pathname.startsWith(`${item.href}/`)
                         ? 'border-red-300 bg-red-50 text-red-700'
                         : 'border-gray-200 text-gray-800 hover:bg-gray-100'
@@ -267,7 +267,7 @@ export default function AdminLayout({
               <h1 className="text-xl font-bold text-gray-900">Lando</h1>
             </div>
             <nav className="flex-1 py-4 overflow-y-auto">
-              {navigation.map((item) => {
+              {visibleNavigation.map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link
@@ -289,7 +289,7 @@ export default function AdminLayout({
               <div className="flex items-center">
                 <div className="ml-3">
                   <p className="text-sm font-medium text-gray-900">{user?.name}</p>
-                  <p className="text-xs text-gray-500">Administrator</p>
+                  <p className="text-xs text-gray-500 capitalize">{user?.role?.replace('_', ' ')}</p>
                 </div>
               </div>
               <button
