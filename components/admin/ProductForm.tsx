@@ -629,7 +629,7 @@ export default function ProductForm({ product, onClose, onSubmit, isSubmitting }
                     </label>
                     <div className="relative mt-1">
                       <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                        <span className="text-gray-500">$</span>
+                        <span className="text-gray-500 text-xs">KES</span>
                       </div>
                       <input
                         type="number"
@@ -639,7 +639,7 @@ export default function ProductForm({ product, onClose, onSubmit, isSubmitting }
                         required
                         min="0"
                         step="0.01"
-                        className={`w-full pl-7 pr-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+                        className={`w-full pl-12 pr-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
                           errors.price ? 'border-red-300' : 'border-gray-300'
                         }`}
                       />
@@ -672,7 +672,7 @@ export default function ProductForm({ product, onClose, onSubmit, isSubmitting }
                         onChange={handleInputChange}
                         min="0"
                         step="0.01"
-                        className={`w-full pl-7 pr-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+                        className={`w-full pl-12 pr-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
                           errors.discounted_price ? 'border-red-300' : 'border-gray-300'
                         }`}
                       />
