@@ -21,7 +21,14 @@ import {
   X,
   LogOut,
   Shield,
-  Image
+  Image,
+  Receipt,
+  Warehouse,
+  Banknote,
+  FileBarChart,
+  Store,
+  ClipboardList,
+  UserCircle
 } from 'lucide-react';
 
 interface User {
@@ -31,6 +38,8 @@ interface User {
   role: string;
   isAdmin: boolean;
   is_admin?: boolean | number;
+  admin_permissions?: string[] | null;
+  permissions?: string[];
 }
 
 export default function AdminLayout({
@@ -57,52 +66,29 @@ export default function AdminLayout({
     try {
       const token = localStorage.getItem('token');
       const storedUser = localStorage.getItem('user');
-
-      if (!token) {
-        router.push('/admin/login');
+      if (!token || !storedUser) {
+        router.replace('/admin/login');
         return;
       }
-
-      if (storedUser) {
-        const userData = JSON.parse(storedUser);
-        
-        const isAdmin = userData.is_admin === true || 
-                        userData.is_admin === 1 || 
-                        userData.role === 'admin' ||
-                        userData.role === 'ADMIN';
-        
-        if (!isAdmin) {
-          router.push('/admin/login');
-          return;
-        }
-        
-        const normalizedUser = {
-          ...userData,
-          id: userData.id || 1,
-          name: userData.name || 'Admin User',
-          email: userData.email || 'admin@example.com',
-          role: 'admin',
-          isAdmin: true,
-          is_admin: true
-        };
-        
-        setUser(normalizedUser);
-      } else {
-        const dummyUser = {
-          id: 1,
-          name: 'Admin User',
-          email: 'admin@example.com',
-          role: 'admin',
-          isAdmin: true,
-          is_admin: true
-        };
-        
-        setUser(dummyUser);
-        localStorage.setItem('user', JSON.stringify(dummyUser));
+      const userData = JSON.parse(storedUser);
+      const allowedRoles = ['superadmin', 'super_admin', 'admin', 'staff'];
+      if (!allowedRoles.includes(String(userData.role || '').toLowerCase())) {
+        router.replace('/admin/login');
+        return;
       }
+      setUser({
+        ...userData,
+        id: userData.id,
+        name: userData.name || 'Team member',
+        email: userData.email || '',
+        role: String(userData.role).toLowerCase(),
+        isAdmin: true,
+        is_admin: true,
+      });
     } catch (error) {
-      console.error('Auth check failed:', error);
-      router.push('/admin/login');
+      console.error('Admin authentication check failed:', error);
+      localStorage.removeItem('user');
+      router.replace('/admin/login');
     } finally {
       setLoading(false);
     }
@@ -115,21 +101,35 @@ export default function AdminLayout({
   };
 
   const navigation = [
-    { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
-    { name: 'Products', href: '/admin/products', icon: Package },
-    { name: 'Categories', href: '/admin/categories', icon: Tag },
-    { name: 'Banners', href: '/admin/banners', icon: Image },
-    { name: 'Orders', href: '/admin/orders', icon: ShoppingCart },
-    { name: 'Customers', href: '/admin/customers', icon: Users },
-    { name: 'Deliveries', href: '/admin/deliveries', icon: Truck },
-    { name: 'Promotions', href: '/admin/promotions', icon: Tag },
-    { name: 'Reviews', href: '/admin/reviews', icon: MessageSquare },
-    { name: 'Support', href: '/admin/support', icon: MessageSquare },
-    { name: 'Analytics', href: '/admin/analytics', icon: BarChart3 },
-    { name: 'Payments', href: '/admin/payments', icon: CreditCard },
-    { name: 'Notifications', href: '/admin/notifications', icon: Bell },
-    { name: 'Settings', href: '/admin/settings', icon: Settings },
+    { name: 'Dashboard', href: '/admin', icon: LayoutDashboard, permission: 'dashboard.view' },
+    { name: 'POS', href: '/admin/pos', icon: ShoppingCart, permission: 'pos.access' },
+    { name: 'My Transactions', href: '/admin/transactions', icon: Receipt, permission: 'transactions.view' },
+    { name: 'Products', href: '/admin/products', icon: Package, permission: 'products.manage' },
+    { name: 'Inventory', href: '/admin/inventory', icon: Warehouse, permission: 'inventory.manage' },
+    { name: 'Sales & Orders', href: '/admin/orders', icon: ShoppingCart, permission: 'sales.view' },
+    { name: 'Customers', href: '/admin/customers', icon: Users, permission: 'customers.manage' },
+    { name: 'Purchases', href: '/admin/purchases', icon: ClipboardList, permission: 'purchases.manage' },
+    { name: 'Suppliers', href: '/admin/suppliers', icon: Truck, permission: 'suppliers.manage' },
+    { name: 'Expenses', href: '/admin/expenses', icon: Banknote, permission: 'expenses.manage' },
+    { name: 'Banking', href: '/admin/banking', icon: CreditCard, permission: 'banking.view' },
+    { name: 'Reports', href: '/admin/analytics', icon: FileBarChart, permission: 'reports.view' },
+    { name: 'Deliveries', href: '/admin/deliveries', icon: Truck, permission: 'deliveries.manage' },
+    { name: 'Categories', href: '/admin/categories', icon: Tag, permission: 'products.manage' },
+    { name: 'Promotions', href: '/admin/promotions', icon: Tag, permission: 'marketing.manage' },
+    { name: 'Banners', href: '/admin/banners', icon: Image, permission: 'marketing.manage' },
+    { name: 'Reviews', href: '/admin/reviews', icon: MessageSquare, permission: 'reviews.manage' },
+    { name: 'Support', href: '/admin/support', icon: MessageSquare, permission: 'support.manage' },
+    { name: 'Payments', href: '/admin/payments', icon: CreditCard, permission: 'finance.view' },
+    { name: 'Notifications', href: '/admin/notifications', icon: Bell, permission: 'dashboard.view' },
+    { name: 'Settings', href: '/admin/settings', icon: Settings, permission: 'settings.manage' },
+    { name: 'Profile', href: '/admin/settings', icon: UserCircle, permission: 'dashboard.view' },
   ];
+  const role = String(user?.role || '').toLowerCase();
+  const isSuperadmin = role === 'superadmin' || role === 'super_admin';
+  const assignedPermissions = user?.admin_permissions || user?.permissions || [];
+  const canSee = (permission: string) =>
+    isSuperadmin || (role === 'admin' && user?.admin_permissions == null) || assignedPermissions.includes(permission);
+  const visibleNavigation = navigation.filter(item => canSee(item.permission));
 
   // ✅ MOVED: Favicon links to a separate component to avoid hook issues
   const FaviconLinks = () => (
@@ -184,10 +184,7 @@ export default function AdminLayout({
   }
 
   // Check admin status
-  const isAdmin = user.is_admin === true || 
-                  user.is_admin === 1 || 
-                  user.role === 'admin' ||
-                  user.role === 'ADMIN';
+  const isAdmin = ['superadmin', 'super_admin', 'admin', 'staff'].includes(String(user.role).toLowerCase());
 
   if (!isAdmin) {
     return (
@@ -218,15 +215,15 @@ export default function AdminLayout({
         {/* Sidebar for mobile */}
         <div className={`fixed inset-0 z-50 lg:hidden ${sidebarOpen ? 'block' : 'hidden'}`}>
           <div className="fixed inset-0 bg-gray-600 bg-opacity-75" onClick={() => setSidebarOpen(false)} />
-          <div className="fixed inset-y-0 left-0 w-64 bg-white shadow-lg">
+          <div className="fixed inset-0 flex flex-col bg-slate-50 shadow-lg">
             <div className="flex items-center justify-between h-16 px-4 border-b">
-              <span className="text-xl font-bold text-gray-900">Admin Panel</span>
+              <span className="text-xl font-bold text-gray-900">Lando</span>
               <button onClick={() => setSidebarOpen(false)} className="p-2">
                 <X size={24} />
               </button>
             </div>
-            <nav className="mt-4">
-              {navigation.map((item) => {
+            <nav className="mt-5 grid flex-1 grid-cols-3 content-start gap-3 overflow-y-auto px-4 pb-5">
+              {visibleNavigation.map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link
@@ -234,22 +231,22 @@ export default function AdminLayout({
                     href={item.href}
                     className={`flex items-center px-4 py-3 text-sm font-medium ${
                       pathname === item.href || pathname.startsWith(`${item.href}/`)
-                        ? 'bg-blue-50 text-blue-700 border-r-4 border-blue-600'
-                        : 'text-gray-700 hover:bg-gray-100'
+                        ? 'border-red-300 bg-red-50 text-red-700'
+                        : 'border-gray-200 text-gray-800 hover:bg-gray-100'
                     }`}
                     onClick={() => setSidebarOpen(false)}
                   >
-                    <Icon size={18} className="mr-3" />
+                    <Icon size={25} className="shrink-0" />
                     {item.name}
                   </Link>
                 );
               })}
             </nav>
-            <div className="p-4 border-t">
+            <div className="border-t bg-white p-4">
               <div className="flex items-center">
                 <div className="ml-3">
                   <p className="text-sm font-medium text-gray-900">{user?.name}</p>
-                  <p className="text-xs text-gray-500">Administrator</p>
+                  <p className="text-xs text-gray-500 capitalize">{user?.role?.replace('_', ' ')}</p>
                 </div>
               </div>
               <button
@@ -267,7 +264,7 @@ export default function AdminLayout({
         <div className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col">
           <div className="flex flex-col flex-1 min-h-0 bg-white border-r">
             <div className="flex items-center h-16 px-4 border-b">
-              <h1 className="text-xl font-bold text-gray-900">Admin Panel</h1>
+              <h1 className="text-xl font-bold text-gray-900">Lando</h1>
             </div>
             <nav className="flex-1 py-4 overflow-y-auto">
               {navigation.map((item) => {
@@ -317,7 +314,7 @@ export default function AdminLayout({
             </button>
             <div className="ml-4">
               <h1 className="text-lg font-semibold text-gray-900">
-                {navigation.find(item => 
+                {visibleNavigation.find(item => 
                   pathname === item.href || 
                   pathname.startsWith(`${item.href}/`)
                 )?.name || 'Admin'}
