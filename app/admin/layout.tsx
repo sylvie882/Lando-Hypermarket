@@ -108,6 +108,7 @@ export default function AdminLayout({
     { name: 'Inventory', href: '/admin/inventory', icon: Warehouse, permission: 'inventory.manage' },
     { name: 'Sales & Orders', href: '/admin/orders', icon: ShoppingCart, permission: 'sales.view' },
     { name: 'Customers', href: '/admin/customers', icon: Users, permission: 'customers.manage' },
+    { name: 'Staff & Roles', href: '/admin/staff', icon: Shield, permission: 'staff.manage' },
     { name: 'Purchases', href: '/admin/purchases', icon: ClipboardList, permission: 'purchases.manage' },
     { name: 'Suppliers', href: '/admin/suppliers', icon: Truck, permission: 'suppliers.manage' },
     { name: 'Expenses', href: '/admin/expenses', icon: Banknote, permission: 'expenses.manage' },
