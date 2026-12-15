@@ -102,17 +102,10 @@ export default function AdminLayout({
 
   const navigation = [
     { name: 'Dashboard', href: '/admin', icon: LayoutDashboard, permission: 'dashboard.view' },
-    { name: 'POS', href: '/admin/pos', icon: ShoppingCart, permission: 'pos.access' },
-    { name: 'My Transactions', href: '/admin/transactions', icon: Receipt, permission: 'transactions.view' },
     { name: 'Products', href: '/admin/products', icon: Package, permission: 'products.manage' },
-    { name: 'Inventory', href: '/admin/inventory', icon: Warehouse, permission: 'inventory.manage' },
     { name: 'Sales & Orders', href: '/admin/orders', icon: ShoppingCart, permission: 'sales.view' },
     { name: 'Customers', href: '/admin/customers', icon: Users, permission: 'customers.manage' },
     { name: 'Staff & Roles', href: '/admin/staff', icon: Shield, permission: 'staff.manage' },
-    { name: 'Purchases', href: '/admin/purchases', icon: ClipboardList, permission: 'purchases.manage' },
-    { name: 'Suppliers', href: '/admin/suppliers', icon: Truck, permission: 'suppliers.manage' },
-    { name: 'Expenses', href: '/admin/expenses', icon: Banknote, permission: 'expenses.manage' },
-    { name: 'Banking', href: '/admin/banking', icon: CreditCard, permission: 'banking.view' },
     { name: 'Reports', href: '/admin/analytics', icon: FileBarChart, permission: 'reports.view' },
     { name: 'Deliveries', href: '/admin/deliveries', icon: Truck, permission: 'deliveries.manage' },
     { name: 'Categories', href: '/admin/categories', icon: Tag, permission: 'products.manage' },
@@ -123,7 +116,6 @@ export default function AdminLayout({
     { name: 'Payments', href: '/admin/payments', icon: CreditCard, permission: 'finance.view' },
     { name: 'Notifications', href: '/admin/notifications', icon: Bell, permission: 'dashboard.view' },
     { name: 'Settings', href: '/admin/settings', icon: Settings, permission: 'settings.manage' },
-    { name: 'Profile', href: '/admin/settings', icon: UserCircle, permission: 'dashboard.view' },
   ];
   const role = String(user?.role || '').toLowerCase();
   const isSuperadmin = role === 'superadmin' || role === 'super_admin';
