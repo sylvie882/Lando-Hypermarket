@@ -1,3 +1,3 @@
 'use client';
-import SupermarketModule from '@/components/admin/SupermarketModule';
-export default function Page(){return <SupermarketModule module="banking" />;}
+import BankingWorkspace from '@/components/admin/BankingWorkspace';
+export default function Page(){return <BankingWorkspace/>;}
