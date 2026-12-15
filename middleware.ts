@@ -87,7 +87,7 @@ export function middleware(request: NextRequest) {
     }
     
     // Check if user is admin
-    if (user?.role !== 'admin') {
+    if (!['superadmin', 'super_admin', 'admin', 'staff'].includes(String(user?.role || '').toLowerCase())) {
       // If not admin but has token, redirect to homepage
       return NextResponse.redirect(new URL('/', request.url));
     }
@@ -134,7 +134,7 @@ export function middleware(request: NextRequest) {
     path === '/auth/reset-password'
   )) {
     // Redirect admin to admin dashboard
-    if (user?.role === 'admin') {
+    if (['superadmin', 'super_admin', 'admin', 'staff'].includes(String(user?.role || '').toLowerCase())) {
       return NextResponse.redirect(new URL('/admin/dashboard', request.url));
     }
     // Redirect regular user to profile
