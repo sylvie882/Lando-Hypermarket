@@ -102,6 +102,16 @@ export default function AdminLayout({
 
   const navigation = [
     { name: 'Dashboard', href: '/admin', icon: LayoutDashboard, permission: 'dashboard.view' },
+
+    { name: 'POS', href: '/admin/pos', icon: ShoppingCart, permission: 'pos.access' },
+    { name: 'Transactions', href: '/admin/transactions', icon: Receipt, permission: 'transactions.view' },
+    { name: 'Inventory', href: '/admin/inventory', icon: Warehouse, permission: 'inventory.manage' },
+    { name: 'Purchases', href: '/admin/purchases', icon: ClipboardList, permission: 'purchases.manage' },
+    { name: 'Suppliers', href: '/admin/suppliers', icon: Truck, permission: 'suppliers.manage' },
+    { name: 'Expenses', href: '/admin/expenses', icon: Banknote, permission: 'expenses.manage' },
+    { name: 'Banking', href: '/admin/banking', icon: CreditCard, permission: 'banking.view' },
+    { name: 'Stores', href: '/admin/stores', icon: Store, permission: 'settings.manage' },
+
     { name: 'Products', href: '/admin/products', icon: Package, permission: 'products.manage' },
     { name: 'Sales & Orders', href: '/admin/orders', icon: ShoppingCart, permission: 'sales.view' },
     { name: 'Customers', href: '/admin/customers', icon: Users, permission: 'customers.manage' },
