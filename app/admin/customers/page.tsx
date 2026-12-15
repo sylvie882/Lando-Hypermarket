@@ -80,7 +80,7 @@ export default function CustomersPage() {
       
       console.log('Fetching customers with params:', params);
       
-      const response = await api.admin.getUsers(params);
+      const response = await api.get('/admin/customers', { params });
       
       console.log('Raw API response:', response);
       console.log('Response data structure:', response.data);
@@ -178,7 +178,7 @@ export default function CustomersPage() {
 
   const updateCustomerStatus = async (customerId: number, isActive: boolean) => {
     try {
-      const response = await api.admin.updateUser(customerId, { is_active: isActive });
+      const response = await api.put(`/admin/customers/${customerId}`, { is_active: isActive });
       
       if (response.data) {
         setCustomers(customers.map(c => 
@@ -205,7 +205,7 @@ export default function CustomersPage() {
       
       // Update each customer individually
       const results = await Promise.allSettled(
-        selectedCustomers.map(id => api.admin.updateUser(id, { is_active: isActive }))
+        selectedCustomers.map(id => api.put(`/admin/customers/${id}`, { is_active: isActive }))
       );
 
       const successfulUpdates = results.filter(result => result.status === 'fulfilled').length;
