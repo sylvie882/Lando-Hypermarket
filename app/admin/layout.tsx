@@ -107,6 +107,8 @@ export default function AdminLayout({
     { name: 'POS', href: '/admin/pos', icon: ShoppingCart, permission: 'pos.access' },
     { name: 'Transactions', href: '/admin/transactions', icon: Receipt, permission: 'transactions.view' },
     { name: 'Inventory', href: '/admin/inventory', icon: Warehouse, permission: 'inventory.manage' },
+    { name: 'Expiry & Batches', href: '/admin/expiry', icon: Package, permission: 'inventory.manage' },
+    { name: 'Stock Transfers', href: '/admin/stock-transfers', icon: Truck, permission: 'inventory.manage' },
     { name: 'Purchases', href: '/admin/purchases', icon: ClipboardList, permission: 'purchases.manage' },
     { name: 'Suppliers', href: '/admin/suppliers', icon: Truck, permission: 'suppliers.manage' },
     { name: 'Expenses', href: '/admin/expenses', icon: Banknote, permission: 'expenses.manage' },
