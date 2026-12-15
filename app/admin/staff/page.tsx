@@ -34,6 +34,7 @@ type StaffUser = {
   role: string;
   is_active: boolean;
   admin_permissions?: string[] | null;
+  admin_store_ids?: number[] | null;
 };
 
 export default function StaffManagementPage() {
@@ -44,7 +45,7 @@ export default function StaffManagementPage() {
   const [currentUser, setCurrentUser] = useState<any>(null);
   const [form, setForm] = useState({
     name: '', email: '', phone: '', password: '', password_confirmation: '',
-    role: 'staff', admin_permissions: ['dashboard.view'] as string[],
+    role: 'staff', admin_permissions: ['dashboard.view'] as string[], admin_store_ids: [] as number[],
   });
 
   const isSuperadmin = ['superadmin', 'super_admin'].includes(String(currentUser?.role || '').toLowerCase());
@@ -52,7 +53,8 @@ export default function StaffManagementPage() {
   const load = async () => {
     setLoading(true);
     try {
-      const response = await api.get('/admin/users?per_page=100');
+      const [response, storeResponse] = await Promise.all([api.get('/admin/users?per_page=100'), api.get('/admin/stores')]);
+      setStores(storeResponse.data?.data || []);
       const payload = response.data?.users;
       const list = Array.isArray(payload) ? payload : payload?.data || [];
       setRows(list.filter((item: StaffUser) => ['staff', 'admin', 'superadmin', 'super_admin', 'delivery_staff'].includes(item.role)));
@@ -79,7 +81,7 @@ export default function StaffManagementPage() {
 
   const reset = () => {
     setEditing(null);
-    setForm({ name: '', email: '', phone: '', password: '', password_confirmation: '', role: 'staff', admin_permissions: ['dashboard.view'] });
+    setForm({ name: '', email: '', phone: '', password: '', password_confirmation: '', role: 'staff', admin_permissions: ['dashboard.view'], admin_store_ids: [] });
   };
 
   const save = async (event: React.FormEvent) => {
@@ -89,7 +91,7 @@ export default function StaffManagementPage() {
       if (editing) {
         await api.put(`/admin/users/${editing}`, {
           name: form.name, email: form.email, phone: form.phone,
-          role: form.role, admin_permissions: form.admin_permissions,
+          role: form.role, admin_permissions: form.admin_permissions, admin_store_ids: form.admin_store_ids,
         });
         toast.success('Staff permissions updated');
       } else {
@@ -112,7 +114,7 @@ export default function StaffManagementPage() {
     setForm({
       name: person.name, email: person.email, phone: person.phone || '',
       password: '', password_confirmation: '', role: person.role,
-      admin_permissions: person.admin_permissions || [],
+      admin_permissions: person.admin_permissions || [], admin_store_ids: person.admin_store_ids || [],
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -146,6 +148,20 @@ export default function StaffManagementPage() {
             <input required type="password" minLength={8} placeholder="Temporary password" className="rounded-xl border p-3" value={form.password} onChange={e => setForm({...form, password:e.target.value})} />
             <input required type="password" minLength={8} placeholder="Confirm password" className="rounded-xl border p-3" value={form.password_confirmation} onChange={e => setForm({...form, password_confirmation:e.target.value})} />
           </>}
+        </div>
+        <div>
+          <div className="mb-3 flex items-center justify-between">
+            <h3 className="font-semibold">Store access</h3>
+            <span className="text-xs text-gray-500">Select the stores this account can access.</span>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {stores.map(store => (
+              <label key={store.id} className="flex items-center gap-2 rounded-xl border p-3 text-sm">
+                <input type="checkbox" checked={form.admin_store_ids.includes(Number(store.id))} onChange={e => setForm(old => ({...old, admin_store_ids: e.target.checked ? [...old.admin_store_ids, Number(store.id)] : old.admin_store_ids.filter(id => id !== Number(store.id))}))} />
+                {store.name}
+              </label>
+            ))}
+          </div>
         </div>
         <div>
           <div className="mb-3 flex items-center justify-between">
