@@ -16,6 +16,7 @@ export default function ProductForm({ product, onClose, onSubmit, isSubmitting }
     name: '',
     description: '',
     price: '',
+    cost_price: '',
     discounted_price: '',
     stock_quantity: '',
     min_stock_threshold: '10',
@@ -56,6 +57,7 @@ export default function ProductForm({ product, onClose, onSubmit, isSubmitting }
         name: product.name || '',
         description: product.description || '',
         price: product.price?.toString() || '',
+        cost_price: product.attributes?.cost_price?.toString() || '',
         discounted_price: product.discounted_price?.toString() || '',
         stock_quantity: product.stock_quantity?.toString() || '0',
         min_stock_threshold: product.min_stock_threshold?.toString() || '10',
@@ -400,12 +402,12 @@ export default function ProductForm({ product, onClose, onSubmit, isSubmitting }
       
       // FIX FOR ATTRIBUTES FIELD: Send as valid JSON string
       try {
-        let attributesValue = '{}'; // Default to empty object
+        let attributesValue = JSON.stringify({ cost_price: Number(formValues.cost_price || 0) }); // Include the purchase cost for profit reporting
         
         if (formValues.attributes && formValues.attributes.trim() !== '') {
           // Try to parse the JSON to validate it
           const parsed = JSON.parse(formValues.attributes);
-          // Re-stringify to ensure valid JSON format
+          parsed.cost_price = Number(formValues.cost_price || 0);
           attributesValue = JSON.stringify(parsed);
         }
         
@@ -623,7 +625,7 @@ export default function ProductForm({ product, onClose, onSubmit, isSubmitting }
                   {/* Price */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700">
-                      Price ($) *
+                      Selling Price (KES) *
                     </label>
                     <div className="relative mt-1">
                       <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -647,10 +649,17 @@ export default function ProductForm({ product, onClose, onSubmit, isSubmitting }
                     )}
                   </div>
 
+                  {/* Purchase Cost */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700">Purchase Cost (KES) *</label>
+                    <input type="number" name="cost_price" value={formValues.cost_price} onChange={handleInputChange} required min="0" step="0.01" placeholder="Supplier unit cost" className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"/>
+                    <p className="mt-1 text-xs text-gray-500">Used to calculate accurate gross profit and stock valuation.</p>
+                  </div>
+
                   {/* Discounted Price */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700">
-                      Discounted Price ($)
+                      Discounted Price (KES)
                     </label>
                     <div className="relative mt-1">
                       <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
