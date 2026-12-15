@@ -3,7 +3,8 @@ export interface User {
   name: string;
   email: string;
   phone?: string;
-  role: 'customer' | 'admin' | 'delivery_staff' | 'vendor';
+  role: 'customer' | 'admin' | 'superadmin' | 'staff' | 'delivery_staff' | 'vendor';
+  admin_permissions?: string[] | null;
   is_admin?: boolean; // Add this
   avatar?: string;
   date_of_birth?: string;
