@@ -23,7 +23,6 @@ const MODULES = [
   ['reviews.manage', 'Reviews'],
   ['support.manage', 'Support'],
   ['finance.view', 'Payments & Finance'],
-  ['staff.manage', 'Staff management'],
   ['settings.manage', 'Settings'],
 ] as const;
 
