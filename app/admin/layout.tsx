@@ -28,7 +28,8 @@ import {
   FileBarChart,
   Store,
   ClipboardList,
-  UserCircle
+  UserCircle,
+  Wallet
 } from 'lucide-react';
 
 interface User {

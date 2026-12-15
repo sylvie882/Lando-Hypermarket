@@ -39,6 +39,7 @@ type StaffUser = {
 
 export default function StaffManagementPage() {
   const [rows, setRows] = useState<StaffUser[]>([]);
+  const [stores, setStores] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [editing, setEditing] = useState<number | null>(null);
