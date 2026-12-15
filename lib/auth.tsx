@@ -45,7 +45,7 @@ interface AuthContextType {
   updateUser: (userData: Partial<User>) => Promise<boolean>;
   refreshUser: () => Promise<boolean>;
   forgotPassword: (email: string) => Promise<boolean>;
-  resetPassword: (token: string, data: { password: string; password_confirmation: string }) => Promise<boolean>;
+  resetPassword: (token: string, data: { email: string; password: string; password_confirmation: string }) => Promise<boolean>;
   changePassword: (data: { current_password: string; new_password: string; new_password_confirmation: string }) => Promise<boolean>;
   verifyEmail: (token: string) => Promise<boolean>;
   resendVerificationEmail: (email: string) => Promise<boolean>;
@@ -350,6 +350,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   const resetPassword = async (token: string, data: {
+    email: string;
     password: string;
     password_confirmation: string;
   }): Promise<boolean> => {
