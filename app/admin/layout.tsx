@@ -120,8 +120,10 @@ export default function AdminLayout({
   const role = String(user?.role || '').toLowerCase();
   const isSuperadmin = role === 'superadmin' || role === 'super_admin';
   const assignedPermissions = user?.admin_permissions || user?.permissions || [];
-  const canSee = (permission: string) =>
-    isSuperadmin || (role === 'admin' && user?.admin_permissions == null) || assignedPermissions.includes(permission);
+  const canSee = (permission: string) => {
+    if (permission === 'staff.manage' && !isSuperadmin && role !== 'admin') return false;
+    return isSuperadmin || (role === 'admin' && user?.admin_permissions == null) || assignedPermissions.includes(permission);
+  };
   const visibleNavigation = navigation.filter(item => canSee(item.permission));
 
   // ✅ MOVED: Favicon links to a separate component to avoid hook issues
