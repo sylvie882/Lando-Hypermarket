@@ -42,8 +42,7 @@ export default function AdminLoginPage() {
       // Verify admin status
       const isAdmin = user.is_admin === true || 
                       user.is_admin === 1 || 
-                      user.role === 'admin' ||
-                      user.role === 'ADMIN';
+                      ['superadmin', 'super_admin', 'admin', 'staff'].includes(String(user.role || '').toLowerCase());
       
       if (!isAdmin) {
         setError('Access denied. Admin privileges required.');
@@ -57,7 +56,8 @@ export default function AdminLoginPage() {
       localStorage.setItem('user', JSON.stringify({
         ...user,
         isAdmin: true,
-        is_admin: true
+        is_admin: true,
+        admin_permissions: user.admin_permissions || user.permissions || []
       }));
       
       document.cookie = `token=${token}; path=/; max-age=86400; SameSite=Lax`;
