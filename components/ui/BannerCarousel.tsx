@@ -155,22 +155,18 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
     return () => clearInterval(intervalId);
   }, [banners.length, autoPlay, isHovering, interval, nextSlide, isAnimating]);
 
-  // Same 3:1 shape the admin uploader produces (2172 × 724), so nothing is cropped.
-  const carouselStyle: React.CSSProperties = {
-    width: '100%',
-    maxWidth: '2172px',
-    aspectRatio: '2172 / 724'
-  };
+  // Desktop matches the 2172 × 461 uploader output; phones use the 3:1 mobile image.
+  const sizeClass = 'aspect-[3/1] md:aspect-[2172/461]';
 
   const shellClass = `relative mx-auto overflow-hidden bg-gradient-to-r from-[#E67E22]/20 via-[#F8FAF5] to-[#E67E22]/20 ${rounded ? 'rounded-2xl md:rounded-3xl' : ''}`;
 
   if (isLoading || !mounted) {
-    return <div className={`${shellClass} animate-pulse`} style={carouselStyle} />;
+    return <div className={`${shellClass} ${sizeClass} w-full animate-pulse`} />;
   }
 
   if (banners.length === 0) {
     return (
-      <div className={`${shellClass} flex items-center justify-center bg-gradient-to-r from-[#003B6F] to-[#004E9A] text-center text-white`} style={carouselStyle}>
+      <div className={`${shellClass} ${sizeClass} flex w-full items-center justify-center bg-gradient-to-r from-[#003B6F] to-[#004E9A] text-center text-white`}>
         <p className="px-6 text-xl font-extrabold sm:text-2xl">Good choices. Great prices.</p>
       </div>
     );
@@ -185,7 +181,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
-      <div className="relative w-full overflow-hidden shadow-xl" style={{ aspectRatio: '2172 / 724', borderRadius: rounded ? '12px' : '0px' }}>
+      <div className={`relative w-full overflow-hidden shadow-xl ${sizeClass}`} style={{ borderRadius: rounded ? '12px' : '0px' }}>
         {banners.map((banner, index) => {
           const isActive = index === activeIndex;
           const isNext = index === (activeIndex + 1) % banners.length;

@@ -8,8 +8,8 @@ import { ArrowLeft, Save, Upload, Eye, EyeOff, Calendar, Trash2, Loader2, AlertT
 import toast from 'react-hot-toast';
 
 
-// Convert each uploaded banner to the required 2172 × 724 (3:1) image.
-const normalizeBannerImage = async (file: File): Promise<File> => {
+// Desktop banners become 2172 × 461; mobile banners become 2172 × 724 (3:1).
+const normalizeBannerImage = async (file: File, height = 461): Promise<File> => {
   // Keep GIFs untouched: drawing one on a canvas keeps only a single frame.
   if (file.type === 'image/gif') return file;
 
@@ -17,13 +17,13 @@ const normalizeBannerImage = async (file: File): Promise<File> => {
     const reader = new FileReader(); reader.onload = () => resolve(reader.result as string); reader.onerror = () => reject(new Error('Could not read banner image')); reader.readAsDataURL(file);
   });
   const img = await new Promise<HTMLImageElement>((resolve, reject) => { const image = new window.Image(); image.onload = () => resolve(image); image.onerror = () => reject(new Error('Could not decode banner image')); image.src = dataUrl; });
-  const canvas = document.createElement('canvas'); canvas.width = 2172; canvas.height = 724;
+  const canvas = document.createElement('canvas'); canvas.width = 2172; canvas.height = height;
   const ctx = canvas.getContext('2d'); if (!ctx) throw new Error('Canvas is unavailable');
-  const scale = Math.max(2172 / img.width, 724 / img.height); const cropWidth = 2172 / scale; const cropHeight = 724 / scale;
-  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 2172, 724);
-  ctx.drawImage(img, (img.width - cropWidth) / 2, (img.height - cropHeight) / 2, cropWidth, cropHeight, 0, 0, 2172, 724);
+  const scale = Math.max(2172 / img.width, height / img.height); const cropWidth = 2172 / scale; const cropHeight = height / scale;
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 2172, height);
+  ctx.drawImage(img, (img.width - cropWidth) / 2, (img.height - cropHeight) / 2, cropWidth, cropHeight, 0, 0, 2172, height);
   const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Banner processing failed')), 'image/jpeg', 0.88));
-  return new File([blob], file.name.replace(/\.[^.]+$/, '') + '-2172x724.jpg', { type: 'image/jpeg', lastModified: Date.now() });
+  return new File([blob], file.name.replace(/\.[^.]+$/, '') + `-2172x${height}.jpg`, { type: 'image/jpeg', lastModified: Date.now() });
 };
 
 interface BannerFormData {
@@ -409,7 +409,7 @@ export default function EditBannerPage() {
       
       try {
         // Interactive campaign tiles must retain their original image proportions.
-        processedFile = formData.type === 'interactive' ? file : await normalizeBannerImage(file);
+        processedFile = formData.type === 'interactive' ? file : await normalizeBannerImage(file, type === 'mobile' ? 724 : 461);
         
         const originalMB = (file.size / 1024 / 1024).toFixed(2);
         const processedMB = (processedFile.size / 1024 / 1024).toFixed(2);
