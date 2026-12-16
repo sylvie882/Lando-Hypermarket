@@ -10,6 +10,9 @@ import toast from 'react-hot-toast';
 
 // Convert each uploaded banner to the required 2172 × 724 (3:1) image.
 const normalizeBannerImage = async (file: File): Promise<File> => {
+  // Keep GIFs untouched: drawing one on a canvas keeps only a single frame.
+  if (file.type === 'image/gif') return file;
+
   const dataUrl = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader(); reader.onload = () => resolve(reader.result as string); reader.onerror = () => reject(new Error('Could not read banner image')); reader.readAsDataURL(file);
   });
